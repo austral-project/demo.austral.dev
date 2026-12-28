@@ -1,0 +1,531 @@
+{
+    "austral/activity-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "57ea4bd390938947eec94a9407de0f56d0e93459"
+        },
+        "files": [
+            "config/packages/austral_activity.yaml",
+            "src/Entity/Austral/ActivityBundle/Activity.php"
+        ]
+    },
+    "austral/admin-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "dc0d3ebe74e1b88e8466782529ca194a6fb4e5f7"
+        },
+        "files": [
+            "config/packages/austral_admin.yaml",
+            "config/routes/austral_admin.yaml",
+            "package.json",
+            "webpack.config.mjs"
+        ]
+    },
+    "austral/api-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "e8a959a48afc1b57572b1901976459492f7020ed"
+        },
+        "files": [
+            "config/packages/austral_api.yaml",
+            "config/routes/austral_api.yaml",
+            "src/Entity/Austral/ApiBundle/ApiToken.php"
+        ]
+    },
+    "austral/cache-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "8d294c99320c09723734633d7d03338b3fd18bb1"
+        },
+        "files": [
+            "config/packages/austral_cache.yaml"
+        ]
+    },
+    "austral/content-block-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "b5552f9a69cd7db14bb35a3a1496c00956b9e485"
+        },
+        "files": [
+            "config/packages/austral_content_block.yaml",
+            "src/Entity/Austral/ContentBlockBundle/Component.php",
+            "src/Entity/Austral/ContentBlockBundle/ComponentValue.php",
+            "src/Entity/Austral/ContentBlockBundle/EditorComponent.php",
+            "src/Entity/Austral/ContentBlockBundle/EditorComponentType.php",
+            "src/Entity/Austral/ContentBlockBundle/Library.php",
+            "src/Entity/Austral/ContentBlockBundle/LibraryTranslate.php",
+            "src/Entity/Austral/ContentBlockBundle/Navigation.php",
+            "src/Entity/Austral/ContentBlockBundle/NavigationTranslate.php"
+        ]
+    },
+    "austral/design-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "8fdc843165a5bc58dff50135690b6322d599b2f4"
+        },
+        "files": [
+            "config/packages/austral_design.yaml"
+        ]
+    },
+    "austral/domain-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "94f96ab9b1a5e95560043f30cef3c5218452ecdc"
+        },
+        "files": [
+            "config/packages/austral_domain.yaml",
+            "src/Entity/Austral/DomainBundle/Domain.php"
+        ]
+    },
+    "austral/email-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "27f957dc1808f90b4c3052f3fd507574d77b259a"
+        },
+        "files": [
+            "config/packages/austral_email.yaml",
+            "src/Entity/Austral/EmailBundle/EmailHistory.php",
+            "src/Entity/Austral/EmailBundle/EmailTemplate.php",
+            "src/Entity/Austral/EmailBundle/EmailTemplateTranslate.php"
+        ]
+    },
+    "austral/entity-bundle": {
+        "version": "4.x-dev"
+    },
+    "austral/entity-file-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "029424ff0d7f0b672beab917188981b81476c352"
+        },
+        "files": [
+            "config/packages/austral_entity_file.yaml",
+            "config/routes/austral_entity_file.yaml"
+        ]
+    },
+    "austral/entity-translate-bundle": {
+        "version": "4.x-dev"
+    },
+    "austral/filter-bundle": {
+        "version": "4.x-dev"
+    },
+    "austral/form-bundle": {
+        "version": "4.x-dev"
+    },
+    "austral/graphic-items-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "96242f3400a9c099f652cab1ef10996074da6988"
+        },
+        "files": [
+            "config/packages/austral_graphic_items.yaml",
+            "config/routes/austral_graphic_items.yaml",
+            "src/Entity/Austral/GraphicItemsBundle/Item.php",
+            "src/Entity/Austral/GraphicItemsBundle/ItemCategory.php"
+        ]
+    },
+    "austral/http-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "579253f45f5b01d9921381c0b8208b2a269429cb"
+        },
+        "files": [
+            "config/packages/austral_http.yaml",
+            "config/routes/austral_http.yaml"
+        ]
+    },
+    "austral/list-bundle": {
+        "version": "4.x-dev"
+    },
+    "austral/log-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "df0796b9b0424e6752e7b1ccae99ac753a737ba3"
+        },
+        "files": [
+            "config/packages/austral_log.yaml",
+            "src/Entity/Austral/LogBundle/ErrorLog.php",
+            "src/Entity/Austral/LogBundle/ErrorOccurrence.php"
+        ]
+    },
+    "austral/maker-bundle": {
+        "version": "4.x-dev"
+    },
+    "austral/security-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "5fe8f4a2b745f3f671916d720f59ba513b5e254c"
+        },
+        "files": [
+            "config/packages/austral_security.yaml",
+            "src/Entity/Austral/SecurityBundle/Group.php",
+            "src/Entity/Austral/SecurityBundle/ObjectRight.php",
+            "src/Entity/Austral/SecurityBundle/Passkey.php",
+            "src/Entity/Austral/SecurityBundle/Role.php",
+            "src/Entity/Austral/SecurityBundle/User.php"
+        ]
+    },
+    "austral/seo-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "fc74085227d92fd06bfa29a92a89bd3d40b9ef0e"
+        },
+        "files": [
+            "config/packages/austral_seo.yaml",
+            "config/routes/austral_seo.yaml",
+            "src/Entity/Austral/SeoBundle/JsonLdMapping.php",
+            "src/Entity/Austral/SeoBundle/JsonLdMappingObject.php",
+            "src/Entity/Austral/SeoBundle/JsonLdMappingTranslate.php",
+            "src/Entity/Austral/SeoBundle/Password.php",
+            "src/Entity/Austral/SeoBundle/PasswordList.php",
+            "src/Entity/Austral/SeoBundle/Redirection.php",
+            "src/Entity/Austral/SeoBundle/UrlParameter.php"
+        ]
+    },
+    "austral/tools-bundle": {
+        "version": "4.x-dev"
+    },
+    "austral/trash-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "55a3689b24fdd4e1a48aa5deb8e81b0ad8d3d828"
+        },
+        "files": [
+            "config/packages/austral_trash.yaml",
+            "src/Entity/Austral/TrashBundle/TrashItem.php"
+        ]
+    },
+    "austral/website-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "0045a11dedc16457369ca78610c8658b13fa0588"
+        },
+        "files": [
+            "config/packages/austral_website.yaml",
+            "src/Entity/Austral/WebsiteBundle/Config.php",
+            "src/Entity/Austral/WebsiteBundle/ConfigTranslate.php",
+            "src/Entity/Austral/WebsiteBundle/ConfigValueByDomain.php",
+            "src/Entity/Austral/WebsiteBundle/Page.php",
+            "src/Entity/Austral/WebsiteBundle/PageTranslate.php",
+            "src/Entity/Austral/WebsiteBundle/SocialNetwork.php",
+            "src/Entity/Austral/WebsiteBundle/SocialNetworkTranslate.php",
+            "src/Handler/WebsiteHandler.php"
+        ]
+    },
+    "doctrine/deprecations": {
+        "version": "1.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "1.0",
+            "ref": "fdd756167454623e21f1d769c5b814b243782a67"
+        }
+    },
+    "doctrine/doctrine-bundle": {
+        "version": "3.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.0",
+            "ref": "7d10295408f32426bffd6e99c75c2cb0a7b823f2"
+        },
+        "files": [
+            "config/packages/doctrine.yaml",
+            "src/Entity/.gitignore",
+            "src/Repository/.gitignore"
+        ]
+    },
+    "doctrine/doctrine-migrations-bundle": {
+        "version": "3.7",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.1",
+            "ref": "1d01ec03c6ecbd67c3375c5478c9a423ae5d6a33"
+        },
+        "files": [
+            "config/packages/doctrine_migrations.yaml",
+            "migrations/.gitignore"
+        ]
+    },
+    "friendsofphp/php-cs-fixer": {
+        "version": "3.95",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.39",
+            "ref": "97aaf9026490db73b86c23d49e5774bc89d2b232"
+        },
+        "files": [
+            ".php-cs-fixer.dist.php"
+        ]
+    },
+    "phpstan/phpstan": {
+        "version": "2.4.1"
+    },
+    "phpunit/phpunit": {
+        "version": "11.5",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "11.1",
+            "ref": "ca0bc067abfb40a8de1b2561b96cbfc2b833c314"
+        },
+        "files": [
+            ".env.test",
+            "phpunit.dist.xml",
+            "tests/bootstrap.php",
+            "bin/phpunit"
+        ]
+    },
+    "scheb/2fa-bundle": {
+        "version": "8.11",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "6.0",
+            "ref": "1e6f68089146853a790b5da9946fc5974f6fcd49"
+        },
+        "files": [
+            "config/packages/scheb_2fa.yaml",
+            "config/routes/scheb_2fa.yaml"
+        ]
+    },
+    "symfony/console": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "5.3",
+            "ref": "1781ff40d8a17d87cf53f8d4cf0c8346ed2bb461"
+        },
+        "files": [
+            "bin/console"
+        ]
+    },
+    "symfony/flex": {
+        "version": "2.12",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "2.4",
+            "ref": "52e9754527a15e2b79d9a610f98185a1fe46622a"
+        },
+        "files": [
+            ".env",
+            ".env.dev"
+        ]
+    },
+    "symfony/form": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.2",
+            "ref": "7d86a6723f4a623f59e2bf966b6aad2fc461d36b"
+        },
+        "files": [
+            "config/packages/csrf.yaml"
+        ]
+    },
+    "symfony/framework-bundle": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.4",
+            "ref": "5ea2ed9cd29ca8fc2cb9bca9cb7b7e0a8d2be1dc"
+        },
+        "files": [
+            "config/packages/cache.yaml",
+            "config/packages/framework.yaml",
+            "config/preload.php",
+            "config/routes/framework.yaml",
+            "config/services.yaml",
+            "public/index.php",
+            "src/Controller/.gitignore",
+            "src/Kernel.php",
+            ".editorconfig"
+        ]
+    },
+    "symfony/mailer": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "4.3",
+            "ref": "710cae90ab3e5d3f4a747e9ce6ae33299d7ae83b"
+        },
+        "files": [
+            "config/packages/mailer.yaml"
+        ]
+    },
+    "symfony/maker-bundle": {
+        "version": "1.68",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "1.0",
+            "ref": "fadbfe33303a76e25cb63401050439aa9b1a9c7f"
+        }
+    },
+    "symfony/monolog-bundle": {
+        "version": "4.1",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.7",
+            "ref": "feb8fd9520b5694c7d0d2ba17fd4b4d33f9dd9cf"
+        },
+        "files": [
+            "config/packages/monolog.yaml"
+        ]
+    },
+    "symfony/property-info": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.3",
+            "ref": "dae70df71978ae9226ae915ffd5fad817f5ca1f7"
+        },
+        "files": [
+            "config/packages/property_info.yaml"
+        ]
+    },
+    "symfony/routing": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.4",
+            "ref": "bc94c4fd86f393f3ab3947c18b830ea343e51ded"
+        },
+        "files": [
+            "config/packages/routing.yaml",
+            "config/routes.yaml"
+        ]
+    },
+    "symfony/security-bundle": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.4",
+            "ref": "02d47835088cd548c827e5d53b3c4b361bca3390"
+        },
+        "files": [
+            "config/packages/security.yaml",
+            "config/routes/security.yaml"
+        ]
+    },
+    "symfony/translation": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "6.3",
+            "ref": "620a1b84865ceb2ba304c8f8bf2a185fbf32a843"
+        },
+        "files": [
+            "config/packages/translation.yaml",
+            "translations/.gitignore"
+        ]
+    },
+    "symfony/twig-bundle": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "6.4",
+            "ref": "06dacf16872358cb1f2494e089070ff2d045233a"
+        },
+        "files": [
+            "config/packages/twig.yaml",
+            "templates/base.html.twig"
+        ]
+    },
+    "symfony/uid": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.0",
+            "ref": "0df5844274d871b37fc3816c57a768ffc60a43a5"
+        }
+    },
+    "symfony/ux-twig-component": {
+        "version": "2.36",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "2.13",
+            "ref": "f367ae2a1faf01c503de2171f1ec22567febeead"
+        },
+        "files": [
+            "config/packages/twig_component.yaml"
+        ]
+    },
+    "symfony/validator": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.0",
+            "ref": "8c1c4e28d26a124b0bb273f537ca8ce443472bfd"
+        },
+        "files": [
+            "config/packages/validator.yaml"
+        ]
+    },
+    "twig/extra-bundle": {
+        "version": "v3.32.0"
+    }
+}

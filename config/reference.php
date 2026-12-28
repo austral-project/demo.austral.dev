@@ -1,0 +1,2326 @@
+<?php
+
+// This file is auto-generated and is for apps only. Bundles SHOULD NOT rely on its content.
+
+namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+use Symfony\Component\Config\Loader\ParamConfigurator as Param;
+
+/**
+ * This class provides array-shapes for configuring the services and bundles of an application.
+ *
+ * Services declared with the config() method below are autowired and autoconfigured by default.
+ *
+ * This is for apps only. Bundles SHOULD NOT use it.
+ *
+ * Example:
+ *
+ *     ```php
+ *     // config/services.php
+ *     namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+ *
+ *     return App::config([
+ *         'services' => [
+ *             'App\\' => [
+ *                 'resource' => '../src/',
+ *             ],
+ *         ],
+ *     ]);
+ *     ```
+ *
+ * @psalm-type ImportsConfig = list<string|array{
+ *     resource: string,
+ *     type?: string|null,
+ *     ignore_errors?: bool|'not_found',
+ * }>
+ * @psalm-type ParametersConfig = array<string, scalar|\UnitEnum|array<scalar|\UnitEnum|array<mixed>|Param|null>|Param|null>
+ * @psalm-type ArgumentsType = list<mixed>|array<string, mixed>
+ * @psalm-type CallType = array<string, ArgumentsType>|array{0:string, 1?:ArgumentsType, 2?:bool}|array{method:string, arguments?:ArgumentsType, returns_clone?:bool}
+ * @psalm-type TagsType = list<string|array<string, array<string, mixed>>> // arrays inside the list must have only one element, with the tag name as the key
+ * @psalm-type CallbackType = string|array{0:string|ReferenceConfigurator,1:string}|\Closure|ReferenceConfigurator
+ * @psalm-type DeprecationType = array{package: string, version: string, message?: string}
+ * @psalm-type DefaultsType = array{
+ *     public?: bool,
+ *     tags?: TagsType,
+ *     resource_tags?: TagsType,
+ *     autowire?: bool,
+ *     autoconfigure?: bool,
+ *     bind?: array<string, mixed>,
+ * }
+ * @psalm-type InstanceofType = array{
+ *     shared?: bool,
+ *     lazy?: bool|string,
+ *     public?: bool,
+ *     properties?: array<string, mixed>,
+ *     configurator?: CallbackType,
+ *     calls?: list<CallType>,
+ *     tags?: TagsType,
+ *     resource_tags?: TagsType,
+ *     autowire?: bool,
+ *     bind?: array<string, mixed>,
+ *     constructor?: string,
+ * }
+ * @psalm-type DefinitionType = array{
+ *     class?: string,
+ *     file?: string,
+ *     parent?: string,
+ *     shared?: bool,
+ *     synthetic?: bool,
+ *     lazy?: bool|string,
+ *     public?: bool,
+ *     abstract?: bool,
+ *     deprecated?: DeprecationType,
+ *     factory?: CallbackType,
+ *     configurator?: CallbackType,
+ *     arguments?: ArgumentsType,
+ *     properties?: array<string, mixed>,
+ *     calls?: list<CallType>,
+ *     tags?: TagsType,
+ *     resource_tags?: TagsType,
+ *     decorates?: string,
+ *     decoration_inner_name?: string,
+ *     decoration_priority?: int,
+ *     decoration_on_invalid?: 'exception'|'ignore'|null,
+ *     autowire?: bool,
+ *     autoconfigure?: bool,
+ *     bind?: array<string, mixed>,
+ *     constructor?: string,
+ *     from_callable?: CallbackType,
+ * }
+ * @psalm-type AliasType = string|array{
+ *     alias: string,
+ *     public?: bool,
+ *     deprecated?: DeprecationType,
+ * }
+ * @psalm-type PrototypeType = array{
+ *     resource: string,
+ *     namespace?: string,
+ *     exclude?: string|list<string>,
+ *     parent?: string,
+ *     shared?: bool,
+ *     lazy?: bool|string,
+ *     public?: bool,
+ *     abstract?: bool,
+ *     deprecated?: DeprecationType,
+ *     factory?: CallbackType,
+ *     arguments?: ArgumentsType,
+ *     properties?: array<string, mixed>,
+ *     configurator?: CallbackType,
+ *     calls?: list<CallType>,
+ *     tags?: TagsType,
+ *     resource_tags?: TagsType,
+ *     autowire?: bool,
+ *     autoconfigure?: bool,
+ *     bind?: array<string, mixed>,
+ *     constructor?: string,
+ * }
+ * @psalm-type StackType = array{
+ *     stack: list<DefinitionType|AliasType|PrototypeType|array<class-string, ArgumentsType|null>>,
+ *     public?: bool,
+ *     deprecated?: DeprecationType,
+ * }
+ * @psalm-type ServicesConfig = array{
+ *     _defaults?: DefaultsType,
+ *     _instanceof?: array<class-string, InstanceofType>,
+ *     ...<string, DefinitionType|AliasType|PrototypeType|StackType|ArgumentsType|null>
+ * }
+ * @psalm-type ExtensionType = array<string, mixed>
+ * @psalm-type FrameworkConfig = array{
+ *     secret?: scalar|Param|null,
+ *     http_method_override?: bool|Param, // Set true to enable support for the '_method' request parameter to determine the intended HTTP method on POST requests. // Default: false
+ *     allowed_http_method_override?: null|list<string|Param>,
+ *     trust_x_sendfile_type_header?: scalar|Param|null, // Set true to enable support for xsendfile in binary file responses. // Default: "%env(bool:default::SYMFONY_TRUST_X_SENDFILE_TYPE_HEADER)%"
+ *     ide?: scalar|Param|null, // Default: "%env(default::SYMFONY_IDE)%"
+ *     test?: bool|Param,
+ *     default_locale?: scalar|Param|null, // Default: "en"
+ *     set_locale_from_accept_language?: bool|Param, // Whether to use the Accept-Language HTTP header to set the Request locale (only when the "_locale" request attribute is not passed). // Default: false
+ *     set_content_language_from_locale?: bool|Param, // Whether to set the Content-Language HTTP header on the Response using the Request locale. // Default: false
+ *     enabled_locales?: list<scalar|Param|null>,
+ *     trusted_hosts?: Param|string|list<scalar|Param|null>,
+ *     trusted_proxies?: mixed, // Default: ["%env(default::SYMFONY_TRUSTED_PROXIES)%"]
+ *     trusted_headers?: Param|string|list<scalar|Param|null>,
+ *     error_controller?: scalar|Param|null, // Default: "error_controller"
+ *     handle_all_throwables?: bool|Param, // HttpKernel will handle all kinds of \Throwable. // Default: true
+ *     csrf_protection?: bool|array{
+ *         enabled?: scalar|Param|null, // Default: null
+ *         stateless_token_ids?: list<scalar|Param|null>,
+ *         check_header?: scalar|Param|null, // Whether to check the CSRF token in a header in addition to a cookie when using stateless protection. // Default: false
+ *         cookie_name?: scalar|Param|null, // The name of the cookie to use when using stateless protection. // Default: "csrf-token"
+ *     },
+ *     form?: bool|array{ // Form configuration
+ *         enabled?: bool|Param, // Default: true
+ *         csrf_protection?: bool|array{
+ *             enabled?: scalar|Param|null, // Default: null
+ *             token_id?: scalar|Param|null, // Default: null
+ *             field_name?: scalar|Param|null, // Default: "_token"
+ *             field_attr?: array<scalar|Param|null>,
+ *         },
+ *     },
+ *     http_cache?: bool|array{ // HTTP cache configuration
+ *         enabled?: bool|Param, // Default: false
+ *         debug?: bool|Param, // Default: "%kernel.debug%"
+ *         trace_level?: "none"|"short"|"full"|Param,
+ *         trace_header?: scalar|Param|null,
+ *         default_ttl?: int|Param,
+ *         private_headers?: list<scalar|Param|null>,
+ *         skip_response_headers?: list<scalar|Param|null>,
+ *         allow_reload?: bool|Param,
+ *         allow_revalidate?: bool|Param,
+ *         stale_while_revalidate?: int|Param,
+ *         stale_if_error?: int|Param,
+ *         terminate_on_cache_hit?: bool|Param,
+ *     },
+ *     esi?: bool|array{ // ESI configuration
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     ssi?: bool|array{ // SSI configuration
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     fragments?: bool|array{ // Fragments configuration
+ *         enabled?: bool|Param, // Default: false
+ *         hinclude_default_template?: scalar|Param|null, // Default: null
+ *         path?: scalar|Param|null, // Default: "/_fragment"
+ *     },
+ *     profiler?: bool|array{ // Profiler configuration
+ *         enabled?: bool|Param, // Default: false
+ *         collect?: bool|Param, // Default: true
+ *         collect_parameter?: scalar|Param|null, // The name of the parameter to use to enable or disable collection on a per request basis. // Default: null
+ *         only_exceptions?: bool|Param, // Default: false
+ *         only_main_requests?: bool|Param, // Default: false
+ *         dsn?: scalar|Param|null, // Default: "file:%kernel.cache_dir%/profiler"
+ *         collect_serializer_data?: bool|Param, // Enables the serializer data collector and profiler panel. // Default: false
+ *     },
+ *     workflows?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *         workflows?: array<array{ // Default: []
+ *             audit_trail?: bool|array{
+ *                 enabled?: bool|Param, // Default: false
+ *             },
+ *             type?: "workflow"|"state_machine"|Param, // Default: "state_machine"
+ *             marking_store?: array{
+ *                 type?: "method"|Param,
+ *                 property?: scalar|Param|null,
+ *                 service?: scalar|Param|null,
+ *             },
+ *             supports?: Param|string|list<scalar|Param|null>,
+ *             definition_validators?: list<scalar|Param|null>,
+ *             support_strategy?: scalar|Param|null,
+ *             initial_marking?: \BackedEnum|Param|string|list<scalar|Param|null>,
+ *             events_to_dispatch?: null|list<string|Param>,
+ *             places?: Param|string|list<array{ // Default: []
+ *                 name?: scalar|Param|null,
+ *                 metadata?: array<mixed>,
+ *             }>,
+ *             transitions?: list<array{ // Default: []
+ *                 name?: string|Param,
+ *                 guard?: string|Param, // An expression to block the transition.
+ *                 from?: \BackedEnum|Param|string|list<array{ // Default: []
+ *                     place?: string|Param,
+ *                     weight?: int|Param, // Default: 1
+ *                 }>,
+ *                 to?: \BackedEnum|Param|string|list<array{ // Default: []
+ *                     place?: string|Param,
+ *                     weight?: int|Param, // Default: 1
+ *                 }>,
+ *                 weight?: int|Param, // Default: 1
+ *                 metadata?: array<mixed>,
+ *             }>,
+ *             metadata?: array<mixed>,
+ *         }>,
+ *     },
+ *     router?: bool|array{ // Router configuration
+ *         enabled?: bool|Param, // Default: false
+ *         resource?: scalar|Param|null,
+ *         type?: scalar|Param|null,
+ *         cache_dir?: scalar|Param|null, // Deprecated: Setting the "framework.router.cache_dir.cache_dir" configuration option is deprecated. It will be removed in version 8.0. // Default: "%kernel.build_dir%"
+ *         default_uri?: scalar|Param|null, // The default URI used to generate URLs in a non-HTTP context. // Default: null
+ *         http_port?: scalar|Param|null, // Default: 80
+ *         https_port?: scalar|Param|null, // Default: 443
+ *         strict_requirements?: scalar|Param|null, // set to true to throw an exception when a parameter does not match the requirements set to false to disable exceptions when a parameter does not match the requirements (and return null instead) set to null to disable parameter checks against requirements 'true' is the preferred configuration in development mode, while 'false' or 'null' might be preferred in production // Default: true
+ *         utf8?: bool|Param, // Default: true
+ *     },
+ *     session?: bool|array{ // Session configuration
+ *         enabled?: bool|Param, // Default: false
+ *         storage_factory_id?: scalar|Param|null, // Default: "session.storage.factory.native"
+ *         handler_id?: scalar|Param|null, // Defaults to using the native session handler, or to the native *file* session handler if "save_path" is not null.
+ *         name?: scalar|Param|null,
+ *         cookie_lifetime?: scalar|Param|null,
+ *         cookie_path?: scalar|Param|null,
+ *         cookie_domain?: scalar|Param|null,
+ *         cookie_secure?: true|false|"auto"|Param, // Default: "auto"
+ *         cookie_httponly?: bool|Param, // Default: true
+ *         cookie_samesite?: null|"lax"|"strict"|"none"|Param, // Default: "lax"
+ *         use_cookies?: bool|Param,
+ *         gc_divisor?: scalar|Param|null,
+ *         gc_probability?: scalar|Param|null,
+ *         gc_maxlifetime?: scalar|Param|null,
+ *         save_path?: scalar|Param|null, // Defaults to "%kernel.share_dir%/sessions" if the "handler_id" option is not null.
+ *         metadata_update_threshold?: int|Param, // Seconds to wait between 2 session metadata updates. // Default: 0
+ *         sid_length?: int|Param, // Deprecated: Setting the "framework.session.sid_length.sid_length" configuration option is deprecated. It will be removed in version 8.0. No alternative is provided as PHP 8.4 has deprecated the related option.
+ *         sid_bits_per_character?: int|Param, // Deprecated: Setting the "framework.session.sid_bits_per_character.sid_bits_per_character" configuration option is deprecated. It will be removed in version 8.0. No alternative is provided as PHP 8.4 has deprecated the related option.
+ *     },
+ *     request?: bool|array{ // Request configuration
+ *         enabled?: bool|Param, // Default: false
+ *         formats?: array<Param|string|list<scalar|Param|null>>,
+ *     },
+ *     assets?: bool|array{ // Assets configuration
+ *         enabled?: bool|Param, // Default: true
+ *         strict_mode?: bool|Param, // Throw an exception if an entry is missing from the manifest.json. // Default: false
+ *         version_strategy?: scalar|Param|null, // Default: null
+ *         version?: scalar|Param|null, // Default: null
+ *         version_format?: scalar|Param|null, // Default: "%%s?%%s"
+ *         json_manifest_path?: scalar|Param|null, // Default: null
+ *         base_path?: scalar|Param|null, // Default: ""
+ *         base_urls?: Param|string|list<scalar|Param|null>,
+ *         packages?: array<array{ // Default: []
+ *             strict_mode?: bool|Param, // Throw an exception if an entry is missing from the manifest.json. // Default: false
+ *             version_strategy?: scalar|Param|null, // Default: null
+ *             version?: scalar|Param|null,
+ *             version_format?: scalar|Param|null, // Default: null
+ *             json_manifest_path?: scalar|Param|null, // Default: null
+ *             base_path?: scalar|Param|null, // Default: ""
+ *             base_urls?: Param|string|list<scalar|Param|null>,
+ *         }>,
+ *     },
+ *     asset_mapper?: bool|array{ // Asset Mapper configuration
+ *         enabled?: bool|Param, // Default: false
+ *         paths?: Param|string|array<scalar|Param|null>,
+ *         excluded_patterns?: list<scalar|Param|null>,
+ *         exclude_dotfiles?: bool|Param, // If true, any files starting with "." will be excluded from the asset mapper. // Default: true
+ *         server?: bool|Param, // If true, a "dev server" will return the assets from the public directory (true in "debug" mode only by default). // Default: true
+ *         public_prefix?: scalar|Param|null, // The public path where the assets will be written to (and served from when "server" is true). // Default: "/assets/"
+ *         missing_import_mode?: "strict"|"warn"|"ignore"|Param, // Behavior if an asset cannot be found when imported from JavaScript or CSS files - e.g. "import './non-existent.js'". "strict" means an exception is thrown, "warn" means a warning is logged, "ignore" means the import is left as-is. // Default: "warn"
+ *         extensions?: array<scalar|Param|null>,
+ *         importmap_path?: scalar|Param|null, // The path of the importmap.php file. // Default: "%kernel.project_dir%/importmap.php"
+ *         importmap_polyfill?: scalar|Param|null, // The importmap name that will be used to load the polyfill. Set to false to disable. // Default: "es-module-shims"
+ *         importmap_script_attributes?: array<scalar|Param|null>,
+ *         vendor_dir?: scalar|Param|null, // The directory to store JavaScript vendors. // Default: "%kernel.project_dir%/assets/vendor"
+ *         precompress?: bool|array{ // Precompress assets with Brotli, Zstandard and gzip.
+ *             enabled?: bool|Param, // Default: false
+ *             formats?: list<scalar|Param|null>,
+ *             extensions?: list<scalar|Param|null>,
+ *         },
+ *     },
+ *     translator?: bool|array{ // Translator configuration
+ *         enabled?: bool|Param, // Default: true
+ *         fallbacks?: Param|string|list<scalar|Param|null>,
+ *         logging?: bool|Param, // Default: false
+ *         formatter?: scalar|Param|null, // Default: "translator.formatter.default"
+ *         cache_dir?: scalar|Param|null, // Default: "%kernel.cache_dir%/translations"
+ *         default_path?: scalar|Param|null, // The default path used to load translations. // Default: "%kernel.project_dir%/translations"
+ *         paths?: list<scalar|Param|null>,
+ *         pseudo_localization?: bool|array{
+ *             enabled?: bool|Param, // Default: false
+ *             accents?: bool|Param, // Default: true
+ *             expansion_factor?: float|Param, // Default: 1.0
+ *             brackets?: bool|Param, // Default: true
+ *             parse_html?: bool|Param, // Default: false
+ *             localizable_html_attributes?: list<scalar|Param|null>,
+ *         },
+ *         providers?: array<array{ // Default: []
+ *             dsn?: scalar|Param|null,
+ *             domains?: list<scalar|Param|null>,
+ *             locales?: list<scalar|Param|null>,
+ *         }>,
+ *         globals?: array<Param|int|string|array{ // Default: []
+ *             value?: mixed,
+ *             message?: string|Param,
+ *             parameters?: array<scalar|Param|null>,
+ *             domain?: string|Param,
+ *         }>,
+ *     },
+ *     validation?: bool|array{ // Validation configuration
+ *         enabled?: bool|Param, // Default: true
+ *         cache?: scalar|Param|null, // Deprecated: Setting the "framework.validation.cache.cache" configuration option is deprecated. It will be removed in version 8.0.
+ *         enable_attributes?: bool|Param, // Default: true
+ *         static_method?: Param|string|list<scalar|Param|null>,
+ *         translation_domain?: scalar|Param|null, // Default: "validators"
+ *         email_validation_mode?: "html5"|"html5-allow-no-tld"|"strict"|"loose"|Param, // Default: "html5"
+ *         mapping?: array{
+ *             paths?: list<scalar|Param|null>,
+ *         },
+ *         not_compromised_password?: bool|array{
+ *             enabled?: bool|Param, // When disabled, compromised passwords will be accepted as valid. // Default: true
+ *             endpoint?: scalar|Param|null, // API endpoint for the NotCompromisedPassword Validator. // Default: null
+ *         },
+ *         disable_translation?: bool|Param, // Default: false
+ *         auto_mapping?: array<array{ // Default: []
+ *             services?: list<scalar|Param|null>,
+ *         }>,
+ *     },
+ *     annotations?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     serializer?: bool|array{ // Serializer configuration
+ *         enabled?: bool|Param, // Default: true
+ *         enable_attributes?: bool|Param, // Default: true
+ *         name_converter?: scalar|Param|null,
+ *         circular_reference_handler?: scalar|Param|null,
+ *         max_depth_handler?: scalar|Param|null,
+ *         mapping?: array{
+ *             paths?: list<scalar|Param|null>,
+ *         },
+ *         default_context?: array<mixed>,
+ *         named_serializers?: array<array{ // Default: []
+ *             name_converter?: scalar|Param|null,
+ *             default_context?: array<mixed>,
+ *             include_built_in_normalizers?: bool|Param, // Whether to include the built-in normalizers // Default: true
+ *             include_built_in_encoders?: bool|Param, // Whether to include the built-in encoders // Default: true
+ *         }>,
+ *     },
+ *     property_access?: bool|array{ // Property access configuration
+ *         enabled?: bool|Param, // Default: true
+ *         magic_call?: bool|Param, // Default: false
+ *         magic_get?: bool|Param, // Default: true
+ *         magic_set?: bool|Param, // Default: true
+ *         throw_exception_on_invalid_index?: bool|Param, // Default: false
+ *         throw_exception_on_invalid_property_path?: bool|Param, // Default: true
+ *     },
+ *     type_info?: bool|array{ // Type info configuration
+ *         enabled?: bool|Param, // Default: true
+ *         aliases?: array<scalar|Param|null>,
+ *     },
+ *     property_info?: bool|array{ // Property info configuration
+ *         enabled?: bool|Param, // Default: true
+ *         with_constructor_extractor?: bool|Param, // Registers the constructor extractor.
+ *     },
+ *     cache?: array{ // Cache configuration
+ *         prefix_seed?: scalar|Param|null, // Used to namespace cache keys when using several apps with the same shared backend. // Default: "_%kernel.project_dir%.%kernel.container_class%"
+ *         app?: scalar|Param|null, // App related cache pools configuration. // Default: "cache.adapter.filesystem"
+ *         system?: scalar|Param|null, // System related cache pools configuration. // Default: "cache.adapter.system"
+ *         directory?: scalar|Param|null, // Default: "%kernel.share_dir%/pools/app"
+ *         default_psr6_provider?: scalar|Param|null,
+ *         default_redis_provider?: scalar|Param|null, // Default: "redis://localhost"
+ *         default_valkey_provider?: scalar|Param|null, // Default: "valkey://localhost"
+ *         default_memcached_provider?: scalar|Param|null, // Default: "memcached://localhost"
+ *         default_doctrine_dbal_provider?: scalar|Param|null, // Default: "database_connection"
+ *         default_pdo_provider?: scalar|Param|null, // Default: null
+ *         pools?: array<array{ // Default: []
+ *             adapters?: Param|string|list<scalar|Param|null>,
+ *             tags?: scalar|Param|null, // Default: null
+ *             public?: bool|Param, // Default: false
+ *             default_lifetime?: scalar|Param|null, // Default lifetime of the pool.
+ *             provider?: scalar|Param|null, // Overwrite the setting from the default provider for this adapter.
+ *             early_expiration_message_bus?: scalar|Param|null,
+ *             clearer?: scalar|Param|null,
+ *         }>,
+ *     },
+ *     php_errors?: array{ // PHP errors handling configuration
+ *         log?: mixed, // Use the application logger instead of the PHP logger for logging PHP errors. // Default: true
+ *         throw?: bool|Param, // Throw PHP errors as \ErrorException instances. // Default: true
+ *     },
+ *     exceptions?: array<array{ // Default: []
+ *         log_level?: scalar|Param|null, // The level of log message. Null to let Symfony decide. // Default: null
+ *         status_code?: scalar|Param|null, // The status code of the response. Null or 0 to let Symfony decide. // Default: null
+ *         log_channel?: scalar|Param|null, // The channel of log message. Null to let Symfony decide. // Default: null
+ *     }>,
+ *     web_link?: bool|array{ // Web links configuration
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     lock?: Param|bool|string|array{ // Lock configuration
+ *         enabled?: bool|Param, // Default: false
+ *         resources?: Param|string|array<Param|string|list<scalar|Param|null>>,
+ *     },
+ *     semaphore?: Param|bool|string|array{ // Semaphore configuration
+ *         enabled?: bool|Param, // Default: false
+ *         resources?: Param|string|array<scalar|Param|null>,
+ *     },
+ *     messenger?: bool|array{ // Messenger configuration
+ *         enabled?: bool|Param, // Default: false
+ *         routing?: array<Param|string|array{ // Default: []
+ *             senders?: list<scalar|Param|null>,
+ *         }>,
+ *         serializer?: array{
+ *             default_serializer?: scalar|Param|null, // Service id to use as the default serializer for the transports. // Default: "messenger.transport.native_php_serializer"
+ *             symfony_serializer?: array{
+ *                 format?: scalar|Param|null, // Serialization format for the messenger.transport.symfony_serializer service (which is not the serializer used by default). // Default: "json"
+ *                 context?: array<mixed>,
+ *             },
+ *         },
+ *         transports?: array<Param|string|array{ // Default: []
+ *             dsn?: scalar|Param|null,
+ *             serializer?: scalar|Param|null, // Service id of a custom serializer to use. // Default: null
+ *             options?: array<mixed>,
+ *             failure_transport?: scalar|Param|null, // Transport name to send failed messages to (after all retries have failed). // Default: null
+ *             retry_strategy?: Param|string|array{
+ *                 service?: scalar|Param|null, // Service id to override the retry strategy entirely. // Default: null
+ *                 max_retries?: int|Param, // Default: 3
+ *                 delay?: int|Param, // Time in ms to delay (or the initial value when multiplier is used). // Default: 1000
+ *                 multiplier?: float|Param, // If greater than 1, delay will grow exponentially for each retry: this delay = (delay * (multiple ^ retries)). // Default: 2
+ *                 max_delay?: int|Param, // Max time in ms that a retry should ever be delayed (0 = infinite). // Default: 0
+ *                 jitter?: float|Param, // Randomness to apply to the delay (between 0 and 1). // Default: 0.1
+ *             },
+ *             rate_limiter?: scalar|Param|null, // Rate limiter name to use when processing messages. // Default: null
+ *         }>,
+ *         failure_transport?: scalar|Param|null, // Transport name to send failed messages to (after all retries have failed). // Default: null
+ *         stop_worker_on_signals?: Param|int|string|list<scalar|Param|null>,
+ *         default_bus?: scalar|Param|null, // Default: null
+ *         buses?: array<array{ // Default: {"messenger.bus.default":{"default_middleware":{"enabled":true,"allow_no_handlers":false,"allow_no_senders":true},"middleware":[]}}
+ *             default_middleware?: Param|bool|string|array{
+ *                 enabled?: bool|Param, // Default: true
+ *                 allow_no_handlers?: bool|Param, // Default: false
+ *                 allow_no_senders?: bool|Param, // Default: true
+ *             },
+ *             middleware?: Param|string|list<Param|string|array{ // Default: []
+ *                 id?: scalar|Param|null,
+ *                 arguments?: list<mixed>,
+ *             }>,
+ *         }>,
+ *     },
+ *     scheduler?: bool|array{ // Scheduler configuration
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     disallow_search_engine_index?: bool|Param, // Enabled by default when debug is enabled. // Default: true
+ *     http_client?: bool|array{ // HTTP Client configuration
+ *         enabled?: bool|Param, // Default: true
+ *         max_host_connections?: int|Param, // The maximum number of connections to a single host.
+ *         default_options?: array{
+ *             headers?: array<mixed>,
+ *             vars?: array<mixed>,
+ *             max_redirects?: int|Param, // The maximum number of redirects to follow.
+ *             http_version?: scalar|Param|null, // The default HTTP version, typically 1.1 or 2.0, leave to null for the best version.
+ *             resolve?: array<scalar|Param|null>,
+ *             proxy?: scalar|Param|null, // The URL of the proxy to pass requests through or null for automatic detection.
+ *             no_proxy?: scalar|Param|null, // A comma separated list of hosts that do not require a proxy to be reached.
+ *             timeout?: float|Param, // The idle timeout, defaults to the "default_socket_timeout" ini parameter.
+ *             max_duration?: float|Param, // The maximum execution time for the request+response as a whole.
+ *             bindto?: scalar|Param|null, // A network interface name, IP address, a host name or a UNIX socket to bind to.
+ *             verify_peer?: bool|Param, // Indicates if the peer should be verified in a TLS context.
+ *             verify_host?: bool|Param, // Indicates if the host should exist as a certificate common name.
+ *             cafile?: scalar|Param|null, // A certificate authority file.
+ *             capath?: scalar|Param|null, // A directory that contains multiple certificate authority files.
+ *             local_cert?: scalar|Param|null, // A PEM formatted certificate file.
+ *             local_pk?: scalar|Param|null, // A private key file.
+ *             passphrase?: scalar|Param|null, // The passphrase used to encrypt the "local_pk" file.
+ *             ciphers?: scalar|Param|null, // A list of TLS ciphers separated by colons, commas or spaces (e.g. "RC3-SHA:TLS13-AES-128-GCM-SHA256"...)
+ *             peer_fingerprint?: array{ // Associative array: hashing algorithm => hash(es).
+ *                 sha1?: mixed,
+ *                 pin-sha256?: mixed,
+ *                 md5?: mixed,
+ *             },
+ *             crypto_method?: scalar|Param|null, // The minimum version of TLS to accept; must be one of STREAM_CRYPTO_METHOD_TLSv*_CLIENT constants.
+ *             extra?: array<mixed>,
+ *             rate_limiter?: scalar|Param|null, // Rate limiter name to use for throttling requests. // Default: null
+ *             caching?: bool|array{ // Caching configuration.
+ *                 enabled?: bool|Param, // Default: false
+ *                 cache_pool?: string|Param, // The taggable cache pool to use for storing the responses. // Default: "cache.http_client"
+ *                 shared?: bool|Param, // Indicates whether the cache is shared (public) or private. // Default: true
+ *                 max_ttl?: int|Param|null, // The maximum TTL (in seconds) allowed for cached responses. Null means no cap. // Default: null
+ *             },
+ *             retry_failed?: bool|array{
+ *                 enabled?: bool|Param, // Default: false
+ *                 retry_strategy?: scalar|Param|null, // service id to override the retry strategy. // Default: null
+ *                 http_codes?: Param|int|string|array<array{ // Default: []
+ *                     code?: int|Param,
+ *                     methods?: Param|string|list<string|Param>,
+ *                 }>,
+ *                 max_retries?: int|Param, // Default: 3
+ *                 delay?: int|Param, // Time in ms to delay (or the initial value when multiplier is used). // Default: 1000
+ *                 multiplier?: float|Param, // If greater than 1, delay will grow exponentially for each retry: delay * (multiple ^ retries). // Default: 2
+ *                 max_delay?: int|Param, // Max time in ms that a retry should ever be delayed (0 = infinite). // Default: 0
+ *                 jitter?: float|Param, // Randomness in percent (between 0 and 1) to apply to the delay. // Default: 0.1
+ *             },
+ *         },
+ *         mock_response_factory?: scalar|Param|null, // The id of the service that should generate mock responses. It should be either an invokable or an iterable.
+ *         scoped_clients?: array<Param|string|array{ // Default: []
+ *             scope?: scalar|Param|null, // The regular expression that the request URL must match before adding the other options. When none is provided, the base URI is used instead. The regular expression should end with a "/", for example "https://api\.github\.com/", so that it doesn't match other hosts.
+ *             base_uri?: scalar|Param|null, // The URI to resolve relative URLs, following rules in RFC 3985, section 2.
+ *             auth_basic?: scalar|Param|null, // An HTTP Basic authentication "username:password".
+ *             auth_bearer?: scalar|Param|null, // A token enabling HTTP Bearer authorization.
+ *             auth_ntlm?: scalar|Param|null, // A "username:password" pair to use Microsoft NTLM authentication (requires the cURL extension).
+ *             query?: array<scalar|Param|null>,
+ *             headers?: array<mixed>,
+ *             max_redirects?: int|Param, // The maximum number of redirects to follow.
+ *             http_version?: scalar|Param|null, // The default HTTP version, typically 1.1 or 2.0, leave to null for the best version.
+ *             resolve?: array<scalar|Param|null>,
+ *             proxy?: scalar|Param|null, // The URL of the proxy to pass requests through or null for automatic detection.
+ *             no_proxy?: scalar|Param|null, // A comma separated list of hosts that do not require a proxy to be reached.
+ *             timeout?: float|Param, // The idle timeout, defaults to the "default_socket_timeout" ini parameter.
+ *             max_duration?: float|Param, // The maximum execution time for the request+response as a whole.
+ *             bindto?: scalar|Param|null, // A network interface name, IP address, a host name or a UNIX socket to bind to.
+ *             verify_peer?: bool|Param, // Indicates if the peer should be verified in a TLS context.
+ *             verify_host?: bool|Param, // Indicates if the host should exist as a certificate common name.
+ *             cafile?: scalar|Param|null, // A certificate authority file.
+ *             capath?: scalar|Param|null, // A directory that contains multiple certificate authority files.
+ *             local_cert?: scalar|Param|null, // A PEM formatted certificate file.
+ *             local_pk?: scalar|Param|null, // A private key file.
+ *             passphrase?: scalar|Param|null, // The passphrase used to encrypt the "local_pk" file.
+ *             ciphers?: scalar|Param|null, // A list of TLS ciphers separated by colons, commas or spaces (e.g. "RC3-SHA:TLS13-AES-128-GCM-SHA256"...).
+ *             peer_fingerprint?: array{ // Associative array: hashing algorithm => hash(es).
+ *                 sha1?: mixed,
+ *                 pin-sha256?: mixed,
+ *                 md5?: mixed,
+ *             },
+ *             crypto_method?: scalar|Param|null, // The minimum version of TLS to accept; must be one of STREAM_CRYPTO_METHOD_TLSv*_CLIENT constants.
+ *             extra?: array<mixed>,
+ *             rate_limiter?: scalar|Param|null, // Rate limiter name to use for throttling requests. // Default: null
+ *             caching?: bool|array{ // Caching configuration.
+ *                 enabled?: bool|Param, // Default: false
+ *                 cache_pool?: string|Param, // The taggable cache pool to use for storing the responses. // Default: "cache.http_client"
+ *                 shared?: bool|Param, // Indicates whether the cache is shared (public) or private. // Default: true
+ *                 max_ttl?: int|Param|null, // The maximum TTL (in seconds) allowed for cached responses. Null means no cap. // Default: null
+ *             },
+ *             retry_failed?: bool|array{
+ *                 enabled?: bool|Param, // Default: false
+ *                 retry_strategy?: scalar|Param|null, // service id to override the retry strategy. // Default: null
+ *                 http_codes?: Param|int|string|array<array{ // Default: []
+ *                     code?: int|Param,
+ *                     methods?: Param|string|list<string|Param>,
+ *                 }>,
+ *                 max_retries?: int|Param, // Default: 3
+ *                 delay?: int|Param, // Time in ms to delay (or the initial value when multiplier is used). // Default: 1000
+ *                 multiplier?: float|Param, // If greater than 1, delay will grow exponentially for each retry: delay * (multiple ^ retries). // Default: 2
+ *                 max_delay?: int|Param, // Max time in ms that a retry should ever be delayed (0 = infinite). // Default: 0
+ *                 jitter?: float|Param, // Randomness in percent (between 0 and 1) to apply to the delay. // Default: 0.1
+ *             },
+ *         }>,
+ *     },
+ *     mailer?: bool|array{ // Mailer configuration
+ *         enabled?: bool|Param, // Default: true
+ *         message_bus?: scalar|Param|null, // The message bus to use. Defaults to the default bus if the Messenger component is installed. // Default: null
+ *         dsn?: scalar|Param|null, // Default: null
+ *         transports?: array<scalar|Param|null>,
+ *         envelope?: array{ // Mailer Envelope configuration
+ *             sender?: scalar|Param|null,
+ *             recipients?: Param|string|list<scalar|Param|null>,
+ *             allowed_recipients?: Param|string|list<scalar|Param|null>,
+ *         },
+ *         headers?: array<Param|string|array{ // Default: []
+ *             value?: mixed,
+ *         }>,
+ *         dkim_signer?: bool|array{ // DKIM signer configuration
+ *             enabled?: bool|Param, // Default: false
+ *             key?: scalar|Param|null, // Key content, or path to key (in PEM format with the `file://` prefix) // Default: ""
+ *             domain?: scalar|Param|null, // Default: ""
+ *             select?: scalar|Param|null, // Default: ""
+ *             passphrase?: scalar|Param|null, // The private key passphrase // Default: ""
+ *             options?: array<mixed>,
+ *         },
+ *         smime_signer?: bool|array{ // S/MIME signer configuration
+ *             enabled?: bool|Param, // Default: false
+ *             key?: scalar|Param|null, // Path to key (in PEM format) // Default: ""
+ *             certificate?: scalar|Param|null, // Path to certificate (in PEM format without the `file://` prefix) // Default: ""
+ *             passphrase?: scalar|Param|null, // The private key passphrase // Default: null
+ *             extra_certificates?: scalar|Param|null, // Default: null
+ *             sign_options?: int|Param|null, // Default: null
+ *         },
+ *         smime_encrypter?: bool|array{ // S/MIME encrypter configuration
+ *             enabled?: bool|Param, // Default: false
+ *             repository?: scalar|Param|null, // S/MIME certificate repository service. This service shall implement the `Symfony\Component\Mailer\EventListener\SmimeCertificateRepositoryInterface`. // Default: ""
+ *             cipher?: int|Param|null, // A set of algorithms used to encrypt the message // Default: null
+ *         },
+ *     },
+ *     secrets?: bool|array{
+ *         enabled?: bool|Param, // Default: true
+ *         vault_directory?: scalar|Param|null, // Default: "%kernel.project_dir%/config/secrets/%kernel.runtime_environment%"
+ *         local_dotenv_file?: scalar|Param|null, // Default: "%kernel.project_dir%/.env.%kernel.environment%.local"
+ *         decryption_env_var?: scalar|Param|null, // Default: "base64:default::SYMFONY_DECRYPTION_SECRET"
+ *     },
+ *     notifier?: bool|array{ // Notifier configuration
+ *         enabled?: bool|Param, // Default: false
+ *         message_bus?: scalar|Param|null, // The message bus to use. Defaults to the default bus if the Messenger component is installed. // Default: null
+ *         chatter_transports?: array<scalar|Param|null>,
+ *         texter_transports?: array<scalar|Param|null>,
+ *         notification_on_failed_messages?: bool|Param, // Default: false
+ *         channel_policy?: array<Param|string|list<scalar|Param|null>>,
+ *         admin_recipients?: list<array{ // Default: []
+ *             email?: scalar|Param|null,
+ *             phone?: scalar|Param|null, // Default: ""
+ *         }>,
+ *     },
+ *     rate_limiter?: bool|array{ // Rate limiter configuration
+ *         enabled?: bool|Param, // Default: true
+ *         limiters?: array<array{ // Default: []
+ *             lock_factory?: scalar|Param|null, // The service ID of the lock factory used by this limiter (or null to disable locking). // Default: "auto"
+ *             cache_pool?: scalar|Param|null, // The cache pool to use for storing the current limiter state. // Default: "cache.rate_limiter"
+ *             storage_service?: scalar|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool". // Default: null
+ *             policy?: "fixed_window"|"token_bucket"|"sliding_window"|"compound"|"no_limit"|Param, // The algorithm to be used by this limiter.
+ *             limiters?: Param|string|list<scalar|Param|null>,
+ *             limit?: int|Param, // The maximum allowed hits in a fixed interval or burst.
+ *             interval?: scalar|Param|null, // Configures the fixed interval if "policy" is set to "fixed_window" or "sliding_window". The value must be a number followed by "second", "minute", "hour", "day", "week" or "month" (or their plural equivalent).
+ *             rate?: array{ // Configures the fill rate if "policy" is set to "token_bucket".
+ *                 interval?: scalar|Param|null, // Configures the rate interval. The value must be a number followed by "second", "minute", "hour", "day", "week" or "month" (or their plural equivalent).
+ *                 amount?: int|Param, // Amount of tokens to add each interval. // Default: 1
+ *             },
+ *         }>,
+ *     },
+ *     uid?: bool|array{ // Uid configuration
+ *         enabled?: bool|Param, // Default: true
+ *         default_uuid_version?: 7|6|4|1|Param, // Default: 7
+ *         name_based_uuid_version?: 5|3|Param, // Default: 5
+ *         name_based_uuid_namespace?: scalar|Param|null,
+ *         time_based_uuid_version?: 7|6|1|Param, // Default: 7
+ *         time_based_uuid_node?: scalar|Param|null,
+ *     },
+ *     html_sanitizer?: bool|array{ // HtmlSanitizer configuration
+ *         enabled?: bool|Param, // Default: true
+ *         sanitizers?: array<array{ // Default: []
+ *             allow_safe_elements?: bool|Param, // Allows "safe" elements and attributes. // Default: false
+ *             allow_static_elements?: bool|Param, // Allows all static elements and attributes from the W3C Sanitizer API standard. // Default: false
+ *             allow_elements?: array<mixed>,
+ *             block_elements?: Param|string|list<string|Param>,
+ *             drop_elements?: Param|string|list<string|Param>,
+ *             allow_attributes?: array<mixed>,
+ *             drop_attributes?: array<mixed>,
+ *             force_attributes?: array<array<string|Param>>,
+ *             force_https_urls?: bool|Param, // Transforms URLs using the HTTP scheme to use the HTTPS scheme instead. // Default: false
+ *             allowed_link_schemes?: Param|string|list<string|Param>,
+ *             allowed_link_hosts?: Param|null|string|list<string|Param>,
+ *             allow_relative_links?: bool|Param, // Allows relative URLs to be used in links href attributes. // Default: false
+ *             allowed_media_schemes?: Param|string|list<string|Param>,
+ *             allowed_media_hosts?: Param|null|string|list<string|Param>,
+ *             allow_relative_medias?: bool|Param, // Allows relative URLs to be used in media source attributes (img, audio, video, ...). // Default: false
+ *             with_attribute_sanitizers?: Param|string|list<string|Param>,
+ *             without_attribute_sanitizers?: Param|string|list<string|Param>,
+ *             max_input_length?: int|Param, // The maximum length allowed for the sanitized input. // Default: 0
+ *         }>,
+ *     },
+ *     webhook?: bool|array{ // Webhook configuration
+ *         enabled?: bool|Param, // Default: false
+ *         message_bus?: scalar|Param|null, // The message bus to use. // Default: "messenger.default_bus"
+ *         routing?: array<array{ // Default: []
+ *             service?: scalar|Param|null,
+ *             secret?: scalar|Param|null, // The secret used to verify incoming request signatures. It must be set in production: with an empty value, depending on the parser, requests from any sender are accepted or every request is rejected. // Default: ""
+ *         }>,
+ *     },
+ *     remote_event?: bool|array{ // RemoteEvent configuration
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     json_streamer?: bool|array{ // JSON streamer configuration
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ * }
+ * @psalm-type TwigComponentConfig = array{
+ *     defaults?: array<Param|string|array{ // Default: ["__deprecated__use_old_naming_behavior"]
+ *         template_directory?: scalar|Param|null, // Default: "components"
+ *         name_prefix?: scalar|Param|null, // Default: ""
+ *     }>,
+ *     anonymous_template_directory?: scalar|Param|null, // Defaults to `components`
+ *     profiler?: bool|array{ // Enables the profiler for Twig Component
+ *         enabled?: bool|Param, // Default: "%kernel.debug%"
+ *         collect_components?: bool|Param, // Collect components instances // Default: true
+ *     },
+ *     controllers_json?: scalar|Param|null, // Deprecated: The "twig_component.controllers_json" config option is deprecated, and will be removed in 3.0. // Default: null
+ * }
+ * @psalm-type TwigConfig = array{
+ *     form_themes?: list<scalar|Param|null>,
+ *     globals?: array<array{ // Default: []
+ *         id?: scalar|Param|null,
+ *         type?: scalar|Param|null,
+ *         value?: mixed,
+ *         ...<string, mixed>
+ *     }>,
+ *     autoescape_service?: scalar|Param|null, // Default: null
+ *     autoescape_service_method?: scalar|Param|null, // Default: null
+ *     base_template_class?: scalar|Param|null, // Deprecated: The child node "base_template_class" at path "twig.base_template_class" is deprecated.
+ *     cache?: scalar|Param|null, // Default: true
+ *     charset?: scalar|Param|null, // Default: "%kernel.charset%"
+ *     debug?: bool|Param, // Default: "%kernel.debug%"
+ *     strict_variables?: bool|Param, // Default: "%kernel.debug%"
+ *     auto_reload?: scalar|Param|null,
+ *     optimizations?: int|Param,
+ *     default_path?: scalar|Param|null, // The default path used to load templates. // Default: "%kernel.project_dir%/templates"
+ *     file_name_pattern?: Param|string|list<scalar|Param|null>,
+ *     paths?: array<mixed>,
+ *     date?: array{ // The default format options used by the date filter.
+ *         format?: scalar|Param|null, // Default: "F j, Y H:i"
+ *         interval_format?: scalar|Param|null, // Default: "%d days"
+ *         timezone?: scalar|Param|null, // The timezone used when formatting dates, when set to null, the timezone returned by date_default_timezone_get() is used. // Default: null
+ *     },
+ *     number_format?: array{ // The default format options for the number_format filter.
+ *         decimals?: int|Param, // Default: 0
+ *         decimal_point?: scalar|Param|null, // Default: "."
+ *         thousands_separator?: scalar|Param|null, // Default: ","
+ *     },
+ *     mailer?: array{
+ *         html_to_text_converter?: scalar|Param|null, // A service implementing the "Symfony\Component\Mime\HtmlToTextConverter\HtmlToTextConverterInterface". // Default: null
+ *     },
+ * }
+ * @psalm-type SecurityConfig = array{
+ *     access_denied_url?: scalar|Param|null, // Default: null
+ *     session_fixation_strategy?: "none"|"migrate"|"invalidate"|Param, // Default: "migrate"
+ *     hide_user_not_found?: bool|Param, // Deprecated: The "hide_user_not_found" option is deprecated and will be removed in 8.0. Use the "expose_security_errors" option instead.
+ *     expose_security_errors?: \Symfony\Component\Security\Http\Authentication\ExposeSecurityLevel::None|\Symfony\Component\Security\Http\Authentication\ExposeSecurityLevel::AccountStatus|\Symfony\Component\Security\Http\Authentication\ExposeSecurityLevel::All|Param, // Default: "none"
+ *     erase_credentials?: bool|Param, // Default: true
+ *     access_decision_manager?: array{
+ *         strategy?: "affirmative"|"consensus"|"unanimous"|"priority"|Param,
+ *         service?: scalar|Param|null,
+ *         strategy_service?: scalar|Param|null,
+ *         allow_if_all_abstain?: bool|Param, // Default: false
+ *         allow_if_equal_granted_denied?: bool|Param, // Default: true
+ *     },
+ *     password_hashers?: array<Param|string|array{ // Default: []
+ *         algorithm?: scalar|Param|null,
+ *         migrate_from?: Param|string|list<scalar|Param|null>,
+ *         hash_algorithm?: scalar|Param|null, // Name of hashing algorithm for PBKDF2 (i.e. sha256, sha512, etc..) See hash_algos() for a list of supported algorithms. // Default: "sha512"
+ *         key_length?: scalar|Param|null, // Default: 40
+ *         ignore_case?: bool|Param, // Default: false
+ *         encode_as_base64?: bool|Param, // Default: true
+ *         iterations?: scalar|Param|null, // Default: 5000
+ *         cost?: int|Param|null, // Default: null
+ *         memory_cost?: scalar|Param|null, // Default: null
+ *         time_cost?: scalar|Param|null, // Default: null
+ *         id?: scalar|Param|null,
+ *     }>,
+ *     providers?: array<array{ // Default: []
+ *         id?: scalar|Param|null,
+ *         chain?: array{
+ *             providers?: Param|string|list<scalar|Param|null>,
+ *         },
+ *         memory?: array{
+ *             users?: array<array{ // Default: []
+ *                 password?: scalar|Param|null, // Default: null
+ *                 roles?: Param|string|list<scalar|Param|null>,
+ *             }>,
+ *         },
+ *         ldap?: array{
+ *             service?: scalar|Param|null,
+ *             base_dn?: scalar|Param|null,
+ *             search_dn?: scalar|Param|null, // Default: null
+ *             search_password?: scalar|Param|null, // Default: null
+ *             extra_fields?: list<scalar|Param|null>,
+ *             default_roles?: Param|string|list<scalar|Param|null>,
+ *             role_fetcher?: scalar|Param|null, // Default: null
+ *             uid_key?: scalar|Param|null, // Default: "sAMAccountName"
+ *             filter?: scalar|Param|null, // Default: "({uid_key}={user_identifier})"
+ *             password_attribute?: scalar|Param|null, // Default: null
+ *         },
+ *         entity?: array{
+ *             class?: scalar|Param|null, // The full entity class name of your user class.
+ *             property?: scalar|Param|null, // Default: null
+ *             manager_name?: scalar|Param|null, // Default: null
+ *         },
+ *     }>,
+ *     firewalls?: array<array{ // Default: []
+ *         pattern?: scalar|Param|null,
+ *         host?: scalar|Param|null,
+ *         methods?: Param|string|list<scalar|Param|null>,
+ *         security?: bool|Param, // Default: true
+ *         user_checker?: scalar|Param|null, // The UserChecker to use when authenticating users in this firewall. // Default: "security.user_checker"
+ *         request_matcher?: scalar|Param|null,
+ *         access_denied_url?: scalar|Param|null,
+ *         access_denied_handler?: scalar|Param|null,
+ *         entry_point?: scalar|Param|null, // An enabled authenticator name or a service id that implements "Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface".
+ *         provider?: scalar|Param|null,
+ *         stateless?: bool|Param, // Default: false
+ *         lazy?: bool|Param, // Default: false
+ *         context?: scalar|Param|null,
+ *         logout?: array{
+ *             enable_csrf?: bool|Param|null, // Default: null
+ *             csrf_token_id?: scalar|Param|null, // Default: "logout"
+ *             csrf_parameter?: scalar|Param|null, // Default: "_csrf_token"
+ *             csrf_token_manager?: scalar|Param|null,
+ *             path?: scalar|Param|null, // Default: "/logout"
+ *             target?: scalar|Param|null, // Default: "/"
+ *             invalidate_session?: bool|Param, // Default: true
+ *             clear_site_data?: Param|string|list<"*"|"cache"|"cookies"|"storage"|"executionContexts"|Param>,
+ *             delete_cookies?: Param|string|array<array{ // Default: []
+ *                 path?: scalar|Param|null, // Default: null
+ *                 domain?: scalar|Param|null, // Default: null
+ *                 secure?: scalar|Param|null, // Default: false
+ *                 samesite?: scalar|Param|null, // Default: null
+ *                 partitioned?: scalar|Param|null, // Default: false
+ *             }>,
+ *         },
+ *         switch_user?: array{
+ *             provider?: scalar|Param|null,
+ *             parameter?: scalar|Param|null, // Default: "_switch_user"
+ *             role?: scalar|Param|null, // Default: "ROLE_ALLOWED_TO_SWITCH"
+ *             target_route?: scalar|Param|null, // Default: null
+ *         },
+ *         required_badges?: list<scalar|Param|null>,
+ *         custom_authenticators?: list<scalar|Param|null>,
+ *         login_throttling?: array{
+ *             limiter?: scalar|Param|null, // A service id implementing "Symfony\Component\HttpFoundation\RateLimiter\RequestRateLimiterInterface".
+ *             max_attempts?: int|Param, // Default: 5
+ *             interval?: scalar|Param|null, // Default: "1 minute"
+ *             lock_factory?: scalar|Param|null, // The service ID of the lock factory used by the login rate limiter ("auto" to use the default one when the Lock component is configured, or null to disable locking). // Default: "auto"
+ *             cache_pool?: string|Param, // The cache pool to use for storing the limiter state // Default: "cache.rate_limiter"
+ *             storage_service?: string|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool" // Default: null
+ *         },
+ *         x509?: array{
+ *             provider?: scalar|Param|null,
+ *             user?: scalar|Param|null, // Default: "SSL_CLIENT_S_DN_Email"
+ *             credentials?: scalar|Param|null, // Default: "SSL_CLIENT_S_DN"
+ *             user_identifier?: scalar|Param|null, // Default: "emailAddress"
+ *         },
+ *         remote_user?: array{
+ *             provider?: scalar|Param|null,
+ *             user?: scalar|Param|null, // Default: "REMOTE_USER"
+ *         },
+ *         login_link?: array{
+ *             check_route?: scalar|Param|null, // Route that will validate the login link - e.g. "app_login_link_verify".
+ *             check_post_only?: scalar|Param|null, // If true, only HTTP POST requests to "check_route" will be handled by the authenticator. // Default: false
+ *             signature_properties?: list<scalar|Param|null>,
+ *             lifetime?: int|Param, // The lifetime of the login link in seconds. // Default: 600
+ *             max_uses?: int|Param|null, // Max number of times a login link can be used - null means unlimited within lifetime. // Default: null
+ *             used_link_cache?: scalar|Param|null, // Cache service id used to expired links of max_uses is set.
+ *             success_handler?: scalar|Param|null, // A service id that implements Symfony\Component\Security\Http\Authentication\AuthenticationSuccessHandlerInterface.
+ *             failure_handler?: scalar|Param|null, // A service id that implements Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface.
+ *             provider?: scalar|Param|null, // The user provider to load users from.
+ *             secret?: scalar|Param|null, // Default: "%kernel.secret%"
+ *             always_use_default_target_path?: bool|Param, // Default: false
+ *             default_target_path?: scalar|Param|null, // Default: "/"
+ *             login_path?: scalar|Param|null, // Default: "/login"
+ *             target_path_parameter?: scalar|Param|null, // Default: "_target_path"
+ *             use_referer?: bool|Param, // Default: false
+ *             failure_path?: scalar|Param|null, // Default: null
+ *             failure_forward?: bool|Param, // Default: false
+ *             failure_path_parameter?: scalar|Param|null, // Default: "_failure_path"
+ *         },
+ *         form_login?: array{
+ *             provider?: scalar|Param|null,
+ *             remember_me?: bool|Param, // Default: true
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             check_path?: scalar|Param|null, // Default: "/login_check"
+ *             use_forward?: bool|Param, // Default: false
+ *             login_path?: scalar|Param|null, // Default: "/login"
+ *             username_parameter?: scalar|Param|null, // Default: "_username"
+ *             password_parameter?: scalar|Param|null, // Default: "_password"
+ *             csrf_parameter?: scalar|Param|null, // Default: "_csrf_token"
+ *             csrf_token_id?: scalar|Param|null, // Default: "authenticate"
+ *             enable_csrf?: bool|Param, // Default: false
+ *             post_only?: bool|Param, // Default: true
+ *             form_only?: bool|Param, // Default: false
+ *             always_use_default_target_path?: bool|Param, // Default: false
+ *             default_target_path?: scalar|Param|null, // Default: "/"
+ *             target_path_parameter?: scalar|Param|null, // Default: "_target_path"
+ *             use_referer?: bool|Param, // Default: false
+ *             failure_path?: scalar|Param|null, // Default: null
+ *             failure_forward?: bool|Param, // Default: false
+ *             failure_path_parameter?: scalar|Param|null, // Default: "_failure_path"
+ *         },
+ *         form_login_ldap?: array{
+ *             provider?: scalar|Param|null,
+ *             remember_me?: bool|Param, // Default: true
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             check_path?: scalar|Param|null, // Default: "/login_check"
+ *             use_forward?: bool|Param, // Default: false
+ *             login_path?: scalar|Param|null, // Default: "/login"
+ *             username_parameter?: scalar|Param|null, // Default: "_username"
+ *             password_parameter?: scalar|Param|null, // Default: "_password"
+ *             csrf_parameter?: scalar|Param|null, // Default: "_csrf_token"
+ *             csrf_token_id?: scalar|Param|null, // Default: "authenticate"
+ *             enable_csrf?: bool|Param, // Default: false
+ *             post_only?: bool|Param, // Default: true
+ *             form_only?: bool|Param, // Default: false
+ *             always_use_default_target_path?: bool|Param, // Default: false
+ *             default_target_path?: scalar|Param|null, // Default: "/"
+ *             target_path_parameter?: scalar|Param|null, // Default: "_target_path"
+ *             use_referer?: bool|Param, // Default: false
+ *             failure_path?: scalar|Param|null, // Default: null
+ *             failure_forward?: bool|Param, // Default: false
+ *             failure_path_parameter?: scalar|Param|null, // Default: "_failure_path"
+ *             service?: scalar|Param|null, // Default: "ldap"
+ *             dn_string?: scalar|Param|null, // Default: "{user_identifier}"
+ *             query_string?: scalar|Param|null,
+ *             search_dn?: scalar|Param|null, // Default: ""
+ *             search_password?: scalar|Param|null, // Default: ""
+ *         },
+ *         passkey?: array{
+ *             provider?: scalar|Param|null,
+ *             remember_me?: bool|Param, // Default: true
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             check_path?: scalar|Param|null, // Default: "/login/passkey"
+ *             login_path?: scalar|Param|null, // Default: "/login"
+ *             always_use_default_target_path?: bool|Param, // Default: false
+ *             default_target_path?: scalar|Param|null, // Default: "/"
+ *             target_path_parameter?: scalar|Param|null, // Default: "_target_path"
+ *             use_referer?: bool|Param, // Default: false
+ *             failure_path?: scalar|Param|null, // Default: null
+ *             failure_forward?: bool|Param, // Default: false
+ *             failure_path_parameter?: scalar|Param|null, // Default: "_failure_path"
+ *         },
+ *         json_login?: array{
+ *             provider?: scalar|Param|null,
+ *             remember_me?: bool|Param, // Default: true
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             check_path?: scalar|Param|null, // Default: "/login_check"
+ *             use_forward?: bool|Param, // Default: false
+ *             login_path?: scalar|Param|null, // Default: "/login"
+ *             username_path?: scalar|Param|null, // Default: "username"
+ *             password_path?: scalar|Param|null, // Default: "password"
+ *         },
+ *         json_login_ldap?: array{
+ *             provider?: scalar|Param|null,
+ *             remember_me?: bool|Param, // Default: true
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             check_path?: scalar|Param|null, // Default: "/login_check"
+ *             use_forward?: bool|Param, // Default: false
+ *             login_path?: scalar|Param|null, // Default: "/login"
+ *             username_path?: scalar|Param|null, // Default: "username"
+ *             password_path?: scalar|Param|null, // Default: "password"
+ *             service?: scalar|Param|null, // Default: "ldap"
+ *             dn_string?: scalar|Param|null, // Default: "{user_identifier}"
+ *             query_string?: scalar|Param|null,
+ *             search_dn?: scalar|Param|null, // Default: ""
+ *             search_password?: scalar|Param|null, // Default: ""
+ *         },
+ *         access_token?: array{
+ *             provider?: scalar|Param|null,
+ *             remember_me?: bool|Param, // Default: true
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             realm?: scalar|Param|null, // Default: null
+ *             token_extractors?: Param|string|list<scalar|Param|null>,
+ *             token_handler?: Param|string|array{
+ *                 id?: scalar|Param|null,
+ *                 oidc_user_info?: Param|string|array{
+ *                     base_uri?: scalar|Param|null, // Base URI of the userinfo endpoint on the OIDC server, or the OIDC server URI to use the discovery (require "discovery" to be configured). The latter must end with a slash when it has a path, as the discovery path is resolved against it as a relative URL.
+ *                     discovery?: array{ // Enable the OIDC discovery.
+ *                         cache?: array{
+ *                             id?: scalar|Param|null, // Cache service id to use to cache the OIDC discovery configuration.
+ *                         },
+ *                     },
+ *                     claim?: scalar|Param|null, // Claim which contains the user identifier (e.g. sub, email, etc.). // Default: "sub"
+ *                     client?: scalar|Param|null, // HttpClient service id to use to call the OIDC server.
+ *                 },
+ *                 oidc?: array{
+ *                     discovery?: array{ // Enable the OIDC discovery.
+ *                         base_uri?: Param|string|list<scalar|Param|null>,
+ *                         cache?: array{
+ *                             id?: scalar|Param|null, // Cache service id to use to cache the OIDC discovery configuration.
+ *                         },
+ *                     },
+ *                     claim?: scalar|Param|null, // Claim which contains the user identifier (e.g.: sub, email..). // Default: "sub"
+ *                     audience?: scalar|Param|null, // Audience set in the token, for validation purpose.
+ *                     issuers?: list<scalar|Param|null>,
+ *                     algorithm?: array<mixed>,
+ *                     algorithms?: list<scalar|Param|null>,
+ *                     key?: scalar|Param|null, // Deprecated: The "key" option is deprecated and will be removed in 8.0. Use the "keyset" option instead. // JSON-encoded JWK used to sign the token (must contain a "kty" key).
+ *                     keyset?: scalar|Param|null, // JSON-encoded JWKSet used to sign the token (must contain a list of valid public keys).
+ *                     encryption?: bool|array{
+ *                         enabled?: bool|Param, // Default: false
+ *                         enforce?: bool|Param, // When enabled, the token shall be encrypted. // Default: false
+ *                         algorithms?: list<scalar|Param|null>,
+ *                         keyset?: scalar|Param|null, // JSON-encoded JWKSet used to decrypt the token (must contain a list of valid private keys).
+ *                     },
+ *                 },
+ *                 cas?: array{
+ *                     validation_url?: scalar|Param|null, // CAS server validation URL
+ *                     prefix?: scalar|Param|null, // CAS prefix // Default: "cas"
+ *                     http_client?: scalar|Param|null, // HTTP Client service // Default: null
+ *                 },
+ *                 oauth2?: scalar|Param|null,
+ *             },
+ *         },
+ *         http_basic?: array{
+ *             provider?: scalar|Param|null,
+ *             realm?: scalar|Param|null, // Default: "Secured Area"
+ *         },
+ *         http_basic_ldap?: array{
+ *             provider?: scalar|Param|null,
+ *             realm?: scalar|Param|null, // Default: "Secured Area"
+ *             service?: scalar|Param|null, // Default: "ldap"
+ *             dn_string?: scalar|Param|null, // Default: "{user_identifier}"
+ *             query_string?: scalar|Param|null,
+ *             search_dn?: scalar|Param|null, // Default: ""
+ *             search_password?: scalar|Param|null, // Default: ""
+ *         },
+ *         remember_me?: array{
+ *             secret?: scalar|Param|null, // Default: "%kernel.secret%"
+ *             service?: scalar|Param|null,
+ *             user_providers?: Param|string|list<scalar|Param|null>,
+ *             catch_exceptions?: bool|Param, // Default: true
+ *             signature_properties?: list<scalar|Param|null>,
+ *             token_provider?: Param|string|array{
+ *                 service?: scalar|Param|null, // The service ID of a custom remember-me token provider.
+ *                 doctrine?: bool|array{
+ *                     enabled?: bool|Param, // Default: false
+ *                     connection?: scalar|Param|null, // Default: null
+ *                 },
+ *             },
+ *             token_verifier?: scalar|Param|null, // The service ID of a custom rememberme token verifier.
+ *             name?: scalar|Param|null, // Default: "REMEMBERME"
+ *             lifetime?: int|Param, // Default: 31536000
+ *             path?: scalar|Param|null, // Default: "/"
+ *             domain?: scalar|Param|null, // Default: null
+ *             secure?: true|false|"auto"|Param, // Defaults to the value of "framework.session.cookie_secure", or to "auto".
+ *             httponly?: bool|Param, // Default: true
+ *             samesite?: null|"lax"|"strict"|"none"|Param, // Defaults to the value of "framework.session.cookie_samesite", or to "lax".
+ *             always_remember_me?: bool|Param, // Default: false
+ *             remember_me_parameter?: scalar|Param|null, // Default: "_remember_me"
+ *         },
+ *         two_factor?: array{
+ *             check_path?: scalar|Param|null, // Default: "/2fa_check"
+ *             post_only?: bool|Param, // Default: true
+ *             auth_form_path?: scalar|Param|null, // Default: "/2fa"
+ *             always_use_default_target_path?: bool|Param, // Default: false
+ *             default_target_path?: scalar|Param|null, // Default: "/"
+ *             success_handler?: scalar|Param|null, // Default: null
+ *             failure_handler?: scalar|Param|null, // Default: null
+ *             authentication_required_handler?: scalar|Param|null, // Default: null
+ *             auth_code_parameter_name?: scalar|Param|null, // Default: "_auth_code"
+ *             trusted_parameter_name?: scalar|Param|null, // Default: "_trusted"
+ *             remember_me_sets_trusted?: scalar|Param|null, // Default: false
+ *             multi_factor?: bool|Param, // Default: false
+ *             prepare_on_login?: bool|Param, // Default: false
+ *             prepare_on_access_denied?: bool|Param, // Default: false
+ *             enable_csrf?: scalar|Param|null, // Default: false
+ *             csrf_parameter?: scalar|Param|null, // Default: "_csrf_token"
+ *             csrf_token_id?: scalar|Param|null, // Default: "two_factor"
+ *             csrf_header?: scalar|Param|null, // Default: null
+ *             csrf_token_manager?: scalar|Param|null, // Default: "scheb_two_factor.csrf_token_manager"
+ *             time_limit?: scalar|Param|null, // Default: 300
+ *             provider?: scalar|Param|null, // Default: null
+ *         },
+ *     }>,
+ *     access_control?: list<array{ // Default: []
+ *         request_matcher?: scalar|Param|null, // Default: null
+ *         requires_channel?: scalar|Param|null, // Default: null
+ *         path?: scalar|Param|null, // Use the urldecoded format. // Default: null
+ *         host?: scalar|Param|null, // Default: null
+ *         port?: int|Param|null, // Default: null
+ *         ips?: Param|string|list<scalar|Param|null>,
+ *         attributes?: array<scalar|Param|null>,
+ *         route?: scalar|Param|null, // Default: null
+ *         methods?: Param|string|list<scalar|Param|null>,
+ *         allow_if?: scalar|Param|null, // Default: null
+ *         roles?: Param|string|list<scalar|Param|null>,
+ *     }>,
+ *     role_hierarchy?: array<Param|string|list<scalar|Param|null>>,
+ * }
+ * @psalm-type SchebTwoFactorConfig = array{
+ *     persister?: scalar|Param|null, // Default: "scheb_two_factor.persister.doctrine"
+ *     model_manager_name?: scalar|Param|null, // Default: null
+ *     security_tokens?: list<scalar|Param|null>,
+ *     ip_whitelist?: list<scalar|Param|null>,
+ *     ip_whitelist_provider?: scalar|Param|null, // Default: "scheb_two_factor.default_ip_whitelist_provider"
+ *     two_factor_token_factory?: scalar|Param|null, // Default: "scheb_two_factor.default_token_factory"
+ *     two_factor_provider_decider?: scalar|Param|null, // Default: "scheb_two_factor.default_provider_decider"
+ *     two_factor_condition?: scalar|Param|null, // Default: null
+ *     code_reuse_cache?: scalar|Param|null, // Default: null
+ *     code_reuse_cache_duration?: int|Param, // Default: 60
+ *     code_reuse_default_handler?: scalar|Param|null, // Default: null
+ *     trusted_device?: bool|array{
+ *         enabled?: scalar|Param|null, // Default: false
+ *         manager?: scalar|Param|null, // Default: "scheb_two_factor.default_trusted_device_manager"
+ *         lifetime?: int|Param, // Default: 5184000
+ *         extend_lifetime?: bool|Param, // Default: false
+ *         key?: scalar|Param|null, // Default: null
+ *         cookie_name?: scalar|Param|null, // Default: "trusted_device"
+ *         cookie_secure?: true|false|"auto"|Param, // Default: "auto"
+ *         cookie_domain?: scalar|Param|null, // Default: null
+ *         cookie_path?: scalar|Param|null, // Default: "/"
+ *         cookie_same_site?: scalar|Param|null, // Default: "lax"
+ *     },
+ *     backup_codes?: bool|array{
+ *         enabled?: scalar|Param|null, // Default: false
+ *         manager?: scalar|Param|null, // Default: "scheb_two_factor.default_backup_code_manager"
+ *     },
+ * }
+ * @psalm-type TwigExtraConfig = array{
+ *     cache?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     clock?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     html?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     markdown?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     intl?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     cssinliner?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     inky?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     string?: bool|array{
+ *         enabled?: bool|Param, // Default: true
+ *     },
+ *     commonmark?: array{
+ *         renderer?: array{ // Array of options for rendering HTML.
+ *             block_separator?: scalar|Param|null,
+ *             inner_separator?: scalar|Param|null,
+ *             soft_break?: scalar|Param|null,
+ *         },
+ *         html_input?: "strip"|"allow"|"escape"|Param, // How to handle HTML input.
+ *         allow_unsafe_links?: bool|Param, // Remove risky link and image URLs by setting this to false. // Default: true
+ *         max_nesting_level?: int|Param, // The maximum nesting level for blocks. // Default: 9223372036854775807
+ *         max_delimiters_per_line?: int|Param, // The maximum number of strong/emphasis delimiters per line. // Default: 9223372036854775807
+ *         slug_normalizer?: array{ // Array of options for configuring how URL-safe slugs are created.
+ *             instance?: mixed,
+ *             max_length?: int|Param, // Default: 255
+ *             unique?: mixed,
+ *         },
+ *         commonmark?: array{ // Array of options for configuring the CommonMark core extension.
+ *             enable_em?: bool|Param, // Default: true
+ *             enable_strong?: bool|Param, // Default: true
+ *             use_asterisk?: bool|Param, // Default: true
+ *             use_underscore?: bool|Param, // Default: true
+ *             unordered_list_markers?: list<scalar|Param|null>,
+ *         },
+ *         ...<string, mixed>
+ *     },
+ * }
+ * @psalm-type AustralToolsConfig = array{
+ *     status?: array{
+ *         cache_pool?: scalar|Param|null, // Cache pool (PSR-6) of the heartbeats of the commands, shared by the worker and the application when they run in different containers or servers // Default: "cache.app"
+ *         ttl?: int|Param, // Seconds after which a command without heartbeat is seen as stopped // Default: 30
+ *     },
+ * }
+ * @psalm-type DoctrineConfig = array{
+ *     dbal?: array{
+ *         default_connection?: scalar|Param|null,
+ *         types?: array<Param|string|array{ // Default: []
+ *             class?: scalar|Param|null,
+ *         }>,
+ *         driver_schemes?: array<scalar|Param|null>,
+ *         connections?: array<array{ // Default: []
+ *             url?: scalar|Param|null, // A URL with connection information; any parameter value parsed from this string will override explicitly set parameters
+ *             dbname?: scalar|Param|null,
+ *             host?: scalar|Param|null, // Defaults to "localhost" at runtime.
+ *             port?: scalar|Param|null, // Defaults to null at runtime.
+ *             user?: scalar|Param|null, // Defaults to "root" at runtime.
+ *             password?: scalar|Param|null, // Defaults to null at runtime.
+ *             dbname_suffix?: scalar|Param|null, // Adds the given suffix to the configured database name, this option has no effects for the SQLite platform
+ *             application_name?: scalar|Param|null,
+ *             charset?: scalar|Param|null,
+ *             path?: scalar|Param|null,
+ *             memory?: bool|Param,
+ *             unix_socket?: scalar|Param|null, // The unix socket to use for MySQL
+ *             persistent?: bool|Param, // True to use as persistent connection for the ibm_db2 driver
+ *             protocol?: scalar|Param|null, // The protocol to use for the ibm_db2 driver (default to TCPIP if omitted)
+ *             service?: bool|Param, // True to use SERVICE_NAME as connection parameter instead of SID for Oracle
+ *             servicename?: scalar|Param|null, // Overrules dbname parameter if given and used as SERVICE_NAME or SID connection parameter for Oracle depending on the service parameter.
+ *             sessionMode?: scalar|Param|null, // The session mode to use for the oci8 driver
+ *             server?: scalar|Param|null, // The name of a running database server to connect to for SQL Anywhere.
+ *             default_dbname?: scalar|Param|null, // Override the default database (postgres) to connect to for PostgreSQL connection.
+ *             sslmode?: scalar|Param|null, // Determines whether or with what priority a SSL TCP/IP connection will be negotiated with the server for PostgreSQL.
+ *             sslrootcert?: scalar|Param|null, // The name of a file containing SSL certificate authority (CA) certificate(s). If the file exists, the server's certificate will be verified to be signed by one of these authorities.
+ *             sslcert?: scalar|Param|null, // The path to the SSL client certificate file for PostgreSQL.
+ *             sslkey?: scalar|Param|null, // The path to the SSL client key file for PostgreSQL.
+ *             sslcrl?: scalar|Param|null, // The file name of the SSL certificate revocation list for PostgreSQL.
+ *             pooled?: bool|Param, // True to use a pooled server with the oci8/pdo_oracle driver
+ *             MultipleActiveResultSets?: bool|Param, // Configuring MultipleActiveResultSets for the pdo_sqlsrv driver
+ *             instancename?: scalar|Param|null, // Optional parameter, complete whether to add the INSTANCE_NAME parameter in the connection. It is generally used to connect to an Oracle RAC server to select the name of a particular instance.
+ *             connectstring?: scalar|Param|null, // Complete Easy Connect connection descriptor, see https://docs.oracle.com/database/121/NETAG/naming.htm.When using this option, you will still need to provide the user and password parameters, but the other parameters will no longer be used. Note that when using this parameter, the getHost and getPort methods from Doctrine\DBAL\Connection will no longer function as expected.
+ *             driver?: scalar|Param|null, // Default: "pdo_mysql"
+ *             auto_commit?: bool|Param,
+ *             schema_filter?: scalar|Param|null,
+ *             logging?: bool|Param, // Default: true
+ *             profiling?: bool|Param, // Default: true
+ *             profiling_collect_backtrace?: bool|Param, // Enables collecting backtraces when profiling is enabled // Default: false
+ *             profiling_collect_schema_errors?: bool|Param, // Enables collecting schema errors when profiling is enabled // Default: true
+ *             server_version?: scalar|Param|null,
+ *             idle_connection_ttl?: int|Param, // Default: 600
+ *             driver_class?: scalar|Param|null,
+ *             wrapper_class?: scalar|Param|null,
+ *             keep_replica?: bool|Param,
+ *             options?: array<mixed>,
+ *             mapping_types?: array<scalar|Param|null>,
+ *             default_table_options?: array<scalar|Param|null>,
+ *             schema_manager_factory?: scalar|Param|null, // Default: "doctrine.dbal.default_schema_manager_factory"
+ *             result_cache?: scalar|Param|null,
+ *             replicas?: array<array{ // Default: []
+ *                 url?: scalar|Param|null, // A URL with connection information; any parameter value parsed from this string will override explicitly set parameters
+ *                 dbname?: scalar|Param|null,
+ *                 host?: scalar|Param|null, // Defaults to "localhost" at runtime.
+ *                 port?: scalar|Param|null, // Defaults to null at runtime.
+ *                 user?: scalar|Param|null, // Defaults to "root" at runtime.
+ *                 password?: scalar|Param|null, // Defaults to null at runtime.
+ *                 dbname_suffix?: scalar|Param|null, // Adds the given suffix to the configured database name, this option has no effects for the SQLite platform
+ *                 application_name?: scalar|Param|null,
+ *                 charset?: scalar|Param|null,
+ *                 path?: scalar|Param|null,
+ *                 memory?: bool|Param,
+ *                 unix_socket?: scalar|Param|null, // The unix socket to use for MySQL
+ *                 persistent?: bool|Param, // True to use as persistent connection for the ibm_db2 driver
+ *                 protocol?: scalar|Param|null, // The protocol to use for the ibm_db2 driver (default to TCPIP if omitted)
+ *                 service?: bool|Param, // True to use SERVICE_NAME as connection parameter instead of SID for Oracle
+ *                 servicename?: scalar|Param|null, // Overrules dbname parameter if given and used as SERVICE_NAME or SID connection parameter for Oracle depending on the service parameter.
+ *                 sessionMode?: scalar|Param|null, // The session mode to use for the oci8 driver
+ *                 server?: scalar|Param|null, // The name of a running database server to connect to for SQL Anywhere.
+ *                 default_dbname?: scalar|Param|null, // Override the default database (postgres) to connect to for PostgreSQL connection.
+ *                 sslmode?: scalar|Param|null, // Determines whether or with what priority a SSL TCP/IP connection will be negotiated with the server for PostgreSQL.
+ *                 sslrootcert?: scalar|Param|null, // The name of a file containing SSL certificate authority (CA) certificate(s). If the file exists, the server's certificate will be verified to be signed by one of these authorities.
+ *                 sslcert?: scalar|Param|null, // The path to the SSL client certificate file for PostgreSQL.
+ *                 sslkey?: scalar|Param|null, // The path to the SSL client key file for PostgreSQL.
+ *                 sslcrl?: scalar|Param|null, // The file name of the SSL certificate revocation list for PostgreSQL.
+ *                 pooled?: bool|Param, // True to use a pooled server with the oci8/pdo_oracle driver
+ *                 MultipleActiveResultSets?: bool|Param, // Configuring MultipleActiveResultSets for the pdo_sqlsrv driver
+ *                 instancename?: scalar|Param|null, // Optional parameter, complete whether to add the INSTANCE_NAME parameter in the connection. It is generally used to connect to an Oracle RAC server to select the name of a particular instance.
+ *                 connectstring?: scalar|Param|null, // Complete Easy Connect connection descriptor, see https://docs.oracle.com/database/121/NETAG/naming.htm.When using this option, you will still need to provide the user and password parameters, but the other parameters will no longer be used. Note that when using this parameter, the getHost and getPort methods from Doctrine\DBAL\Connection will no longer function as expected.
+ *                 ...<string, mixed>
+ *             }>,
+ *             ...<string, mixed>
+ *         }>,
+ *         ...<string, mixed>
+ *     },
+ *     orm?: array{
+ *         default_entity_manager?: scalar|Param|null,
+ *         enable_native_lazy_objects?: bool|Param, // Deprecated: The "enable_native_lazy_objects" option is deprecated and will be removed in DoctrineBundle 4.0, as native lazy objects are now always enabled. // Default: true
+ *         controller_resolver?: bool|array{
+ *             enabled?: bool|Param, // Default: true
+ *             auto_mapping?: bool|Param, // Deprecated: The "doctrine.orm.controller_resolver.auto_mapping.auto_mapping" option is deprecated and will be removed in DoctrineBundle 4.0, as it only accepts `false` since 3.0. // Set to true to enable using route placeholders as lookup criteria when the primary key doesn't match the argument name // Default: false
+ *             evict_cache?: bool|Param, // Set to true to fetch the entity from the database instead of using the cache, if any // Default: false
+ *         },
+ *         entity_managers?: array<array{ // Default: []
+ *             query_cache_driver?: Param|string|array{
+ *                 type?: scalar|Param|null, // Default: null
+ *                 id?: scalar|Param|null,
+ *                 pool?: scalar|Param|null,
+ *             },
+ *             metadata_cache_driver?: Param|string|array{
+ *                 type?: scalar|Param|null, // Default: null
+ *                 id?: scalar|Param|null,
+ *                 pool?: scalar|Param|null,
+ *             },
+ *             result_cache_driver?: Param|string|array{
+ *                 type?: scalar|Param|null, // Default: null
+ *                 id?: scalar|Param|null,
+ *                 pool?: scalar|Param|null,
+ *             },
+ *             entity_listeners?: array{
+ *                 entities?: array<array{ // Default: []
+ *                     listeners?: array<array{ // Default: []
+ *                         events?: list<array{ // Default: []
+ *                             type?: scalar|Param|null,
+ *                             method?: scalar|Param|null, // Default: null
+ *                         }>,
+ *                     }>,
+ *                 }>,
+ *                 ...<string, mixed>
+ *             },
+ *             connection?: scalar|Param|null,
+ *             class_metadata_factory_name?: scalar|Param|null, // Default: "Doctrine\\ORM\\Mapping\\ClassMetadataFactory"
+ *             default_repository_class?: scalar|Param|null, // Default: "Doctrine\\ORM\\EntityRepository"
+ *             auto_mapping?: scalar|Param|null, // Default: false
+ *             auto_discover_entities?: bool|Param|null, // Registers all entity classes discovered by the container scan, removing the need for explicit "mappings". When not set, enabled if neither "mappings" nor "auto_mapping" is configured and Symfony 8.2 and doctrine/orm 3.6 are available. // Default: null
+ *             naming_strategy?: scalar|Param|null, // Default: "doctrine.orm.naming_strategy.default"
+ *             quote_strategy?: scalar|Param|null, // Default: "doctrine.orm.quote_strategy.default"
+ *             typed_field_mapper?: scalar|Param|null, // Default: "doctrine.orm.typed_field_mapper.default"
+ *             entity_listener_resolver?: scalar|Param|null, // Default: null
+ *             fetch_mode_subselect_batch_size?: scalar|Param|null,
+ *             use_schema_editor_api?: bool|Param|null, // Set to "true" or "false" to explicitly opt in or out of the schema editor API for schema generation. Requires doctrine/dbal 4.5 or higher and doctrine/orm 3.8 or higher. // Default: null
+ *             repository_factory?: scalar|Param|null, // Default: "doctrine.orm.container_repository_factory"
+ *             schema_ignore_classes?: list<scalar|Param|null>,
+ *             validate_xml_mapping?: bool|Param, // Set to "true" to opt-in to the new mapping driver mode that was added in Doctrine ORM 2.14 and will be mandatory in ORM 3.0. See https://github.com/doctrine/orm/pull/6728. // Default: false
+ *             second_level_cache?: array{
+ *                 region_cache_driver?: Param|string|array{
+ *                     type?: scalar|Param|null, // Default: null
+ *                     id?: scalar|Param|null,
+ *                     pool?: scalar|Param|null,
+ *                 },
+ *                 region_lock_lifetime?: scalar|Param|null, // Default: 60
+ *                 log_enabled?: bool|Param, // Default: true
+ *                 region_lifetime?: scalar|Param|null, // Default: 3600
+ *                 enabled?: bool|Param, // Default: true
+ *                 factory?: scalar|Param|null,
+ *                 regions?: array<array{ // Default: []
+ *                     cache_driver?: Param|string|array{
+ *                         type?: scalar|Param|null, // Default: null
+ *                         id?: scalar|Param|null,
+ *                         pool?: scalar|Param|null,
+ *                     },
+ *                     lock_path?: scalar|Param|null, // Default: "%kernel.cache_dir%/doctrine/orm/slc/filelock"
+ *                     lock_lifetime?: scalar|Param|null, // Default: 60
+ *                     type?: scalar|Param|null, // Default: "default"
+ *                     lifetime?: scalar|Param|null, // Default: null
+ *                     service?: scalar|Param|null,
+ *                     name?: scalar|Param|null,
+ *                 }>,
+ *                 loggers?: array<array{ // Default: []
+ *                     name?: scalar|Param|null,
+ *                     service?: scalar|Param|null,
+ *                 }>,
+ *             },
+ *             hydrators?: array<scalar|Param|null>,
+ *             mappings?: array<Param|bool|string|array{ // Default: []
+ *                 mapping?: scalar|Param|null, // Default: true
+ *                 type?: scalar|Param|null,
+ *                 dir?: scalar|Param|null,
+ *                 alias?: scalar|Param|null, // Deprecated: The "doctrine.orm.entity_managers..mappings..alias.alias" option is deprecated and will be removed in DoctrineBundle 4.0, as Doctrine ORM no longer supports entity namespace aliases.
+ *                 prefix?: scalar|Param|null,
+ *                 is_bundle?: bool|Param,
+ *             }>,
+ *             dql?: array{
+ *                 string_functions?: array<scalar|Param|null>,
+ *                 numeric_functions?: array<scalar|Param|null>,
+ *                 datetime_functions?: array<scalar|Param|null>,
+ *             },
+ *             filters?: array<Param|string|array{ // Default: []
+ *                 class?: scalar|Param|null,
+ *                 enabled?: bool|Param, // Default: false
+ *                 parameters?: array<mixed>,
+ *                 ...<string, mixed>
+ *             }>,
+ *             identity_generation_preferences?: array<scalar|Param|null>,
+ *         }>,
+ *         resolve_target_entities?: array<scalar|Param|null>,
+ *         ...<string, mixed>
+ *     },
+ * }
+ * @psalm-type AustralEntityFileConfig = array{
+ *     compression?: array{
+ *         command?: scalar|Param|null,
+ *         options?: list<array{ // Default: []
+ *             quality?: scalar|Param|null,
+ *             level?: scalar|Param|null,
+ *         }>,
+ *     },
+ *     cropper?: list<array{ // Default: {"desktop":{"name":"desktop","picto":"austral-picto/monitor","ratio":""},"tablet":{"name":"tablet","picto":"austral-picto/pad","ratio":""},"mobile":{"name":"mobile","picto":"austral-picto/smartphone","ratio":""}}
+ *         name?: scalar|Param|null,
+ *         picto?: scalar|Param|null,
+ *         ratio?: scalar|Param|null,
+ *     }>,
+ *     image_size?: list<array{ // Default: {"default":{"width":{"max":10000,"min":100},"height":{"max":10000,"min":100}}}
+ *         width?: array{
+ *             min?: scalar|Param|null,
+ *             max?: scalar|Param|null,
+ *         },
+ *         height?: array{
+ *             min?: scalar|Param|null,
+ *             max?: scalar|Param|null,
+ *         },
+ *     }>,
+ *     uploads?: list<array{ // Default: {"default_image":{"size":{"max":"100M"},"mimeTypes":["image/jpg","image/jpeg","image/png","image/gif","image/svg","image/svg+xml"],"errors":{"maxSize":"file.errors.maxSize","mimeTypes":"file.errors.mimeTypes"}},"default_file":{"size":{"max":"100M"},"mimeTypes":["image/jpg","image/jpeg","image/png","image/gif","image/tiff","image/webp","image/svg+xml","image/heif","image/heic","image/heif-sequence","image/heic-sequence","application/pdf","application/x-pdf","application/acrobat","applications/vnd.pdf","text/pdf","text/x-pdf","application/postscript","application/eps","application/x-eps","image/eps","image/x-eps","application/postscript","application/zip","application/x-rar-compressed","application/octet-stream"],"errors":{"maxSize":"file.errors.maxSize","mimeTypes":"file.errors.mimeTypes"}}}
+ *         size?: array{
+ *             max?: scalar|Param|null, // Default: "1024k"
+ *         },
+ *         mimeTypes?: list<scalar|Param|null>,
+ *         errors?: array{
+ *             maxSize?: scalar|Param|null,
+ *             mimeTypes?: scalar|Param|null,
+ *         },
+ *         visibility?: "public"|"private"|Param, // Storage of the files of the fields using this rule: public (default) or private.
+ *     }>,
+ *     private?: array{
+ *         path?: scalar|Param|null, // Root folder of the private files (uploads/ and thumbnail/), outside of the public folder and of var/. // Default: "%kernel.project_dir%/storage"
+ *         access_role?: scalar|Param|null, // Role granted by the default voter (role hierarchy applied); null: the default voter always abstains. // Default: "ROLE_ADMIN_ACCESS"
+ *         x_accel_redirect?: array{
+ *             enabled?: bool|Param, // Lets nginx send the private files (X-Accel-Redirect header) instead of PHP. // Default: false
+ *             prefix?: scalar|Param|null, // Internal nginx location whose alias is the private folder. // Default: "/protected-uploads"
+ *         },
+ *     },
+ *     max_pixels?: int|Param, // Maximum number of pixels (width x height, read from the header) of a picture that is decoded: above, an upload or an import is refused and no thumbnail is generated. GD does not respect memory_limit. // Default: 40000000
+ *     remote_import?: array{
+ *         max_size?: scalar|Param|null, // Maximum size of an imported file ("10M", "512k" or bytes, at most 50M); the sizeMax of the field can lower it. // Default: "10M"
+ *         timeout?: float|Param, // Timeout of the download in seconds (at most 60): idle timeout of each request, and the whole download, redirections included, is bounded to 3 times this value. // Default: 10.0
+ *     },
+ * }
+ * @psalm-type AustralSecurityConfig = array{
+ *     entities?: array{
+ *         user?: scalar|Param|null, // Default: "App\\Entity\\Austral\\SecurityBundle\\User"
+ *         role?: scalar|Param|null, // Default: "App\\Entity\\Austral\\SecurityBundle\\Role"
+ *         group?: scalar|Param|null, // Default: "App\\Entity\\Austral\\SecurityBundle\\Group"
+ *         object_right?: scalar|Param|null, // Needed only by the admin modules with the object rights // Default: "App\\Entity\\Austral\\SecurityBundle\\ObjectRight"
+ *         passkey?: scalar|Param|null, // Needed only by the firewalls with "passkey" // Default: "App\\Entity\\Austral\\SecurityBundle\\Passkey"
+ *     },
+ *     password_reset?: array{
+ *         lifetime?: int|Param, // Seconds a password reset link is valid // Default: 3600
+ *         request_interval?: int|Param, // Seconds before a new link can be requested // Default: 60
+ *     },
+ *     two_factor?: array{
+ *         methods?: list<"totp"|"email"|Param>,
+ *         issuer?: scalar|Param|null, // Name of the account in the authenticator application // Default: "Austral"
+ *         encryption_key?: scalar|Param|null, // 32 random bytes in base64, from the environment (openssl rand -base64 32) // Default: null
+ *         required_roles?: list<scalar|Param|null>,
+ *         recovery_codes?: int|Param, // Number of recovery codes, each one used once // Default: 10
+ *         email_code?: array{
+ *             lifetime?: int|Param, // Seconds a code sent by email is valid // Default: 600
+ *             interval?: int|Param, // Seconds before a new code can be sent // Default: 60
+ *         },
+ *         attempts?: array{
+ *             limit?: int|Param, // Codes a user can give in the interval, all his sessions together // Default: 5
+ *             interval?: int|Param, // Seconds // Default: 900
+ *         },
+ *     },
+ *     passkey?: array{
+ *         relying_party_id?: scalar|Param|null, // Domain of the passkeys: the host of the page by default, a parent domain to share them between its subdomains // Default: null
+ *         relying_party_name?: scalar|Param|null, // Name of the site, shown by some browsers // Default: "Austral"
+ *     },
+ * }
+ * @psalm-type AustralHttpConfig = array{
+ *     default_language?: scalar|Param|null, // Language without _locale; the default locale of Symfony (framework.default_locale) when it is not set.
+ *     languages?: list<scalar|Param|null>,
+ *     env?: array{
+ *         current?: scalar|Param|null,
+ *         list?: list<scalar|Param|null>,
+ *     },
+ *     compression_gzip?: list<scalar|Param|null>,
+ *     content_security_policy?: array<array{ // Default: []
+ *         enabled?: scalar|Param|null, // Default: null
+ *         report_only?: scalar|Param|null, // Default: null
+ *         report?: scalar|Param|null, // Default: null
+ *         directives?: array<mixed>,
+ *     }>,
+ *     security_headers?: array<array<scalar|Param|null>>,
+ *     content_security_policy_report?: array{
+ *         log_level?: "emergency"|"alert"|"critical"|"error"|"warning"|"notice"|"info"|"debug"|Param, // PSR-3 level of the log of a violation report (channel austral_csp). // Default: "warning"
+ *     },
+ *     maintenance?: array{
+ *         enabled?: bool|Param, // Global switch: every site in maintenance (an environment variable for a deployment); it wins over the switches of the bundles (a domain...). // Default: false
+ *         retry_after?: int|Param, // Seconds of the header Retry-After of the answer of the maintenance; 0 for no header. // Default: 3600
+ *         except?: list<scalar|Param|null>,
+ *         template?: scalar|Param|null, // Twig template of the page of the maintenance. // Default: "@AustralHttp/maintenance.html.twig"
+ *         banner_template?: scalar|Param|null, // Twig template of the banner of the pages seen during the maintenance by a visitor let through. // Default: "@AustralHttp/maintenance_banner.html.twig"
+ *     },
+ * }
+ * @psalm-type AustralDesignConfig = array{
+ *     picto?: array{ // Pictos of the component Austral:Picto: SVG files named by their path without extension (austral-picto/check)
+ *         paths?: list<scalar|Param|null>,
+ *         default?: scalar|Param|null, // Picto rendered when the component has no name, or a name that no folder and no provider has // Default: "austral-picto/circle-help"
+ *         sources?: list<scalar|Param|null>,
+ *     },
+ * }
+ * @psalm-type AustralAdminConfig = array{
+ *     path?: scalar|Param|null, // Prefix of the URLs of the admin, "/" only with a host // Default: "/austral-admin"
+ *     host?: scalar|Param|null, // Host of the admin (admin.example.com): its routes only match this host and their URLs are generated on it; null for every host // Default: null
+ *     name?: scalar|Param|null, // Name of the project in the admin // Default: "Austral"
+ *     build?: scalar|Param|null, // entrypoints.json of the build of the project (Webpack Encore, encore.mjs), read by austral_admin_styles() and austral_admin_scripts() // Default: "%kernel.project_dir%/public/build/entrypoints.json"
+ *     languages?: array{
+ *         interface?: list<scalar|Param|null>,
+ *         content?: list<scalar|Param|null>,
+ *     },
+ *     reload_trigger?: array{
+ *         enabled?: bool|Param, // Enable reload trigger interface // Default: true
+ *     },
+ *     list?: array{
+ *         per_page?: int|Param, // Entities by page, 0 for no pagination // Default: 30
+ *     },
+ *     batch_actions?: bool|Param, // Actions on the entities selected in the lists, for every entity module (a module changes it with "batchActions") // Default: false
+ *     object_rights?: bool|Param, // Rights by object, for every entity module (a module changes it with "objectRights"); needs a rule (service tagged "austral.admin.object_right", e.g. austral/security-bundle) // Default: false
+ *     export?: array{
+ *         csv_delimiter?: scalar|Param|null, // Default: ","
+ *     },
+ *     mail?: array{ // Sender of the password reset, login link and two-factor code mails (symfony/mailer), no mail when null
+ *         from?: scalar|Param|null, // Default: null
+ *         from_name?: scalar|Param|null, // Default: null
+ *     },
+ *     security?: array{
+ *         password_reset?: bool|Param, // Pages "password forgotten" and "reset", the mails need "mail.from" // Default: false
+ *         login_link?: bool|Param, // Page "login link", needs "login_link" in the firewall austral_admin of security.yaml, the mails need "mail.from" // Default: false
+ *         two_factor?: bool|Param, // Pages of the two-factor authentication, needs SchebTwoFactorBundle, "austral_security.two_factor.encryption_key" and "two_factor" in the firewall austral_admin of security.yaml; the codes by email need "mail.from" // Default: false
+ *         passkey?: bool|Param, // Login with a passkey and passkeys of my account, needs the entity Passkey of austral/security-bundle and "passkey" in the firewall austral_admin of security.yaml; HTTPS is needed, except on localhost // Default: false
+ *         background?: scalar|Param|null, // Image of the right column of the login pages (path or URL, given to asset()), null for no image // Default: "/bundles/australdesign/images/austral.jpg"
+ *         website_url?: scalar|Param|null, // URL of the link "Back to the website" of the login pages, null to hide the link // Default: "/"
+ *         credits?: array{ // Credits line at the bottom of the login pages, hidden when the label is null
+ *             label?: scalar|Param|null, // Text of the credits // Default: "Powered by"
+ *             link_entitled?: scalar|Param|null, // Link entitled of the credits // Default: "Austral"
+ *             link_url?: scalar|Param|null, // Link of the credits // Default: "https://austral.dev"
+ *         },
+ *     },
+ *     modules?: array<array{ // Default: []
+ *         enabled?: bool|Param, // Default: true
+ *         name?: scalar|Param|null, // Name of the module (the translations are pages.names.<path in camel case>) // Default: null
+ *         picto?: scalar|Param|null, // Default: null
+ *         pictoTile?: scalar|Param|null, // Default: null
+ *         route?: scalar|Param|null, // Segment of the URL, the key by default // Default: null
+ *         class?: scalar|Param|null, // Admin class (service id) // Default: null
+ *         entity_manager?: scalar|Param|null, // Service id of the entity manager of an entity module // Default: null
+ *         entity?: scalar|Param|null, // Entity class, when the entity manager does not give it // Default: null
+ *         navigation?: array{
+ *             enabled?: bool|Param, // Default: true
+ *             position?: int|Param, // Default: 0
+ *         },
+ *         tile?: array{
+ *             enabled?: bool|Param, // Default: true
+ *             position?: int|Param, // Default: 0
+ *         },
+ *         translate?: scalar|Param|null, // Gender of the translations (male_v, female_c...) // Default: null
+ *         sortable?: scalar|Param|null, // true (field "position") or the position field // Default: false
+ *         truncate?: bool|Param, // Action "delete all" // Default: false
+ *         batchActions?: null|true|false|Param, // Entity module: actions on the entities selected in the list, null for austral_admin.batch_actions // Default: null
+ *         batchConfirm?: array<mixed>,
+ *         objectRights?: null|true|false|Param, // Entity module: rights by object, null for austral_admin.object_rights // Default: null
+ *         objectRightsSharing?: bool|Param, // Entity module with rights by object: the owner of an object shares it with his groups (security-bundle) // Default: false
+ *         actions?: array<scalar|Param|null>,
+ *         extendActions?: array<Param|string|array{ // Default: []
+ *             method?: scalar|Param|null, // Method of the Admin // Default: null
+ *             picto?: scalar|Param|null, // Picto of the buttons of the action // Default: null
+ *             target?: null|"_self"|"_blank"|"_parent"|"_top"|Param, // Target of the link: _blank opens it in a new tab (never internal) // Default: null
+ *             is_internal?: bool|Param, // false: a normal link, not loaded by the ReloadTrigger module // Default: true
+ *             post?: bool|Param, // true: a button sending a form in POST with the CSRF token of the admin, not a link (no target) // Default: false
+ *             confirm?: scalar|Param|null, // Translation key of the question of the confirmation modal (domain of the admin), null for no confirmation; needs post: true // Default: null
+ *         }>,
+ *         disabledActions?: list<scalar|Param|null>,
+ *         downloadFormats?: list<scalar|Param|null>,
+ *         security_key?: scalar|Param|null, // Base of the roles, the path by default // Default: null
+ *         roles?: array<scalar|Param|null>,
+ *         children?: array<array{ // Default: []
+ *             enabled?: bool|Param, // Default: true
+ *             name?: scalar|Param|null, // Name of the module (the translations are pages.names.<path in camel case>) // Default: null
+ *             picto?: scalar|Param|null, // Default: null
+ *             pictoTile?: scalar|Param|null, // Default: null
+ *             route?: scalar|Param|null, // Segment of the URL, the key by default // Default: null
+ *             class?: scalar|Param|null, // Admin class (service id) // Default: null
+ *             entity_manager?: scalar|Param|null, // Service id of the entity manager of an entity module // Default: null
+ *             entity?: scalar|Param|null, // Entity class, when the entity manager does not give it // Default: null
+ *             navigation?: array{
+ *                 enabled?: bool|Param, // Default: true
+ *                 position?: int|Param, // Default: 0
+ *             },
+ *             tile?: array{
+ *                 enabled?: bool|Param, // Default: true
+ *                 position?: int|Param, // Default: 0
+ *             },
+ *             translate?: scalar|Param|null, // Gender of the translations (male_v, female_c...) // Default: null
+ *             sortable?: scalar|Param|null, // true (field "position") or the position field // Default: false
+ *             truncate?: bool|Param, // Action "delete all" // Default: false
+ *             batchActions?: null|true|false|Param, // Entity module: actions on the entities selected in the list, null for austral_admin.batch_actions // Default: null
+ *             batchConfirm?: array<mixed>,
+ *             objectRights?: null|true|false|Param, // Entity module: rights by object, null for austral_admin.object_rights // Default: null
+ *             objectRightsSharing?: bool|Param, // Entity module with rights by object: the owner of an object shares it with his groups (security-bundle) // Default: false
+ *             actions?: array<scalar|Param|null>,
+ *             extendActions?: array<Param|string|array{ // Default: []
+ *                 method?: scalar|Param|null, // Method of the Admin // Default: null
+ *                 picto?: scalar|Param|null, // Picto of the buttons of the action // Default: null
+ *                 target?: null|"_self"|"_blank"|"_parent"|"_top"|Param, // Target of the link: _blank opens it in a new tab (never internal) // Default: null
+ *                 is_internal?: bool|Param, // false: a normal link, not loaded by the ReloadTrigger module // Default: true
+ *                 post?: bool|Param, // true: a button sending a form in POST with the CSRF token of the admin, not a link (no target) // Default: false
+ *                 confirm?: scalar|Param|null, // Translation key of the question of the confirmation modal (domain of the admin), null for no confirmation; needs post: true // Default: null
+ *             }>,
+ *             disabledActions?: list<scalar|Param|null>,
+ *             downloadFormats?: list<scalar|Param|null>,
+ *             security_key?: scalar|Param|null, // Base of the roles, the path by default // Default: null
+ *             roles?: array<scalar|Param|null>,
+ *             children?: array<array{ // Default: []
+ *                 enabled?: bool|Param, // Default: true
+ *                 name?: scalar|Param|null, // Name of the module (the translations are pages.names.<path in camel case>) // Default: null
+ *                 picto?: scalar|Param|null, // Default: null
+ *                 pictoTile?: scalar|Param|null, // Default: null
+ *                 route?: scalar|Param|null, // Segment of the URL, the key by default // Default: null
+ *                 class?: scalar|Param|null, // Admin class (service id) // Default: null
+ *                 entity_manager?: scalar|Param|null, // Service id of the entity manager of an entity module // Default: null
+ *                 entity?: scalar|Param|null, // Entity class, when the entity manager does not give it // Default: null
+ *                 navigation?: array{
+ *                     enabled?: bool|Param, // Default: true
+ *                     position?: int|Param, // Default: 0
+ *                 },
+ *                 tile?: array{
+ *                     enabled?: bool|Param, // Default: true
+ *                     position?: int|Param, // Default: 0
+ *                 },
+ *                 translate?: scalar|Param|null, // Gender of the translations (male_v, female_c...) // Default: null
+ *                 sortable?: scalar|Param|null, // true (field "position") or the position field // Default: false
+ *                 truncate?: bool|Param, // Action "delete all" // Default: false
+ *                 batchActions?: null|true|false|Param, // Entity module: actions on the entities selected in the list, null for austral_admin.batch_actions // Default: null
+ *                 batchConfirm?: array<mixed>,
+ *                 objectRights?: null|true|false|Param, // Entity module: rights by object, null for austral_admin.object_rights // Default: null
+ *                 objectRightsSharing?: bool|Param, // Entity module with rights by object: the owner of an object shares it with his groups (security-bundle) // Default: false
+ *                 actions?: array<scalar|Param|null>,
+ *                 extendActions?: array<Param|string|array{ // Default: []
+ *                     method?: scalar|Param|null, // Method of the Admin // Default: null
+ *                     picto?: scalar|Param|null, // Picto of the buttons of the action // Default: null
+ *                     target?: null|"_self"|"_blank"|"_parent"|"_top"|Param, // Target of the link: _blank opens it in a new tab (never internal) // Default: null
+ *                     is_internal?: bool|Param, // false: a normal link, not loaded by the ReloadTrigger module // Default: true
+ *                     post?: bool|Param, // true: a button sending a form in POST with the CSRF token of the admin, not a link (no target) // Default: false
+ *                     confirm?: scalar|Param|null, // Translation key of the question of the confirmation modal (domain of the admin), null for no confirmation; needs post: true // Default: null
+ *                 }>,
+ *                 disabledActions?: list<scalar|Param|null>,
+ *                 downloadFormats?: list<scalar|Param|null>,
+ *                 security_key?: scalar|Param|null, // Base of the roles, the path by default // Default: null
+ *                 roles?: array<scalar|Param|null>,
+ *                 children?: array<array{ // Default: []
+ *                     enabled?: bool|Param, // Default: true
+ *                     name?: scalar|Param|null, // Name of the module (the translations are pages.names.<path in camel case>) // Default: null
+ *                     picto?: scalar|Param|null, // Default: null
+ *                     pictoTile?: scalar|Param|null, // Default: null
+ *                     route?: scalar|Param|null, // Segment of the URL, the key by default // Default: null
+ *                     class?: scalar|Param|null, // Admin class (service id) // Default: null
+ *                     entity_manager?: scalar|Param|null, // Service id of the entity manager of an entity module // Default: null
+ *                     entity?: scalar|Param|null, // Entity class, when the entity manager does not give it // Default: null
+ *                     navigation?: array{
+ *                         enabled?: bool|Param, // Default: true
+ *                         position?: int|Param, // Default: 0
+ *                     },
+ *                     tile?: array{
+ *                         enabled?: bool|Param, // Default: true
+ *                         position?: int|Param, // Default: 0
+ *                     },
+ *                     translate?: scalar|Param|null, // Gender of the translations (male_v, female_c...) // Default: null
+ *                     sortable?: scalar|Param|null, // true (field "position") or the position field // Default: false
+ *                     truncate?: bool|Param, // Action "delete all" // Default: false
+ *                     batchActions?: null|true|false|Param, // Entity module: actions on the entities selected in the list, null for austral_admin.batch_actions // Default: null
+ *                     batchConfirm?: array<mixed>,
+ *                     objectRights?: null|true|false|Param, // Entity module: rights by object, null for austral_admin.object_rights // Default: null
+ *                     objectRightsSharing?: bool|Param, // Entity module with rights by object: the owner of an object shares it with his groups (security-bundle) // Default: false
+ *                     actions?: array<scalar|Param|null>,
+ *                     extendActions?: array<Param|string|array{ // Default: []
+ *                         method?: scalar|Param|null, // Method of the Admin // Default: null
+ *                         picto?: scalar|Param|null, // Picto of the buttons of the action // Default: null
+ *                         target?: null|"_self"|"_blank"|"_parent"|"_top"|Param, // Target of the link: _blank opens it in a new tab (never internal) // Default: null
+ *                         is_internal?: bool|Param, // false: a normal link, not loaded by the ReloadTrigger module // Default: true
+ *                         post?: bool|Param, // true: a button sending a form in POST with the CSRF token of the admin, not a link (no target) // Default: false
+ *                         confirm?: scalar|Param|null, // Translation key of the question of the confirmation modal (domain of the admin), null for no confirmation; needs post: true // Default: null
+ *                     }>,
+ *                     disabledActions?: list<scalar|Param|null>,
+ *                     downloadFormats?: list<scalar|Param|null>,
+ *                     security_key?: scalar|Param|null, // Base of the roles, the path by default // Default: null
+ *                     roles?: array<scalar|Param|null>,
+ *                     children?: array<array{ // Default: []
+ *                         enabled?: bool|Param, // Default: true
+ *                         name?: scalar|Param|null, // Name of the module (the translations are pages.names.<path in camel case>) // Default: null
+ *                         picto?: scalar|Param|null, // Default: null
+ *                         pictoTile?: scalar|Param|null, // Default: null
+ *                         route?: scalar|Param|null, // Segment of the URL, the key by default // Default: null
+ *                         class?: scalar|Param|null, // Admin class (service id) // Default: null
+ *                         entity_manager?: scalar|Param|null, // Service id of the entity manager of an entity module // Default: null
+ *                         entity?: scalar|Param|null, // Entity class, when the entity manager does not give it // Default: null
+ *                         navigation?: array{
+ *                             enabled?: bool|Param, // Default: true
+ *                             position?: int|Param, // Default: 0
+ *                         },
+ *                         tile?: array{
+ *                             enabled?: bool|Param, // Default: true
+ *                             position?: int|Param, // Default: 0
+ *                         },
+ *                         translate?: scalar|Param|null, // Gender of the translations (male_v, female_c...) // Default: null
+ *                         sortable?: scalar|Param|null, // true (field "position") or the position field // Default: false
+ *                         truncate?: bool|Param, // Action "delete all" // Default: false
+ *                         batchActions?: null|true|false|Param, // Entity module: actions on the entities selected in the list, null for austral_admin.batch_actions // Default: null
+ *                         batchConfirm?: array<mixed>,
+ *                         objectRights?: null|true|false|Param, // Entity module: rights by object, null for austral_admin.object_rights // Default: null
+ *                         objectRightsSharing?: bool|Param, // Entity module with rights by object: the owner of an object shares it with his groups (security-bundle) // Default: false
+ *                         actions?: array<scalar|Param|null>,
+ *                         extendActions?: array<Param|string|array{ // Default: []
+ *                             method?: scalar|Param|null, // Method of the Admin // Default: null
+ *                             picto?: scalar|Param|null, // Picto of the buttons of the action // Default: null
+ *                             target?: null|"_self"|"_blank"|"_parent"|"_top"|Param, // Target of the link: _blank opens it in a new tab (never internal) // Default: null
+ *                             is_internal?: bool|Param, // false: a normal link, not loaded by the ReloadTrigger module // Default: true
+ *                             post?: bool|Param, // true: a button sending a form in POST with the CSRF token of the admin, not a link (no target) // Default: false
+ *                             confirm?: scalar|Param|null, // Translation key of the question of the confirmation modal (domain of the admin), null for no confirmation; needs post: true // Default: null
+ *                         }>,
+ *                         disabledActions?: list<scalar|Param|null>,
+ *                         downloadFormats?: list<scalar|Param|null>,
+ *                         security_key?: scalar|Param|null, // Base of the roles, the path by default // Default: null
+ *                         roles?: array<scalar|Param|null>,
+ *                     }>,
+ *                 }>,
+ *             }>,
+ *         }>,
+ *     }>,
+ * }
+ * @psalm-type AustralCacheConfig = array{
+ *     enabled?: bool|Param, // Default: true
+ *     adapter?: "filesystem"|"redis"|"pool"|Param, // filesystem (one cache per server), redis (shared between servers) or pool (a cache pool of the application). // Default: "filesystem"
+ *     dsn?: scalar|Param|null, // Redis DSN, for the redis adapter (e.g. "%env(REDIS_URL)%"). // Default: null
+ *     pool?: scalar|Param|null, // Service id of a cache pool of the application, for the pool adapter. // Default: null
+ *     ttl?: int|Param, // Lifetime in seconds, 0 for no expiration: the cache is invalidated when an entity is saved. // Default: 0
+ * }
+ * @psalm-type AustralDomainConfig = array{
+ *     cache?: bool|Param, // Keeps the enabled domains in the Doctrine result cache of cache-bundle (also needs austral_cache.enabled). // Default: true
+ * }
+ * @psalm-type AustralEmailConfig = array{
+ *     async?: bool|Param, // Sends the emails with Messenger when a worker "messenger:consume" runs, synchronously otherwise // Default: true
+ *     create_not_exist?: bool|Param, // Creates the template of an unknown key when an email is sent // Default: true
+ *     history?: array{
+ *         enabled?: bool|Param, // Keeps every email sent in the history // Default: true
+ *         anonymize?: bool|Param, // The history keeps no variables nor rendered content, masks the addresses (errors included) and cannot send an email again // Default: true
+ *     },
+ *     defaults?: array{
+ *         from?: scalar|Param|null, // Sender of a created template: an address or the name of a variable of "vars" // Default: null
+ *         to?: scalar|Param|null, // Recipient of a created template: an address or the name of a variable of "vars" // Default: null
+ *         to_cc?: scalar|Param|null, // Copy of a created template: an address or the name of a variable of "vars" // Default: null
+ *         to_cci?: scalar|Param|null, // Blind copy of a created template: an address or the name of a variable of "vars" // Default: null
+ *         vars?: array<scalar|Param|null>,
+ *     },
+ *     template_paths?: list<scalar|Param|null>,
+ *     entities?: array{
+ *         template?: scalar|Param|null, // Default: "App\\Entity\\Austral\\EmailBundle\\EmailTemplate"
+ *         template_translate?: scalar|Param|null, // Default: "App\\Entity\\Austral\\EmailBundle\\EmailTemplateTranslate"
+ *         history?: scalar|Param|null, // Default: "App\\Entity\\Austral\\EmailBundle\\EmailHistory"
+ *     },
+ * }
+ * @psalm-type MonologConfig = array{
+ *     use_microseconds?: scalar|Param|null, // Default: true
+ *     timezone?: string|Param|null, // The timezone used for the timestamp of every log record (e.g. "UTC" or "Europe/Paris"). Defaults to the PHP default timezone. // Default: null
+ *     channels?: list<scalar|Param|null>,
+ *     handlers?: array<array{ // Default: []
+ *         type?: scalar|Param|null,
+ *         id?: scalar|Param|null,
+ *         enabled?: bool|Param, // Default: true
+ *         priority?: scalar|Param|null, // Default: 0
+ *         level?: scalar|Param|null, // Default: "DEBUG"
+ *         bubble?: bool|Param, // Default: true
+ *         interactive_only?: bool|Param, // Default: false
+ *         app_name?: scalar|Param|null, // Default: null
+ *         include_stacktraces?: bool|Param, // Default: false
+ *         base_path?: scalar|Param|null, // Default: null
+ *         process_psr_3_messages?: array{
+ *             enabled?: bool|Param|null, // Default: null
+ *             date_format?: scalar|Param|null,
+ *             remove_used_context_fields?: bool|Param,
+ *             ...<string, mixed>
+ *         },
+ *         path?: scalar|Param|null, // Default: "%kernel.logs_dir%/%kernel.environment%.log"
+ *         file_permission?: scalar|Param|null, // Default: null
+ *         use_locking?: bool|Param, // Default: false
+ *         filename_format?: scalar|Param|null, // Default: "{filename}-{date}"
+ *         date_format?: scalar|Param|null, // Default: "Y-m-d"
+ *         ident?: scalar|Param|null, // Default: "php"
+ *         logopts?: scalar|Param|null, // Default: 1
+ *         facility?: scalar|Param|null, // Default: "user"
+ *         max_files?: scalar|Param|null, // Default: 0
+ *         action_level?: scalar|Param|null, // Default: "WARNING"
+ *         activation_strategy?: scalar|Param|null, // Default: null
+ *         stop_buffering?: bool|Param, // Default: true
+ *         passthru_level?: scalar|Param|null, // Default: null
+ *         excluded_http_codes?: list<array{ // Default: []
+ *             code?: scalar|Param|null,
+ *             urls?: list<scalar|Param|null>,
+ *         }>,
+ *         accepted_levels?: list<scalar|Param|null>,
+ *         min_level?: scalar|Param|null, // Default: "DEBUG"
+ *         max_level?: scalar|Param|null, // Default: "EMERGENCY"
+ *         buffer_size?: scalar|Param|null, // Default: 0
+ *         flush_on_overflow?: bool|Param, // Default: false
+ *         handler?: scalar|Param|null,
+ *         url?: scalar|Param|null,
+ *         exchange?: scalar|Param|null,
+ *         exchange_name?: scalar|Param|null, // Default: "log"
+ *         channel?: scalar|Param|null, // Default: null
+ *         bot_name?: scalar|Param|null, // Default: "Monolog"
+ *         use_attachment?: scalar|Param|null, // Default: true
+ *         use_short_attachment?: scalar|Param|null, // Default: false
+ *         include_extra?: scalar|Param|null, // Default: false
+ *         icon_emoji?: scalar|Param|null, // Default: null
+ *         webhook_url?: scalar|Param|null,
+ *         exclude_fields?: list<scalar|Param|null>,
+ *         token?: scalar|Param|null,
+ *         region?: scalar|Param|null,
+ *         source?: scalar|Param|null,
+ *         use_ssl?: bool|Param, // Default: true
+ *         user?: mixed,
+ *         title?: scalar|Param|null, // Default: null
+ *         host?: scalar|Param|null, // Default: null
+ *         port?: scalar|Param|null, // Default: 514
+ *         rfc?: scalar|Param|null, // Default: 1
+ *         config?: list<scalar|Param|null>,
+ *         members?: list<scalar|Param|null>,
+ *         connection_string?: scalar|Param|null,
+ *         timeout?: scalar|Param|null,
+ *         time?: scalar|Param|null, // Default: 60
+ *         deduplication_level?: scalar|Param|null, // Default: 400
+ *         store?: scalar|Param|null, // Default: null
+ *         connection_timeout?: scalar|Param|null,
+ *         persistent?: bool|Param,
+ *         message_type?: scalar|Param|null, // Default: 0
+ *         expand_newlines?: bool|Param, // Default: false
+ *         parse_mode?: scalar|Param|null, // Default: null
+ *         disable_webpage_preview?: bool|Param|null, // Default: null
+ *         disable_notification?: bool|Param|null, // Default: null
+ *         split_long_messages?: bool|Param, // Default: false
+ *         delay_between_messages?: bool|Param, // Default: false
+ *         topic?: int|Param|null, // Default: null
+ *         factor?: int|Param, // Default: 1
+ *         tags?: Param|string|list<scalar|Param|null>,
+ *         console_formatter_options?: mixed, // Default: []
+ *         formatter?: scalar|Param|null,
+ *         nested?: bool|Param, // Default: false
+ *         publisher?: Param|string|array{
+ *             id?: scalar|Param|null,
+ *             hostname?: scalar|Param|null,
+ *             port?: scalar|Param|null, // Default: 12201
+ *             chunk_size?: scalar|Param|null, // Default: 1420
+ *             encoder?: "json"|"compressed_json"|Param,
+ *         },
+ *         mongodb?: Param|string|array{
+ *             id?: scalar|Param|null, // ID of a MongoDB\Client service
+ *             uri?: scalar|Param|null,
+ *             username?: scalar|Param|null,
+ *             password?: scalar|Param|null,
+ *             database?: scalar|Param|null, // Default: "monolog"
+ *             collection?: scalar|Param|null, // Default: "logs"
+ *         },
+ *         elasticsearch?: Param|string|array{
+ *             id?: scalar|Param|null,
+ *             hosts?: list<scalar|Param|null>,
+ *             host?: scalar|Param|null,
+ *             port?: scalar|Param|null, // Default: 9200
+ *             transport?: scalar|Param|null, // Default: "Http"
+ *             user?: scalar|Param|null, // Default: null
+ *             password?: scalar|Param|null, // Default: null
+ *         },
+ *         index?: scalar|Param|null, // Default: "monolog"
+ *         document_type?: scalar|Param|null, // Default: "logs"
+ *         ignore_error?: scalar|Param|null, // Default: false
+ *         redis?: Param|string|array{
+ *             id?: scalar|Param|null,
+ *             host?: scalar|Param|null,
+ *             password?: scalar|Param|null, // Default: null
+ *             port?: scalar|Param|null, // Default: 6379
+ *             database?: scalar|Param|null, // Default: 0
+ *             key_name?: scalar|Param|null, // Default: "monolog_redis"
+ *         },
+ *         predis?: Param|string|array{ // Deprecated: The "predis" option is deprecated and ignored, use the "redis" option to configure the Predis client.
+ *             id?: scalar|Param|null,
+ *             host?: scalar|Param|null,
+ *         },
+ *         from_email?: scalar|Param|null,
+ *         to_email?: Param|string|list<scalar|Param|null>,
+ *         subject?: scalar|Param|null,
+ *         content_type?: scalar|Param|null, // Default: null
+ *         headers?: list<scalar|Param|null>,
+ *         parameters?: list<scalar|Param|null>,
+ *         mailer?: scalar|Param|null, // Default: null
+ *         email_prototype?: Param|string|array{
+ *             id?: scalar|Param|null,
+ *             method?: scalar|Param|null, // Default: null
+ *         },
+ *         verbosity_levels?: array{
+ *             VERBOSITY_QUIET?: scalar|Param|null, // Default: "ERROR"
+ *             VERBOSITY_NORMAL?: scalar|Param|null, // Default: "WARNING"
+ *             VERBOSITY_VERBOSE?: scalar|Param|null, // Default: "NOTICE"
+ *             VERBOSITY_VERY_VERBOSE?: scalar|Param|null, // Default: "INFO"
+ *             VERBOSITY_DEBUG?: scalar|Param|null, // Default: "DEBUG"
+ *         },
+ *         channels?: Param|string|array{
+ *             type?: scalar|Param|null,
+ *             elements?: list<scalar|Param|null>,
+ *             ...<string, mixed>
+ *         },
+ *     }>,
+ * }
+ * @psalm-type AustralLogConfig = array{
+ *     enabled?: bool|Param, // Default: true
+ *     level?: "error"|"critical"|"alert"|"emergency"|Param, // Lowest Monolog level recorded // Default: "error"
+ *     capture_client_errors?: list<int|Param>,
+ *     connection?: scalar|Param|null, // Doctrine connection of the tables of the errors // Default: "default"
+ *     occurrences_limit?: int|Param, // Occurrences kept by error, the last ones // Default: 50
+ *     purge?: array{
+ *         after_days?: int|Param, // Days since the change of the status; 0: no purge // Default: 90
+ *         statuses?: list<"resolved"|"archived"|Param>,
+ *     },
+ *     report?: array{
+ *         enabled?: bool|Param, // Defines austral:log:report; needs symfony/mailer and twig/twig // Default: false
+ *         frequency?: "hourly"|"daily"|"weekly"|Param, // At most one report by period; run the command every hour // Default: "daily"
+ *         recipients?: list<scalar|Param|null>,
+ *         from?: scalar|Param|null, // Sender of the report // Default: null
+ *         subject?: scalar|Param|null, // Default: "Errors of the site"
+ *         limit?: int|Param, // Errors listed in the email; the others are counted // Default: 50
+ *     },
+ *     entities?: array{
+ *         error?: scalar|Param|null, // Default: "App\\Entity\\Austral\\LogBundle\\ErrorLog"
+ *         occurrence?: scalar|Param|null, // Default: "App\\Entity\\Austral\\LogBundle\\ErrorOccurrence"
+ *     },
+ * }
+ * @psalm-type DoctrineMigrationsConfig = array{
+ *     enable_service_migrations?: bool|Param, // Whether to enable fetching migrations from the service container. // Default: false
+ *     migrations_paths?: array<scalar|Param|null>,
+ *     services?: array<scalar|Param|null>,
+ *     factories?: array<scalar|Param|null>,
+ *     storage?: array{ // Storage to use for migration status metadata.
+ *         table_storage?: array{ // The default metadata storage, implemented as a table in the database.
+ *             table_name?: scalar|Param|null, // Default: null
+ *             version_column_name?: scalar|Param|null, // Default: null
+ *             version_column_length?: scalar|Param|null, // Default: null
+ *             executed_at_column_name?: scalar|Param|null, // Default: null
+ *             execution_time_column_name?: scalar|Param|null, // Default: null
+ *         },
+ *     },
+ *     migrations?: list<scalar|Param|null>,
+ *     connection?: scalar|Param|null, // Connection name to use for the migrations database. // Default: null
+ *     em?: scalar|Param|null, // Entity manager name to use for the migrations database (available when doctrine/orm is installed). // Default: null
+ *     all_or_nothing?: scalar|Param|null, // Run all migrations in a transaction. // Default: false
+ *     check_database_platform?: scalar|Param|null, // Adds an extra check in the generated migrations to allow execution only on the same platform as they were initially generated on. // Default: true
+ *     custom_template?: scalar|Param|null, // Custom template path for generated migration classes. // Default: null
+ *     organize_migrations?: scalar|Param|null, // Organize migrations mode. Possible values are: "BY_YEAR", "BY_YEAR_AND_MONTH", false // Default: false
+ *     enable_profiler?: bool|Param, // Whether or not to enable the profiler collector to calculate and visualize migration status. This adds some queries overhead. // Default: false
+ *     transactional?: bool|Param, // Whether or not to wrap migrations in a single transaction. // Default: true
+ * }
+ * @psalm-type AustralActivityConfig = array{
+ *     enabled?: bool|Param, // false: nothing is recorded, the entries already there can still be read // Default: true
+ *     actions?: list<"create"|"update"|"delete"|"trash"|"restore"|"purge"|"duplicate"|"change"|"sort"|"batch"|"login"|"logout"|"clear"|Param>,
+ *     changes?: array{
+ *         enabled?: bool|Param, // The values before and after are recorded // Default: true
+ *         ignored_fields?: list<scalar|Param|null>,
+ *         max_length?: int|Param, // Characters kept of a value // Default: 500
+ *     },
+ *     modules?: array{
+ *         exclude?: list<scalar|Param|null>,
+ *     },
+ *     purge?: array{
+ *         after_days?: int|Param, // Days since the action; 0: no purge // Default: 365
+ *     },
+ *     entities?: array{
+ *         activity?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ActivityBundle\\Activity"
+ *     },
+ * }
+ * @psalm-type AustralApiConfig = array{
+ *     path?: scalar|Param|null, // Path of the API (also the parameter %austral_api.path%), the routes are under <path>/v1 // Default: "/api"
+ *     cors?: array{
+ *         origins?: list<scalar|Param|null>,
+ *     },
+ *     cache?: array{
+ *         max_age?: int|Param, // Seconds of the public responses in the browsers (max-age) // Default: 0
+ *         shared_max_age?: int|Param, // Seconds of the public responses in the shared caches (s-maxage) // Default: 300
+ *     },
+ *     webhook?: array{
+ *         url?: scalar|Param|null, // URL called when a content changes, when no bridge gives one (the domains do); none by default // Default: null
+ *         secret?: scalar|Param|null, // Key of the signature of the calls (header X-Austral-Signature: sha256=<HMAC of the body>) // Default: null
+ *         timeout?: int|Param, // Seconds of a call // Default: 5
+ *     },
+ *     content_block?: array{
+ *         channel?: scalar|Param|null, // Channel of content-block-bundle of the blocks of the API, added in format json; only the components with an entry for it are exposed // Default: "api"
+ *     },
+ *     entities?: array{
+ *         token?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ApiBundle\\ApiToken"
+ *     },
+ * }
+ * @psalm-type AustralGraphicItemsConfig = array{
+ *     extend_libraries_picto?: list<array{ // Default: []
+ *         path?: scalar|Param|null, // Folder of the SVG files, relative to the folder of the project
+ *     }>,
+ *     entities?: array{
+ *         item?: scalar|Param|null, // Default: "App\\Entity\\Austral\\GraphicItemsBundle\\Item"
+ *         item_category?: scalar|Param|null, // Default: "App\\Entity\\Austral\\GraphicItemsBundle\\ItemCategory"
+ *     },
+ * }
+ * @psalm-type AustralTrashConfig = array{
+ *     enabled?: bool|Param, // The deletions of the admin go to the trash // Default: true
+ *     modules?: array{
+ *         include?: list<scalar|Param|null>,
+ *         exclude?: list<scalar|Param|null>,
+ *     },
+ *     purge?: array{
+ *         after_days?: int|Param, // Days since the deletion; 0: no purge // Default: 30
+ *     },
+ *     entities?: array{
+ *         item?: scalar|Param|null, // Default: "App\\Entity\\Austral\\TrashBundle\\TrashItem"
+ *     },
+ * }
+ * @psalm-type AustralSeoConfig = array{
+ *     languages?: list<scalar|Param|null>,
+ *     defaults?: array{ // SEO settings of the URL contexts on a single domain (SingleSiteUrlContextProvider).
+ *         index?: bool|Param, // Pages can be indexed by the search engines // Default: true
+ *         follow?: bool|Param, // The search engines can follow the links of the pages // Default: true
+ *         title_suffix?: scalar|Param|null, // Added to the title of every page but the homepage // Default: null
+ *         title_suffix_homepage?: scalar|Param|null, // Added to the title of the homepage // Default: null
+ *     },
+ *     routes?: array{ // Routes of the URLs; an entity changes the route of its pages with #[UrlParameterObject(route: ...)].
+ *         page?: scalar|Param|null, // Route of the pages, with the parameter "slug" (path of the URL) // Default: "austral_website_page"
+ *         homepage?: scalar|Param|null, // Route of the URL whose path is empty (the homepage), without the parameter "slug" // Default: "austral_website_homepage"
+ *     },
+ *     redirection?: array{
+ *         auto?: bool|Param, // A redirection is created when the path of a URL changes // Default: true
+ *         allowed_domains?: list<scalar|Param|null>,
+ *     },
+ *     protection?: array{
+ *         role?: scalar|Param|null, // Role of the users who open every protected URL, the only ones to open a protected URL without password list (ROLE_ROOT always does) // Default: "ROLE_SEO_PROTECTED_ACCESS"
+ *         session_ttl?: int|Param, // Seconds a password stays valid in the session, 0 for the life of the session // Default: 0
+ *     },
+ *     robots?: array{
+ *         rules?: list<array{ // Default: []
+ *             user_agent?: list<scalar|Param|null>,
+ *             allow?: list<scalar|Param|null>,
+ *             disallow?: list<scalar|Param|null>,
+ *         }>,
+ *         ai_profile?: "open"|"cited"|"closed"|Param, // Robots of the AI: open (all allowed), cited (search and citation allowed, training refused), closed (all refused) // Default: "open"
+ *     },
+ *     json_ld?: array{
+ *         types?: array<bool|Param>,
+ *     },
+ *     nb_characters?: array{
+ *         ref_title?: int|Param, // Characters advised for the title of a page // Default: 70
+ *         ref_description?: int|Param, // Characters advised for the description of a page // Default: 150
+ *     },
+ * }
+ * @psalm-type AustralContentBlockConfig = array{
+ *     entities?: array{
+ *         component?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\Component"
+ *         component_value?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\ComponentValue"
+ *         editor_component?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\EditorComponent"
+ *         editor_component_type?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\EditorComponentType"
+ *         library?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\Library"
+ *         library_translate?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\LibraryTranslate"
+ *         navigation?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\Navigation"
+ *         navigation_translate?: scalar|Param|null, // Default: "App\\Entity\\Austral\\ContentBlockBundle\\NavigationTranslate"
+ *     },
+ *     channels?: array<array{ // Default: {"web":{"format":"html","label":"content_block.channels.web"}}
+ *         format?: "html"|"json"|Param, // Default: "html"
+ *         label?: scalar|Param|null, // Label of the admin (translation key or text), the name by default // Default: null
+ *     }>,
+ *     template_root?: scalar|Param|null, // Folder of the templates of the components, relative to the templates/ folder of the project // Default: "content-block/"
+ *     template_namespaces?: list<scalar|Param|null>,
+ *     breakpoints?: array<array{ // Default: {"lg":{"label":"content_block.breakpoints.lg"}}
+ *         label?: scalar|Param|null, // Label of the admin (translation key or text), the name by default // Default: null
+ *     }>,
+ *     categories?: array<array{ // Default: {"container":{"label":"content_block.categories.container"},"text":{"label":"content_block.categories.text"},"media":{"label":"content_block.categories.media"},"layout":{"label":"content_block.categories.layout"},"other":{"label":"content_block.categories.other"}}
+ *         label?: scalar|Param|null, // Label of the admin (translation key or text), the name by default // Default: null
+ *     }>,
+ *     title_tags?: list<scalar|Param|null>,
+ *     areas?: array<array<array{ // Default: []
+ *         containers?: list<scalar|Param|null>,
+ *         max?: int|Param|null, // Maximum number of containers of the area, no maximum by default // Default: null
+ *         auto?: scalar|Param|null, // Keyname of a container added to the area by the editor when it has none: it cannot be removed or moved (e.g. hero-banner) // Default: null
+ *     }>>,
+ *     style_axes?: array<array{ // Default: {"appearance":{"enabled":true,"responsive":false,"values":["solid","outline","link"]},"color":{"enabled":true,"responsive":false,"values":["primary","secondary","tertiary"]},"size":{"enabled":true,"responsive":true,"values":["xs","sm","md","lg","xl"]},"align":{"enabled":true,"responsive":true,"values":["left","center","right"]},"spacing":{"enabled":true,"responsive":true,"values":["none","xs","sm","md","lg","xl"]},"width":{"enabled":true,"responsive":true,"values":["content","full-content","full-screen"]},"background":{"enabled":true,"responsive":false,"values":["transparent","color","image"]},"ratio":{"enabled":true,"responsive":true,"values":["square","landscape","widescreen","portrait","story"]},"fit":{"enabled":true,"responsive":true,"values":["cover","contain"]},"orientation":{"enabled":true,"responsive":true,"values":["horizontal","vertical"]},"visibility":{"enabled":true,"responsive":true,"values":["visible","hidden"]}}
+ *         enabled?: bool|Param, // false removes a default axis (default: true)
+ *         responsive?: bool|Param, // One value by breakpoint, mobile first (default: false, or the one of the default axis)
+ *         values?: list<scalar|Param|null>,
+ *     }>,
+ *     layout_max_depth?: int|Param, // Maximum depth of the layout blocks placed in each other // Default: 2
+ *     cache?: array{
+ *         enabled?: bool|Param, // Cache of the blocks, also needs austral_cache.enabled // Default: false
+ *     },
+ *     preview?: array{ // Preview of a block in the editor (admin-bundle): the assets of the site
+ *         build?: scalar|Param|null, // entrypoints.json of the build of the site (Webpack Encore), e.g. %kernel.project_dir%/public/build/site/entrypoints.json; null: the build of the administration (austral_admin.build) // Default: null
+ *         entries?: list<scalar|Param|null>,
+ *         scripts?: bool|Param, // The scripts of these entries run in the preview, a frame isolated from the administration (the fonts of the site then need the header Access-Control-Allow-Origin) // Default: false
+ *     },
+ *     embed?: array{
+ *         allowed_hosts?: list<scalar|Param|null>,
+ *     },
+ *     wysiwyg?: array{
+ *         sanitizer?: scalar|Param|null, // Id of the HTML sanitizer (Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface) of the wysiwyg texts at render, null: the rule "html" of entity-bundle // Default: null
+ *     },
+ *     mcp?: array{ // MCP tools of the AI (with mcp-bundle and admin-bundle)
+ *         models?: bool|Param, // The tools of the component models: content_block_model_get, content_block_model_create and content_block_model_update, with the rights of the module of the components // Default: false
+ *     },
+ * }
+ * @psalm-type AustralWebsiteConfig = array{
+ *     handler?: scalar|Param|null, // Service id of the default handler of the website (a WebsiteHandlerInterface), public alias austral.website.handler // Default: "Austral\\WebsiteBundle\\Handler\\WebsiteHandler"
+ *     draft_role?: scalar|Param|null, // Role of the users who see the draft pages (private, not indexed); null: nobody // Default: "ROLE_ADMIN_ACCESS"
+ *     templates?: array<array{ // Default: []
+ *         isChoice?: bool|Param, // Default: true
+ *         path?: scalar|Param|null,
+ *     }>,
+ *     page_areas?: array<array{ // Default: []
+ *         label?: scalar|Param|null, // Title of the area in the form of the pages: translation key (domain austral) or text, the name of the area by default // Default: null
+ *         containers?: list<scalar|Param|null>,
+ *         max?: int|Param|null, // Maximum number of containers of the area, no maximum by default // Default: null
+ *         auto?: scalar|Param|null, // Keyname of a container added to the area by the editor when it has none, one of its containers: it cannot be removed or moved (e.g. hero-banner) // Default: null
+ *     }>,
+ * }
+ * @psalm-type MakerConfig = array{
+ *     root_namespace?: scalar|Param|null, // Default: "App"
+ *     generate_final_classes?: bool|Param, // Default: true
+ *     generate_final_entities?: bool|Param, // Default: false
+ * }
+ * @psalm-type ConfigType = array{
+ *     imports?: ImportsConfig,
+ *     parameters?: ParametersConfig,
+ *     services?: ServicesConfig,
+ *     framework?: FrameworkConfig,
+ *     twig_component?: TwigComponentConfig,
+ *     twig?: TwigConfig,
+ *     security?: SecurityConfig,
+ *     scheb_two_factor?: SchebTwoFactorConfig,
+ *     twig_extra?: TwigExtraConfig,
+ *     austral_tools?: AustralToolsConfig,
+ *     doctrine?: DoctrineConfig,
+ *     austral_entity_file?: AustralEntityFileConfig,
+ *     austral_security?: AustralSecurityConfig,
+ *     austral_http?: AustralHttpConfig,
+ *     austral_design?: AustralDesignConfig,
+ *     austral_admin?: AustralAdminConfig,
+ *     austral_cache?: AustralCacheConfig,
+ *     austral_domain?: AustralDomainConfig,
+ *     austral_email?: AustralEmailConfig,
+ *     monolog?: MonologConfig,
+ *     austral_log?: AustralLogConfig,
+ *     doctrine_migrations?: DoctrineMigrationsConfig,
+ *     austral_activity?: AustralActivityConfig,
+ *     austral_api?: AustralApiConfig,
+ *     austral_graphic_items?: AustralGraphicItemsConfig,
+ *     austral_trash?: AustralTrashConfig,
+ *     austral_seo?: AustralSeoConfig,
+ *     austral_content_block?: AustralContentBlockConfig,
+ *     austral_website?: AustralWebsiteConfig,
+ *     "when@dev"?: array{
+ *         imports?: ImportsConfig,
+ *         parameters?: ParametersConfig,
+ *         services?: ServicesConfig,
+ *         framework?: FrameworkConfig,
+ *         twig_component?: TwigComponentConfig,
+ *         twig?: TwigConfig,
+ *         security?: SecurityConfig,
+ *         scheb_two_factor?: SchebTwoFactorConfig,
+ *         twig_extra?: TwigExtraConfig,
+ *         austral_tools?: AustralToolsConfig,
+ *         doctrine?: DoctrineConfig,
+ *         austral_entity_file?: AustralEntityFileConfig,
+ *         austral_security?: AustralSecurityConfig,
+ *         austral_http?: AustralHttpConfig,
+ *         austral_design?: AustralDesignConfig,
+ *         austral_admin?: AustralAdminConfig,
+ *         austral_cache?: AustralCacheConfig,
+ *         austral_domain?: AustralDomainConfig,
+ *         austral_email?: AustralEmailConfig,
+ *         monolog?: MonologConfig,
+ *         austral_log?: AustralLogConfig,
+ *         doctrine_migrations?: DoctrineMigrationsConfig,
+ *         austral_activity?: AustralActivityConfig,
+ *         austral_api?: AustralApiConfig,
+ *         austral_graphic_items?: AustralGraphicItemsConfig,
+ *         austral_trash?: AustralTrashConfig,
+ *         austral_seo?: AustralSeoConfig,
+ *         austral_content_block?: AustralContentBlockConfig,
+ *         austral_website?: AustralWebsiteConfig,
+ *         maker?: MakerConfig,
+ *     },
+ *     "when@prod"?: array{
+ *         imports?: ImportsConfig,
+ *         parameters?: ParametersConfig,
+ *         services?: ServicesConfig,
+ *         framework?: FrameworkConfig,
+ *         twig_component?: TwigComponentConfig,
+ *         twig?: TwigConfig,
+ *         security?: SecurityConfig,
+ *         scheb_two_factor?: SchebTwoFactorConfig,
+ *         twig_extra?: TwigExtraConfig,
+ *         austral_tools?: AustralToolsConfig,
+ *         doctrine?: DoctrineConfig,
+ *         austral_entity_file?: AustralEntityFileConfig,
+ *         austral_security?: AustralSecurityConfig,
+ *         austral_http?: AustralHttpConfig,
+ *         austral_design?: AustralDesignConfig,
+ *         austral_admin?: AustralAdminConfig,
+ *         austral_cache?: AustralCacheConfig,
+ *         austral_domain?: AustralDomainConfig,
+ *         austral_email?: AustralEmailConfig,
+ *         monolog?: MonologConfig,
+ *         austral_log?: AustralLogConfig,
+ *         doctrine_migrations?: DoctrineMigrationsConfig,
+ *         austral_activity?: AustralActivityConfig,
+ *         austral_api?: AustralApiConfig,
+ *         austral_graphic_items?: AustralGraphicItemsConfig,
+ *         austral_trash?: AustralTrashConfig,
+ *         austral_seo?: AustralSeoConfig,
+ *         austral_content_block?: AustralContentBlockConfig,
+ *         austral_website?: AustralWebsiteConfig,
+ *     },
+ *     "when@test"?: array{
+ *         imports?: ImportsConfig,
+ *         parameters?: ParametersConfig,
+ *         services?: ServicesConfig,
+ *         framework?: FrameworkConfig,
+ *         twig_component?: TwigComponentConfig,
+ *         twig?: TwigConfig,
+ *         security?: SecurityConfig,
+ *         scheb_two_factor?: SchebTwoFactorConfig,
+ *         twig_extra?: TwigExtraConfig,
+ *         austral_tools?: AustralToolsConfig,
+ *         doctrine?: DoctrineConfig,
+ *         austral_entity_file?: AustralEntityFileConfig,
+ *         austral_security?: AustralSecurityConfig,
+ *         austral_http?: AustralHttpConfig,
+ *         austral_design?: AustralDesignConfig,
+ *         austral_admin?: AustralAdminConfig,
+ *         austral_cache?: AustralCacheConfig,
+ *         austral_domain?: AustralDomainConfig,
+ *         austral_email?: AustralEmailConfig,
+ *         monolog?: MonologConfig,
+ *         austral_log?: AustralLogConfig,
+ *         doctrine_migrations?: DoctrineMigrationsConfig,
+ *         austral_activity?: AustralActivityConfig,
+ *         austral_api?: AustralApiConfig,
+ *         austral_graphic_items?: AustralGraphicItemsConfig,
+ *         austral_trash?: AustralTrashConfig,
+ *         austral_seo?: AustralSeoConfig,
+ *         austral_content_block?: AustralContentBlockConfig,
+ *         austral_website?: AustralWebsiteConfig,
+ *     },
+ *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
+ *         imports?: ImportsConfig,
+ *         parameters?: ParametersConfig,
+ *         services?: ServicesConfig,
+ *         ...<string, ExtensionType>,
+ *     }>
+ * }
+ */
+final class App
+{
+    /**
+     * @param ConfigType $config
+     *
+     * @psalm-return ConfigType
+     */
+    public static function config(array $config): array
+    {
+        /** @var ConfigType $config */
+        $config = AppReference::config($config);
+
+        return $config;
+    }
+}
+
+namespace Symfony\Component\Routing\Loader\Configurator;
+
+/**
+ * This class provides array-shapes for configuring the routes of an application.
+ *
+ * Example:
+ *
+ *     ```php
+ *     // config/routes.php
+ *     namespace Symfony\Component\Routing\Loader\Configurator;
+ *
+ *     return Routes::config([
+ *         'controllers' => [
+ *             'resource' => 'routing.controllers',
+ *         ],
+ *     ]);
+ *     ```
+ *
+ * @psalm-type RouteConfig = array{
+ *     path: string|array<string,string>,
+ *     controller?: string,
+ *     methods?: string|list<string>,
+ *     requirements?: array<string,string>,
+ *     defaults?: array<string,mixed>,
+ *     options?: array<string,mixed>,
+ *     host?: string|array<string,string>,
+ *     schemes?: string|list<string>,
+ *     condition?: string,
+ *     locale?: string,
+ *     format?: string,
+ *     utf8?: bool,
+ *     stateless?: bool,
+ * }
+ * @psalm-type ImportConfig = array{
+ *     resource: string,
+ *     type?: string,
+ *     exclude?: string|list<string>,
+ *     prefix?: string|array<string,string>,
+ *     name_prefix?: string,
+ *     trailing_slash_on_root?: bool,
+ *     controller?: string,
+ *     methods?: string|list<string>,
+ *     requirements?: array<string,string>,
+ *     defaults?: array<string,mixed>,
+ *     options?: array<string,mixed>,
+ *     host?: string|array<string,string>,
+ *     schemes?: string|list<string>,
+ *     condition?: string,
+ *     locale?: string,
+ *     format?: string,
+ *     utf8?: bool,
+ *     stateless?: bool,
+ * }
+ * @psalm-type AliasConfig = array{
+ *     alias: string,
+ *     deprecated?: array{package:string, version:string, message?:string},
+ * }
+ * @psalm-type RoutesConfig = array{
+ *     "when@dev"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
+ *     "when@prod"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
+ *     "when@test"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
+ *     ...<string, RouteConfig|ImportConfig|AliasConfig>
+ * }
+ */
+final class Routes
+{
+    /**
+     * @param RoutesConfig $config
+     *
+     * @psalm-return RoutesConfig
+     */
+    public static function config(array $config): array
+    {
+        return $config;
+    }
+}

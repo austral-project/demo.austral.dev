@@ -1,0 +1,30 @@
+austral_website:
+    # Handler of the website of the application (src/Handler/WebsiteHandler.php)
+    handler: App\Handler\WebsiteHandler
+
+    # Role of the users who see the draft pages (private, not indexed); null: nobody.
+    # The firewall of the website must know the user of the admin (same security context).
+    draft_role: ROLE_ADMIN_ACCESS
+
+    # Templates of the pages, by name (the column "template" of the pages, "default" when it is empty);
+    # isChoice: offered in the admin (label: translation key choices.templates.<name> of the domain austral).
+    # Without "default", the empty template of the bundle is used: give your own.
+    # templates:
+    #     default: { isChoice: true, path: 'website/page.html.twig' }
+
+    # Areas of content blocks of the pages, by name, with their own editor before the content (area "master"),
+    # rendered in the template of the page: {{ austral_content_block(currentPage, 'hero') }}
+    # label: translation key (domain austral) or text; containers: keynames of the containers accepted (all by
+    # default); max: their maximum number; auto: a container added by the editor to each page, that cannot be
+    # removed or moved.
+    page_areas:
+        # Hero banner: its container is created by "php bin/console austral:website:hero-banner"
+        hero: { containers: ['hero-banner'], max: 1, auto: hero-banner }
+
+# The entities of the application are src/Entity/Austral/WebsiteBundle/*.php (the default). Other classes:
+# parameters:
+#     austral.entity.page.class: App\Entity\Page
+#     austral.entity.page_translate.class: App\Entity\PageTranslate
+#     austral.entity.config.class: App\Entity\Config
+#     austral.entity.config_translate.class: App\Entity\ConfigTranslate
+#     austral.entity.config_value_by_domain.class: App\Entity\ConfigValueByDomain

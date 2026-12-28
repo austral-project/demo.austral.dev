@@ -1,0 +1,2 @@
+austral_http:
+    resource: '@AustralHttpBundle/config/routes.yaml'
