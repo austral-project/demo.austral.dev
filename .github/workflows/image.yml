@@ -1,0 +1,20 @@
+name: Image
+
+on:
+  push:
+    branches: ["4.x"]
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    uses: austral-project/.github/.github/workflows/project-image.yml@master
+    with:
+      image: australproject/demo
+      php-description: "Austral V4 demonstration site: PHP-FPM image with the Symfony app, vendor and built assets."
+      nginx-description: "Austral V4 demonstration site: Nginx image serving the public folder, PHP sent to the php service."
+    secrets: inherit

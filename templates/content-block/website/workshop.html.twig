@@ -1,0 +1,19 @@
+{# Invitation to a workshop: its next session and its seats left, read at each visit #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set workshop = austral_content_block_object(values.workshop) %}
+{% if workshop %}
+  {% set session = workshop.nextSession %}
+  <section class="invitation"{% if anchor %} id="{{ anchor }}"{% endif %}>
+    <div>
+      {{ site.title(values.title.text ?? workshop.title, 'h2', 'title-panel') }}
+      <p>
+        {%- if session -%}
+          {{ 'website.recipe.session'|trans({'%title%': workshop.title, '%date%': session.startAt|website_date('sentence'), '%seats%': 'website.workshop.seats_left'|trans({'%count%': session.seatsLeft}, 'austral')}, 'austral') }}
+        {%- else -%}
+          {{ 'website.workshop.none'|trans({}, 'austral') }}
+        {%- endif -%}
+      </p>
+    </div>
+    <twig:Austral:Button href="{{ austral_path(workshop) }}" size="lg" entitled="{{ 'website.recipe.link'|trans({}, 'austral') }}"/>
+  </section>
+{% endif %}

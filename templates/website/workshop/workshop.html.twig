@@ -1,0 +1,50 @@
+{# Page of a workshop, with its booking form, or with the booking just made (booking) #}
+{% extends 'website/layout.html.twig' %}
+{% import 'website/macro/macro.html.twig' as site %}
+
+{% block content %}
+  <div class="workshop">
+    <article class="workshop-text">
+      <nav class="breadcrumb" aria-label="{{ 'website.breadcrumb'|trans({}, 'austral') }}">
+        <a href="{{ austral_path(pageParent) }}">{{ 'website.workshop.all'|trans({}, 'austral') }}</a>
+      </nav>
+      {{ site.title(currentPage.title, 'h1', 'title-workshop') }}
+      <p class="text-lead">{{ currentPage.summary }}</p>
+      {# The image of the workshop, which is often the one of its first recipe, then its second recipe #}
+      {% set recipe = (currentPage.recipes|filter(recipe => recipe.isPublished))[1:1]|first %}
+      <div class="workshop-visual color-{{ currentPage.color.value }}">
+        <span class="shape" aria-hidden="true"></span>
+        {{ site.image(currentPage, currentPage.imageAlt, '(max-width: 64rem) 60vw, 35vw', true) }}
+        {% if recipe %}{{ site.image(recipe, recipe.imageAlt, '(max-width: 64rem) 45vw, 25vw', true) }}{% endif %}
+      </div>
+      {{ site.title('website.workshop.content'|trans({}, 'austral'), 'h2', 'title-part') }}
+      <div class="workshop-content">{{ site.paragraphs(currentPage.content) }}</div>
+      {% if currentPage.publishedChef %}
+        <div class="workshop-chef">
+          <span class="avatar color-{{ currentPage.publishedChef.color.value }}">{{ site.image(currentPage.publishedChef, '', '12rem') }}</span>
+          <div>
+            <p class="workshop-chef-name">{{ currentPage.publishedChef }}</p>
+            <p>{{ currentPage.publishedChef.short }}</p>
+          </div>
+        </div>
+      {% endif %}
+    </article>
+    <aside class="booking" id="booking">
+      {% if booking is defined %}
+        {{ include('website/booking/done.html.twig') }}
+      {% elseif form is defined %}
+        {{ include('website/booking/form.html.twig') }}
+      {% elseif isShowcase ?? false %}
+        <div class="booking-form">
+          {{ site.title('website.booking.title'|trans({}, 'austral'), 'h2', 'title-panel') }}
+          <p>{{ 'website.booking.showcase.text'|trans({}, 'austral') }}</p>
+          <twig:Austral:Button href="{{ path('austral_admin_index') }}" size="lg" full="{{ true }}" entitled="{{ 'website.booking.showcase.link'|trans({}, 'austral') }}"/>
+        </div>
+      {% else %}
+        {{ site.title('website.booking.title'|trans({}, 'austral'), 'h2', 'title-panel') }}
+        {% if isClosed ?? false %}<p class="booking-errors" role="alert">{{ 'website.booking.errors.closed'|trans({}, 'austral') }}</p>{% endif %}
+        <p>{{ 'website.workshop.none'|trans({}, 'austral') }}</p>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

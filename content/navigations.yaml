@@ -1,0 +1,56 @@
+# Navigations of the site (App\Website\SiteInstaller), created by app:install, then changed in the back office. Same links as in pages.yaml.
+header:
+  fr:
+    name: Menu principal
+    blocks:
+      - component: site-links
+        values:
+          links:
+            - link: { label: Recettes, page: recipes }
+            - link: { label: Ateliers, page: workshops }
+            - link: { label: Chefs, page: chefs }
+            - link: { label: Magazine, page: magazine }
+  en:
+    name: Main menu
+    blocks:
+      - component: site-links
+        values:
+          links:
+            - link: { label: Recipes, page: recipes }
+            - link: { label: Workshops, page: workshops }
+            - link: { label: Chefs, page: chefs }
+            - link: { label: Magazine, page: magazine }
+
+footer:
+  fr:
+    name: Pied de page
+    blocks:
+      - component: site-links
+        values:
+          links:
+            - link: { label: Recettes, page: recipes }
+            - link: { label: Ateliers, page: workshops }
+            - link: { label: Chefs, page: chefs }
+            - link: { label: Magazine, page: magazine }
+      - component: site-links
+        values:
+          links:
+            - link: { label: Découvrir Austral, url: 'https://austral.dev' }
+            - link: { label: Documentation, url: 'https://doc.austral.dev' }
+            - link: { label: Code de ce site, url: 'https://github.com/austral-project' }
+  en:
+    name: Footer
+    blocks:
+      - component: site-links
+        values:
+          links:
+            - link: { label: Recipes, page: recipes }
+            - link: { label: Workshops, page: workshops }
+            - link: { label: Chefs, page: chefs }
+            - link: { label: Magazine, page: magazine }
+      - component: site-links
+        values:
+          links:
+            - link: { label: Discover Austral, url: 'https://austral.dev' }
+            - link: { label: Documentation, url: 'https://doc.austral.dev' }
+            - link: { label: Source code of this site, url: 'https://github.com/austral-project' }

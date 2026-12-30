@@ -1,0 +1,43 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.action {
+  // White on black: the text, the button and its focus
+  --content-title-color: var(--neutral-light);
+  --button-solid-primary-background-color: var(--neutral-light);
+  --button-solid-primary-background-color-hover: var(--color-2-10);
+  --button-solid-primary-entitled-color: var(--neutral-dark);
+  --button-solid-primary-entitled-color-hover: var(--neutral-dark);
+
+  position: relative;
+  padding: var(--section-margin) var(--page-margin);
+  overflow: clip;
+  background: var(--neutral-dark);
+  color: var(--neutral-light);
+
+  .shape {
+    top: -40%;
+    right: 8%;
+    width: 22rem;
+    height: 190%;
+    background: var(--base-800);
+  }
+
+  p {
+    margin: 2.4rem 0 3.2rem;
+    color: var(--base-100);
+    font-size: 1.8rem;
+    line-height: 1.65;
+  }
+}
+
+.action-content {
+  position: relative;
+  max-width: 76rem;
+}

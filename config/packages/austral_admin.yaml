@@ -4,11 +4,11 @@ austral_admin:
     # parameter %austral_admin.host% (empty without host). Add "host" to the firewall and the access rules
     # (post-install, README "Admin on a subdomain").
     # host:                 admin.example.com
-    name:                   Austral          # name of the project in the admin
+    name:                   La Table d'Austral   # name of the project in the admin
 
     languages:
-        interface:          [ en, fr ]       # languages of the interface, the first by default
-        content:            [ ]              # languages of the content: the URLs of the forms end with /{language}
+        interface:          [ fr, en ]       # languages of the interface, the first by default
+        content:            [ fr, en ]       # languages of the content: the URLs of the forms end with /{language}
 
     # list:
     #     per_page:         30               # 0 for no pagination
@@ -19,11 +19,13 @@ austral_admin:
     # mail:
     #     from:             admin@example.com
     #     from_name:        Austral
-    # security:
+    security:
     #     password_reset:   true             # pages "password forgotten" and "reset", need mail.from
     #     login_link:       true             # page "login link", needs login_link in the firewall and mail.from
-    #     two_factor:       true             # two-factor authentication, needs two_factor in the firewall (post-install)
-    #     passkey:          true             # login with a passkey, needs passkey in the firewall (post-install)
+        # Of the root accounts only: refused to the demo account (App\EventListener\DemoAccountListener)
+        two_factor:         true             # needs two_factor in the firewall, and AUSTRAL_TWO_FACTOR_KEY
+        passkey:            true             # needs passkey in the firewall
+        passkey_phone:      true             # login of a computer with the passkey of a phone
     #     # Login pages: image of the right column (path or URL), null for no image
     #     background:       /bundles/australdesign/images/austral.jpg
     #     # Link "Back to the website" at the bottom of the login pages, null to hide it
@@ -36,4 +38,19 @@ austral_admin:
     #         link_url:       https://austral.dev
 
     # Modules of the application (or the attribute #[AsAdminModule] on the Admin class)
-    modules: { }
+    modules:
+        # Recipes, categories, tags and chefs: App\Admin\RecipeAdmin, CategoryAdmin, TagAdmin and ChefAdmin
+        cooking:
+            name:           Cooking
+            picto:          austral-picto/book-open
+            navigation:     { position: 11 }
+        # Workshops, sessions and bookings: App\Admin\WorkshopAdmin, WorkshopSessionAdmin and BookingAdmin
+        workshops:
+            name:           Workshops
+            picto:          austral-picto/calendar
+            navigation:     { position: 12 }
+        # Articles: App\Admin\ArticleAdmin
+        magazine:
+            name:           Magazine
+            picto:          austral-picto/news
+            navigation:     { position: 13 }

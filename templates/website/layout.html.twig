@@ -1,0 +1,27 @@
+{# Every page of the site: demo bar, header, sections, footer #}
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+  <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
+  {{ austral_admin_styles('website') }}
+{% endblock %}
+
+{% block javascripts %}
+  {{ austral_admin_scripts('website') }}
+{% endblock %}
+
+{# The links of the site are loaded by the module ReloadTrigger of the design system: it replaces these elements #}
+{% block body_attributes %} data-uri="{{ app.request.requestUri }}" data-reload-trigger-enabled="{{ {refresh: {default: ['#site-menu', '#site-languages', '#content', '#site-footer']}, refreshElementsClass: []}|json_encode }}"{% endblock %}
+
+{% block body %}
+  <a class="skip-link" href="#content">{{ 'website.skip'|trans({}, 'austral') }}</a>
+  {{ include('website/demo/demo.html.twig') }}
+  {{ include('website/header/header.html.twig') }}
+  <main id="content" tabindex="-1">
+    {% block content %}{% endblock %}
+    {# A person connected to the back office edits the page here. In the part replaced by ReloadTrigger: it follows the page #}
+    <twig:Austral:QuickEdit/>
+  </main>
+  {{ include('website/footer/footer.html.twig') }}
+  {{ include('@AustralDesign/components/notification/notifications.html.twig', {flashes: {}}) }}
+{% endblock %}

@@ -1,0 +1,8 @@
+{# A recipe in a line: recipe, parts (category, level, duration, servings) #}
+{%- set texts = {
+  category: recipe.category ? recipe.category ~ '' : '',
+  level: recipe.level.label|trans({}, 'austral'),
+  duration: recipe.duration ? recipe.duration|website_duration : '',
+  servings: 'website.recipe.servings'|trans({'%count%': recipe.servings}, 'austral'),
+} -%}
+{%- for text in parts|map(part => texts[part])|filter(text => text) %}{{ loop.first ? text : ', ' ~ text|lower }}{% endfor -%}

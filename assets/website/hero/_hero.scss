@@ -1,0 +1,87 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4.8rem;
+  padding: clamp(4rem, 5vw, 7.2rem) var(--page-margin) clamp(6.4rem, 8vw, 12rem);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 46rem;
+  min-width: 0;
+
+  .text-lead {
+    max-width: 48rem;
+    margin: 2.8rem 0 3.6rem;
+  }
+}
+
+.hero-visual {
+  position: relative;
+  flex: 1 1 52rem;
+  aspect-ratio: 1;
+  min-width: 0;
+  max-width: 72rem;
+  margin: 0 auto;
+
+  img {
+    position: absolute;
+    top: 7%;
+    left: 7%;
+    width: 88%;
+  }
+}
+
+.hero-shape-long {
+  top: -34%;
+  left: 42%;
+  width: 36%;
+  height: 165%;
+}
+
+.hero-shape-short {
+  bottom: 0;
+  left: -4%;
+  width: 30%;
+  aspect-ratio: 1;
+}
+
+.hero-recipe {
+  position: absolute;
+  bottom: 3%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.6rem 2rem;
+  border: 1px solid var(--neutral-dark);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-light);
+  text-decoration: none;
+
+  strong {
+    font-size: 1.8rem;
+    letter-spacing: -0.01em;
+  }
+
+  span {
+    color: var(--base-500);
+    font-size: 1.4rem;
+  }
+
+  &:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+  }
+}

@@ -1,0 +1,61 @@
+{# Parts shared by the pages and by the sections of the site #}
+{# class: size of the title (assets/website/base/_title.scss) #}
+{% macro title(title, tag, class) %}
+  {% if title %}<twig:Austral:Title htmlTag="{{ tag }}" size="xl" class="{{ class }}" value="{{ title|e }}"/>{% endif %}
+{% endmacro %}
+
+{# Link of a field "Button" #}
+{% macro link(link, theme = 'solid', size = 'md') %}
+  {% if link and link.href %}
+    <twig:Austral:Button href="{{ link.href }}" theme="{{ theme }}" size="{{ size }}" isInternal="{{ link.isInternal }}" entitled="{{ link.label }}" {{ ...(link.target ? {target: link.target, rel: link.rel} : {}) }}/>
+  {% endif %}
+{% endmacro %}
+
+{# Image of an entity: a square on a transparent background. alt: empty beside a text that says the same #}
+{% macro image(object, alt, sizes, is_first = false) %}
+  {% if object.image %}
+    {% set size = object|austral_entity_file_image_size('image') %}
+    <img alt="{{ alt }}" width="{{ size.width }}" height="{{ size.height }}" sizes="{{ sizes }}"
+         src="{{ image(object, 'image', 'original', 'resize', 800) }}"
+         srcset="{% for width in [320, 560, 800] %}{{ image(object, 'image', 'original', 'resize', width) }} {{ width }}w, {% endfor %}{{ image(object, 'image', 'original', 'resize', 1200) }} 1200w"
+         {{ is_first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' }}>
+  {% endif %}
+{% endmacro %}
+
+{# Image of a content block #}
+{% macro block_image(image, sizes, is_first = false) %}
+  {% if image %}
+    <img alt="{{ image.alt }}" width="1200" height="1200" sizes="{{ sizes }}"
+         src="{{ austral_content_block_image_url(image, 'original', 'resize', 800) }}"
+         srcset="{% for width in [320, 560, 800] %}{{ austral_content_block_image_url(image, 'original', 'resize', width) }} {{ width }}w, {% endfor %}{{ austral_content_block_image_url(image, 'original', 'resize', 1200) }} 1200w"
+         {{ is_first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' }}>
+  {% endif %}
+{% endmacro %}
+
+{# Without decimals when it is a whole number #}
+{% macro price(price) %}{{ price|price_format('€', (price == price|round ? 'website.price.whole' : 'website.price.format')|trans({}, 'austral')) }}{% endmacro %}
+
+{% macro level(recipe) %}{{ recipe.level.label|trans({}, 'austral') }}{% endmacro %}
+
+{# Seats left: few of them in yellow #}
+{% macro seats(session) %}
+  {% set left = session.seatsLeft %}
+  <twig:Austral:Status status="{{ left > 3 ? 'success' : (left > 0 ? 'warning' : 'neutral') }}" class="seats" value="{{ 'website.workshop.seats'|trans({'%count%': left}, 'austral') }}"/>
+{% endmacro %}
+
+{# Button of a session: its workshop, with the session chosen in the form #}
+{% macro session_link(session) %}
+  <twig:Austral:Button href="{{ austral_path(session.workshop) }}" size="md" theme="{{ session.full ? 'outline' : 'solid' }}" class="session-link"
+    entitled="{{ (session.full ? 'website.workshop.see' : 'website.workshop.book')|trans({}, 'austral') }}"
+    aria-label="{{ (session.full ? 'website.workshop.see' : 'website.workshop.book')|trans({}, 'austral') }}, {{ session.workshop }}, {{ session.startAt|website_date('full') }}"/>
+{% endmacro %}
+
+{# A plain text, one paragraph by line #}
+{% macro paragraphs(text) %}
+  {% for line in (text ?? '')|split('\n')|map(line => line|trim)|filter(line => line) %}<p>{{ line }}</p>{% endfor %}
+{% endmacro %}
+
+{# Buttons around a number, shown by the scripts #}
+{% macro step(label, value) %}
+  <button type="button" class="stepper-button" value="{{ value }}" aria-label="{{ label }}" hidden>{{ value > 0 ? '+' : '−' }}</button>
+{% endmacro %}

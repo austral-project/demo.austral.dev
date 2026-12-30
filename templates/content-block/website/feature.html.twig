@@ -1,0 +1,12 @@
+{# A text and an image on a color #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section feature-section"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="feature color-{{ values.color.value ?? 'none' }}">
+    <div class="feature-text">
+      {{ site.title(values.title.text ?? '', 'h2', 'title-feature') }}
+      {% if values.text %}<p>{{ values.text }}</p>{% endif %}
+      {{ site.link(values.link) }}
+    </div>
+    <div class="feature-visual">{{ site.block_image(values.image, '(max-width: 64rem) 90vw, 52rem') }}</div>
+  </div>
+</section>

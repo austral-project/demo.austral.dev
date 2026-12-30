@@ -1,0 +1,27 @@
+{# The next sessions of the workshops #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% if data.sessions %}
+<section class="sessions"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <header class="section-heading">
+    {{ site.title(values.title.text ?? '', 'h2', 'title-section') }}
+    {% if values.text %}<p>{{ values.text }}</p>{% endif %}
+  </header>
+  <ul class="sessions-list">
+    {% for session in data.sessions %}
+      <li>
+        <div class="session-date">
+          <strong>{{ session.startAt|website_date('short') }}</strong>
+          <span>{{ session.startAt|website_date('weekday_time') }}</span>
+        </div>
+        <div class="session-text">
+          <h3>{{ session.workshop }}</h3>
+          {% if session.workshop.publishedChef %}<span>{{ 'website.workshop.with'|trans({'%name%': session.workshop.publishedChef.name}, 'austral') }}</span>{% endif %}
+        </div>
+        {{ site.seats(session) }}
+        <span class="session-price">{{ site.price(session.workshop.price) }}</span>
+        {{ site.session_link(session) }}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

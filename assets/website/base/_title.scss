@@ -1,0 +1,44 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+@use "sass:list";
+
+// Sizes of the titles: size, line height, letter spacing
+$titles: (
+  "hero": (clamp(4.2rem, 6vw, 8.8rem), 1.02, -0.045em),
+  "page": (clamp(4rem, 5.4vw, 7.6rem), 1.04, -0.045em),
+  "recipe": (clamp(4.4rem, 6.4vw, 9.2rem), 0.98, -0.05em),
+  "workshop": (clamp(4rem, 5.2vw, 7.4rem), 1.03, -0.045em),
+  "article": (clamp(4rem, 6vw, 8.6rem), 1.02, -0.05em),
+  "section": (clamp(3.4rem, 4.4vw, 6rem), 1.08, -0.035em),
+  "chef": (clamp(3.2rem, 4vw, 5.4rem), 1.08, -0.04em),
+  "feature": (clamp(3.2rem, 3.8vw, 5.2rem), 1.1, -0.035em),
+  "part": (clamp(2.8rem, 3.4vw, 4.4rem), 1.12, -0.035em),
+  "month": (clamp(2.8rem, 3vw, 4rem), 1.15, -0.035em),
+  "panel": (2.8rem, 1.25, -0.025em),
+);
+
+@each $name, $values in $titles {
+  .title-#{$name}.title-area .title .value {
+    --font-size: #{list.nth($values, 1)};
+    --font-line-height: #{list.nth($values, 2)};
+    --font-letter-spacing: #{list.nth($values, 3)};
+    --font-weight: 600;
+  }
+}
+
+.title-area .title {
+  color: inherit;
+
+  .value {
+    color: inherit;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+}

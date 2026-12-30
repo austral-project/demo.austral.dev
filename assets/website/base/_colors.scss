@@ -1,0 +1,24 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Backgrounds of the tiles (App\Enum\TileColor): the light tones of the design system
+$colors: (
+  "none": var(--color-2-10),
+  "blue": var(--color-6-50),
+  "green": var(--color-3-10),
+  "yellow": var(--color-4-10),
+  "pink": var(--color-5-10),
+  "purple": var(--color-7-50),
+);
+
+@each $name, $color in $colors {
+  .color-#{$name}:not(.button, .tag-area) {
+    background: $color;
+  }
+}

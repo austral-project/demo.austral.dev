@@ -42,6 +42,9 @@ COPY --from=assets --chown=www-data:www-data /home/www-data/website/public/build
 RUN mkdir -p var public/uploads public/thumbnail storage \
   && chown -R www-data:www-data var public/uploads public/thumbnail storage \
   && chmod 0755 script-auto/run.sh
+# Cache of the production environment, in the image: every container starts with it. Needs neither the database nor the
+# secrets; the memory limit of the entrypoint (PHP_MEMORY_LIMIT) is not applied during the build.
+RUN su-exec www-data php -d memory_limit=512M bin/console cache:warmup
 CMD ["php-fpm"]
 
 # ---------- Nginx: the public folder only ----------

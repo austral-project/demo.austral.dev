@@ -1,0 +1,6 @@
+header:
+  fr: { name: Menu, blocks: [ { component: site-links, values: { links: [ { link: { label: Recettes, page: recipes } } ] } } ] }
+  en: { name: Menu, blocks: [ { component: site-links, values: { links: [ { link: { label: Recipes, page: recipes } } ] } } ] }
+footer:
+  fr: { name: Pied, blocks: [ { component: site-links, values: { links: [ { link: { label: Recettes, page: recipes } } ] } } ] }
+  en: { name: Footer, blocks: [ { component: site-links, values: { links: [ { link: { label: Recipes, page: recipes } } ] } } ] }

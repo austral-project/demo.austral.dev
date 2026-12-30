@@ -1,0 +1,18 @@
+# Tags of the recipes, in display order.
+autumn: { fr: "Automne", en: "Autumn", color: "#f0b000" }
+winter: { fr: "Hiver", en: "Winter", color: "#264b80" }
+spring: { fr: "Printemps", en: "Spring", color: "#7dbb3f" }
+summer: { fr: "Été", en: "Summer", color: "#e8674a" }
+christmas: { fr: "Noël", en: "Christmas", color: "#009940" }
+vegetarian: { fr: "Végétarien", en: "Vegetarian", color: "#3d8b27" }
+vegan: { fr: "Végétalien", en: "Vegan", color: "#5c9e2e" }
+egg-free: { fr: "Sans œuf", en: "Egg-free", color: "#a45bd0" }
+gluten-free: { fr: "Sans gluten", en: "Gluten-free", color: "#c97f2c" }
+quick: { fr: "Rapide", en: "Quick", color: "#e63a2e" }
+apple: { fr: "Pomme", en: "Apple", color: "#bf2413" }
+lemon: { fr: "Citron", en: "Lemon", color: "#fadd45" }
+tomato: { fr: "Tomate", en: "Tomato", color: "#d63a24" }
+chocolate: { fr: "Chocolat", en: "Chocolate", color: "#6b3a20" }
+butter: { fr: "Tout beurre", en: "All butter", color: "#f7cf44" }
+bread: { fr: "Pain", en: "Bread", color: "#b9732a" }
+seafood: { fr: "De la mer", en: "From the sea", color: "#1f3f6c" }

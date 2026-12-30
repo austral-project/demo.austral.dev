@@ -1,0 +1,22 @@
+{# Public account of the demo: its login, its password, and a button that uses them #}
+{% set account = demo_account() %}
+<div class="austral-security-alert austral-security-alert--warning" role="note">
+  <p>{{ 'demo.login.warning'|trans({}, 'austral') }}</p>
+  <p>{{ 'demo.login.reset'|trans({'%time%': demo_reset_at()|website_date('time')}, 'austral') }}</p>
+</div>
+<form class="austral-security-form" method="post" action="{{ path('austral_admin_security_login') }}">
+  <div class="austral-security-fields">
+    <twig:Austral:Details title="{{ 'demo.login.title'|trans({}, 'austral') }}" titleTag="h2" items="{{ [
+      {label: 'authentication.login'|trans({}, 'austral'), value: account.username},
+      {label: 'authentication.password'|trans({}, 'austral'), value: account.password},
+    ] }}"/>
+  </div>
+  <input type="hidden" name="_username" value="{{ account.username }}">
+  <input type="hidden" name="_password" value="{{ account.password }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+  <twig:Austral:Buttons class="austral-security-actions" theme="full">
+    <twig:block name="buttons">
+      <twig:Austral:Button htmlTag="button" type="submit" theme="outline" entitled="{{ 'demo.login.submit'|trans({}, 'austral') }}"/>
+    </twig:block>
+  </twig:Austral:Buttons>
+</form>

@@ -1,0 +1,6 @@
+paul:
+  name: Paul Garnier
+  color: yellow
+  image: tile.webp
+  fr: { short: Boulanger., biography: Il fait du pain. }
+  en: { short: Baker., biography: He bakes bread. }

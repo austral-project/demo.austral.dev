@@ -1,0 +1,52 @@
+{# Booking form of a workshop: form (App\Form\BookingRequestType), sessions. The total and the buttons of the seats come from
+   assets/website/booking/booking.js #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set price = currentPage.price %}
+<form class="booking-form" method="post" action="{{ austral_path(currentPage) }}#booking" data-booking data-price="{{ price }}" data-locale="{{ app.request.locale }}">
+  {{ site.title('website.booking.title'|trans({}, 'austral'), 'h2', 'title-panel') }}
+  {% if not form.vars.valid %}
+    {# id: the error of a field describes it #}
+    <ul class="booking-errors" role="alert">
+      {% for name, errors in {form: form.vars.errors, session: form.session.vars.errors, seats: form.seats.vars.errors, firstname: form.firstname.vars.errors} %}
+        {% for error in errors %}
+          <li{% if loop.first %} id="booking-error-{{ name }}"{% endif %}>{{ error.message|trans({}, 'austral') }}</li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+  <fieldset{% if form.session.vars.errors|length %} aria-describedby="booking-error-session"{% endif %}>
+    <legend>{{ 'website.booking.session'|trans({}, 'austral') }}</legend>
+    {% for choice in form.session %}
+      {% set session = sessions[loop.index0] %}
+      <label class="booking-session{{ session.full ? ' disabled' }}">
+        <input type="radio" name="{{ choice.vars.full_name }}" value="{{ choice.vars.value }}" data-left="{{ session.seatsLeft }}" required{{ choice.vars.checked ? ' checked' }}{{ session.full ? ' disabled' }}>
+        <span>{{ session.startAt|website_date('full', true) }}</span>
+        <small>{{ 'website.workshop.seats_rest'|trans({'%count%': session.seatsLeft}, 'austral') }}</small>
+      </label>
+    {% endfor %}
+  </fieldset>
+  <div class="booking-field">
+    <label for="{{ form.seats.vars.id }}" id="booking-seats-label">{{ 'website.booking.seats'|trans({}, 'austral') }}</label>
+    <div class="stepper" role="group" aria-labelledby="booking-seats-label">
+      {{ site.step('website.booking.less'|trans({}, 'austral'), -1) }}
+      <input class="stepper-value" type="number" id="{{ form.seats.vars.id }}" name="{{ form.seats.vars.full_name }}" value="{{ form.seats.vars.value }}" min="1" max="{{ sessions|map(session => session.seatsLeft)|reduce((max, left) => left > max ? left : max, 1) }}" required inputmode="numeric"{% if form.seats.vars.errors|length %} aria-invalid="true" aria-describedby="booking-error-seats"{% endif %}>
+      {# Read by the screen readers, and shown in place of the field by the script #}
+      <span class="stepper-value" aria-live="polite" hidden data-booking-seats data-one="{{ 'website.workshop.seats'|trans({'%count%': 1}, 'austral') }}" data-many="{{ 'website.workshop.seats'|trans({'%count%': 999}, 'austral')|replace({'999': '%count%'}) }}"></span>
+      {{ site.step('website.booking.more'|trans({}, 'austral'), 1) }}
+    </div>
+  </div>
+  {% set invalid = form.firstname.vars.errors|length > 0 %}
+  <twig:Austral:Form:Row typeField="text" name="firstname" class="{{ invalid ? 'error' }}">
+    <twig:block name="label_external"><twig:Austral:Form:Label for="{{ form.firstname.vars.id }}" entitled="{{ 'website.booking.firstname'|trans({}, 'austral') }}"/></twig:block>
+    <twig:block name="field">
+      <twig:Austral:Form:Fields:Input type="text" id="{{ form.firstname.vars.id }}" name="{{ form.firstname.vars.full_name }}" value="{{ form.firstname.vars.value }}" maxlength="{{ constant('App\\Booking\\BookingRequest::FIRSTNAME_MAX_LENGTH') }}" required="{{ true }}" autocomplete="off" {{ ...(invalid ? {'aria-invalid': 'true', 'aria-describedby': 'booking-error-firstname'} : {}) }}/>
+    </twig:block>
+  </twig:Austral:Form:Row>
+  <p class="booking-total">
+    <span data-booking-label data-total="{{ 'website.booking.total'|trans({}, 'austral') }}">{{ 'website.booking.price'|trans({}, 'austral') }}</span>
+    <strong aria-live="polite" data-booking-total>{{ site.price(price) }}</strong>
+  </p>
+  <input type="hidden" name="{{ form._token.vars.full_name }}" value="{{ form._token.vars.value }}">
+  <twig:Austral:Button htmlTag="button" type="submit" size="lg" full="{{ true }}" entitled="{{ 'website.booking.submit'|trans({}, 'austral') }}"/>
+  <p>{{ 'website.booking.information'|trans({}, 'austral') }}</p>
+</form>

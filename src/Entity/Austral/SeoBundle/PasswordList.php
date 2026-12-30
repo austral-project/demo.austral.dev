@@ -29,6 +29,6 @@ class PasswordList extends BasePasswordList
 {
   public function __construct()
   {
-      parent::__construct();
+    parent::__construct();
   }
 }

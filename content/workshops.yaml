@@ -1,0 +1,116 @@
+# Workshops of the demonstration, in display order. "day" counts from today.
+sourdough:
+  chef: paul
+  price: 75
+  color: yellow
+  image: recipes/sourdough.webp
+  recipes: [sourdough, focaccia, fougasse]
+  fr:
+    title: Pain au levain
+    summary: "Adoptez un levain, repartez avec un pain. Le levain, lui, reste pour la vie."
+    alt: Pain au levain à la croûte grignée
+    content: |-
+      On commence par les présentations : votre levain, ses horaires, ses caprices. Puis on pétrit, on replie et on attend, en apprenant à lire une pâte plutôt qu'une montre.
+      Chacun façonne son pain, le grigne et le regarde gonfler derrière la vitre. Vous repartez avec votre miche et un bocal de levain à nourrir.
+  en:
+    title: Sourdough bread
+    summary: "Adopt a starter, leave with a loaf. The starter is yours for life."
+    alt: Sourdough loaf with a scored crust
+    content: |-
+      We begin with introductions: your starter, its schedule and its moods. Then we knead, fold and wait, learning to read the dough rather than the clock.
+      Everyone shapes a loaf, scores it and watches it rise through the oven door. You go home with your bread and a jar of starter to feed.
+  sessions:
+    - { day: 12, time: '10:00', hours: 3, capacity: 10, taken: 5 }
+    - { day: 40, time: '10:00', hours: 3, capacity: 10, taken: 1 }
+risotto:
+  chef: awa
+  price: 60
+  color: pink
+  image: recipes/mushroom-risotto.webp
+  recipes: [mushroom-risotto, tomato-pasta]
+  fr:
+    title: Le risotto sans stress
+    summary: "Dix-huit minutes à remuer en bonne compagnie, c'est tout de suite plus court."
+    alt: Risotto crémeux et lamelles de champignons
+    content: |-
+      Quel riz, quel bouillon, quand s'arrêter : on répond aux trois questions qui empêchent de dormir. Chacun prépare ensuite son risotto, avec les champignons du marché.
+      On mange tous ensemble à la fin, parce qu'un risotto n'attend personne.
+  en:
+    title: Stress-free risotto
+    summary: "Eighteen minutes of stirring feels much shorter in good company."
+    alt: Creamy risotto topped with sliced mushrooms
+    content: |-
+      Which rice, which stock, when to stop: we answer the three questions that keep people awake. Everyone then cooks their own risotto with mushrooms from the market.
+      We all eat together at the end, because risotto waits for nobody.
+  sessions:
+    - { day: 16, time: '18:30', hours: 3, capacity: 8, taken: 8 }
+    - { day: 33, time: '18:30', hours: 3, capacity: 8, taken: 2 }
+season-tarts:
+  chef: louise
+  price: 65
+  color: green
+  image: recipes/apple-tart.webp
+  recipes: [apple-tart, strawberry-tart, lemon-meringue-tart]
+  fr:
+    title: Tartes de saison
+    summary: "Une pâte, trois garnitures, et la rosace de pommes que vous montrerez à tout le monde."
+    alt: Tarte aux pommes en rosace vue du dessus
+    content: |-
+      On commence par la pâte, à la main, parce que c'est elle qui fait la différence. Pendant qu'elle se repose, on choisit les fruits et on parle cuisson.
+      Vient ensuite le montage. Chacun repart avec sa tarte entière, si elle survit à la dégustation.
+  en:
+    title: Seasonal tarts
+    summary: "One pastry, three fillings and the apple rosette you will show to everyone."
+    alt: Apple tart with a rosette of apples, seen from above
+    content: |-
+      We start with the pastry, made by hand, because that is what makes the difference. While it rests, we choose the fruit and talk about baking.
+      Then comes the assembly. Everyone goes home with a whole tart, if it survives the tasting.
+  sessions:
+    - { day: 26, time: '14:00', hours: 3, capacity: 12, taken: 3 }
+    - { day: 54, time: '14:00', hours: 3, capacity: 12, taken: 0 }
+chocolate:
+  chef: louise
+  price: 70
+  color: blue
+  image: recipes/chocolate-fondant.webp
+  recipes: [chocolate-mousse, chocolate-fondant, yule-log]
+  fr:
+    title: Tout chocolat
+    summary: "Mousse, fondant, ganache. Prévoyez des vêtements qui ne craignent rien."
+    alt: Fondant au chocolat au cœur coulant
+    content: |-
+      On goûte d'abord, pour choisir le bon chocolat et pour le plaisir. On apprend ensuite à le faire fondre sans le vexer, puis à rattraper une ganache qui tourne.
+      Trois desserts sortent de la cuisine : une mousse, un fondant et un gâteau roulé.
+  en:
+    title: All about chocolate
+    summary: "Mousse, molten cake, ganache. Wear something you do not mind staining."
+    alt: Chocolate cake with a molten centre
+    content: |-
+      We taste first, to choose the right chocolate and for the fun of it. Then we learn to melt it without upsetting it, and to rescue a split ganache.
+      Three desserts leave the kitchen: a mousse, a molten cake and a rolled sponge.
+  sessions:
+    - { day: 19, time: '14:00', hours: 3, capacity: 12, taken: 7 }
+    - { day: 47, time: '14:00', hours: 3, capacity: 12, taken: 2 }
+soups:
+  chef: awa
+  price: 55
+  color: purple
+  image: recipes/pumpkin-soup.webp
+  recipes: [pumpkin-soup, pea-soup, onion-soup]
+  fr:
+    title: Soupes et bouillons
+    summary: "Trois marmites, un même bouillon, et plus jamais de brique en carton."
+    alt: Soupe de potiron et spirale de crème
+    content: |-
+      Tout part d'un bon bouillon, et le bon bouillon part de vos épluchures. On en prépare un grand, puis on le transforme en trois soupes très différentes.
+      On termine à table, avec du pain de Paul et des bols à emporter.
+  en:
+    title: Soups and stocks
+    summary: "Three pots, one stock, and no more soup from a carton."
+    alt: Pumpkin soup with a swirl of cream
+    content: |-
+      Everything starts with a good stock, and a good stock starts with your peelings. We make a big one, then turn it into three very different soups.
+      We finish at the table, with some of Paul's bread and bowls to take home.
+  sessions:
+    - { day: 9, time: '18:30', hours: 2, capacity: 10, taken: 6 }
+    - { day: 37, time: '18:30', hours: 2, capacity: 10, taken: 0 }

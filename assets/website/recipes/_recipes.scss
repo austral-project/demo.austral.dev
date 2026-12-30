@@ -1,0 +1,67 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.recipes-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+
+.recipes-tile {
+  display: flex;
+  flex: 1 1 28rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4rem;
+  min-width: min(100%, 28rem);
+  padding: 3.2rem;
+  overflow: clip;
+  text-decoration: none;
+
+  img {
+    align-self: center;
+    width: auto;
+    height: 26rem;
+    object-fit: contain;
+    transition: scale 0.4s;
+  }
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: var(--base-600);
+    font-size: 1.5rem;
+  }
+
+  strong {
+    color: var(--neutral-dark);
+    font-size: 2.4rem;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  &:hover img {
+    scale: 1.04;
+  }
+}
+
+.recipes-tiles-large {
+  .recipes-tile:nth-child(1) {
+    flex: 7 1 62rem;
+  }
+
+  .recipes-tile:nth-child(2) {
+    flex: 5 1 46rem;
+  }
+
+  .recipes-tile:nth-child(-n + 2) img {
+    height: 38rem;
+  }
+}

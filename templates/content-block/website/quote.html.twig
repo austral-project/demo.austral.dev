@@ -1,0 +1,12 @@
+{# A quote, with the portrait of its chef: nothing when he is not published #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set chef = austral_content_block_object(values.chef) %}
+{% if chef or not values.chef %}
+<figure class="quote"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <blockquote>{{ 'website.quote'|trans({'%text%': values.text}, 'austral') }}</blockquote>
+  <figcaption>
+    {% if chef %}<span class="avatar color-{{ chef.color.value }}">{{ site.image(chef, '', '6.4rem') }}</span>{% endif %}
+    {{ [values.author ?? chef.name ?? '', (values.role ?? '')|lower]|filter(text => text)|join(', ') }}
+  </figcaption>
+</figure>
+{% endif %}

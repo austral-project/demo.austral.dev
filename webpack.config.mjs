@@ -17,9 +17,10 @@ configureAustralAdmin(Encore)
   .enableSingleRuntimeChunk()
   .cleanupOutputBeforeBuild()
   .enableSourceMaps(!Encore.isProduction())
-  .enableVersioning(Encore.isProduction());
+  .enableVersioning(true);
 
-// Add the entries of the project here, e.g. .addEntry("app", "./assets/app.js") before getWebpackConfig().
+// Styles and scripts of the site, read by austral_admin_styles('website') in templates/website/layout.html.twig.
+Encore.addEntry("website", "./assets/website/website.js");
 
 const config = await Encore.getWebpackConfig();
 

@@ -1,0 +1,9 @@
+{# Opening of a page: its title, a text and an image on a color #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="opening color-{{ values.color.value ?? 'none' }}"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="opening-text">
+    {{ site.title(values.title.text ?? '', 'h1', 'title-page') }}
+    {% if values.text %}<p class="text-lead">{{ values.text }}</p>{% endif %}
+  </div>
+  {% if values.image %}<div class="opening-visual">{{ site.block_image(values.image, '(max-width: 64rem) 100vw, 52rem', true) }}</div>{% endif %}
+</section>

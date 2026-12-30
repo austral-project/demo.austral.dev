@@ -415,10 +415,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         log_channel?: scalar|Param|null, // The channel of log message. Null to let Symfony decide. // Default: null
  *     }>,
  *     web_link?: bool|array{ // Web links configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *     },
  *     lock?: Param|bool|string|array{ // Lock configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         resources?: Param|string|array<Param|string|list<scalar|Param|null>>,
  *     },
  *     semaphore?: Param|bool|string|array{ // Semaphore configuration
@@ -426,7 +426,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         resources?: Param|string|array<scalar|Param|null>,
  *     },
  *     messenger?: bool|array{ // Messenger configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         routing?: array<Param|string|array{ // Default: []
  *             senders?: list<scalar|Param|null>,
  *         }>,
@@ -617,7 +617,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         decryption_env_var?: scalar|Param|null, // Default: "base64:default::SYMFONY_DECRYPTION_SECRET"
  *     },
  *     notifier?: bool|array{ // Notifier configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         message_bus?: scalar|Param|null, // The message bus to use. Defaults to the default bus if the Messenger component is installed. // Default: null
  *         chatter_transports?: array<scalar|Param|null>,
  *         texter_transports?: array<scalar|Param|null>,
@@ -925,6 +925,21 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             success_handler?: scalar|Param|null,
  *             failure_handler?: scalar|Param|null,
  *             check_path?: scalar|Param|null, // Default: "/login/passkey"
+ *             login_path?: scalar|Param|null, // Default: "/login"
+ *             always_use_default_target_path?: bool|Param, // Default: false
+ *             default_target_path?: scalar|Param|null, // Default: "/"
+ *             target_path_parameter?: scalar|Param|null, // Default: "_target_path"
+ *             use_referer?: bool|Param, // Default: false
+ *             failure_path?: scalar|Param|null, // Default: null
+ *             failure_forward?: bool|Param, // Default: false
+ *             failure_path_parameter?: scalar|Param|null, // Default: "_failure_path"
+ *         },
+ *         passkey_phone?: array{
+ *             provider?: scalar|Param|null,
+ *             remember_me?: bool|Param, // Default: true
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             check_path?: scalar|Param|null, // Default: "/login/phone/check"
  *             login_path?: scalar|Param|null, // Default: "/login"
  *             always_use_default_target_path?: bool|Param, // Default: false
  *             default_target_path?: scalar|Param|null, // Default: "/"
@@ -1440,6 +1455,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     passkey?: array{
  *         relying_party_id?: scalar|Param|null, // Domain of the passkeys: the host of the page by default, a parent domain to share them between its subdomains // Default: null
  *         relying_party_name?: scalar|Param|null, // Name of the site, shown by some browsers // Default: "Austral"
+ *         phone?: array{
+ *             lifetime?: int|Param, // Seconds to answer with the phone, or for each step of a passkey added on it // Default: 120
+ *             unlock_network?: bool|Param, // The user can accept a phone that is not on the network of the computer, false to always refuse it // Default: true
+ *         },
  *     },
  * }
  * @psalm-type AustralHttpConfig = array{
@@ -1466,6 +1485,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         except?: list<scalar|Param|null>,
  *         template?: scalar|Param|null, // Twig template of the page of the maintenance. // Default: "@AustralHttp/maintenance.html.twig"
  *         banner_template?: scalar|Param|null, // Twig template of the banner of the pages seen during the maintenance by a visitor let through. // Default: "@AustralHttp/maintenance_banner.html.twig"
+ *         closed_file?: scalar|Param|null, // Absolute path of the file that closes the whole site, the admin included, as long as it exists (austral:http:close, austral:http:open). When several containers serve the site, its directory must be on a volume that they share. // Default: "%kernel.project_dir%/var/austral-closed.json"
  *     },
  * }
  * @psalm-type AustralDesignConfig = array{
@@ -1473,6 +1493,20 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         paths?: list<scalar|Param|null>,
  *         default?: scalar|Param|null, // Picto rendered when the component has no name, or a name that no folder and no provider has // Default: "austral-picto/circle-help"
  *         sources?: list<scalar|Param|null>,
+ *     },
+ *     email?: array{ // Emails: their layouts and their brand
+ *         default_layout?: scalar|Param|null, // Layout of the emails that choose none // Default: "framed"
+ *         brand?: array{ // Name and logo when no provider gives them (EmailBrandProviderInterface, e.g. the domain of domain-bundle)
+ *             name?: scalar|Param|null, // Default: "Austral"
+ *             logo?: scalar|Param|null, // Path of an asset or absolute URL: PNG, JPEG or GIF, the SVG are not shown by most mail clients // Default: "bundles/australdesign/images/email/logo.png"
+ *         },
+ *         layouts?: array<array{ // Default: []
+ *             enabled?: bool|Param, // Default: true
+ *             template?: scalar|Param|null, // Twig template, which extends @AustralDesign/email/base.html.twig // Default: null
+ *             label?: scalar|Param|null, // Translation key (domain austral) or text, the name by default // Default: null
+ *             description?: scalar|Param|null, // Default: null
+ *             image?: scalar|Param|null, // Path of the asset of the thumbnail (a square) // Default: null
+ *         }>,
  *     },
  * }
  * @psalm-type AustralAdminConfig = array{
@@ -1498,12 +1532,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     mail?: array{ // Sender of the password reset, login link and two-factor code mails (symfony/mailer), no mail when null
  *         from?: scalar|Param|null, // Default: null
  *         from_name?: scalar|Param|null, // Default: null
+ *         layout?: scalar|Param|null, // Layout of these mails (austral_design.email.layouts), the default one when null // Default: null
  *     },
  *     security?: array{
  *         password_reset?: bool|Param, // Pages "password forgotten" and "reset", the mails need "mail.from" // Default: false
  *         login_link?: bool|Param, // Page "login link", needs "login_link" in the firewall austral_admin of security.yaml, the mails need "mail.from" // Default: false
  *         two_factor?: bool|Param, // Pages of the two-factor authentication, needs SchebTwoFactorBundle, "austral_security.two_factor.encryption_key" and "two_factor" in the firewall austral_admin of security.yaml; the codes by email need "mail.from" // Default: false
  *         passkey?: bool|Param, // Login with a passkey and passkeys of my account, needs the entity Passkey of austral/security-bundle and "passkey" in the firewall austral_admin of security.yaml; HTTPS is needed, except on localhost // Default: false
+ *         passkey_phone?: bool|Param, // Login of a computer with the passkey of a phone, and passkey of a phone added from a computer (QR codes), needs "passkey: true" and "passkey_phone" in the firewall austral_admin of security.yaml; behind a proxy, needs "framework.trusted_proxies" // Default: false
  *         background?: scalar|Param|null, // Image of the right column of the login pages (path or URL, given to asset()), null for no image // Default: "/bundles/australdesign/images/austral.jpg"
  *         website_url?: scalar|Param|null, // URL of the link "Back to the website" of the login pages, null to hide the link // Default: "/"
  *         credits?: array{ // Credits line at the bottom of the login pages, hidden when the label is null
@@ -1951,6 +1987,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type AustralApiConfig = array{
  *     path?: scalar|Param|null, // Path of the API (also the parameter %austral_api.path%), the routes are under <path>/v1 // Default: "/api"
+ *     access?: "token"|"public"|Param, // token: every request needs a token of the API; public: the published content without token // Default: "token"
  *     cors?: array{
  *         origins?: list<scalar|Param|null>,
  *     },
@@ -1977,6 +2014,69 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     entities?: array{
  *         item?: scalar|Param|null, // Default: "App\\Entity\\Austral\\GraphicItemsBundle\\Item"
  *         item_category?: scalar|Param|null, // Default: "App\\Entity\\Austral\\GraphicItemsBundle\\ItemCategory"
+ *     },
+ * }
+ * @psalm-type MercureConfig = array{
+ *     hubs?: array<array{ // Default: []
+ *         url?: scalar|Param|null, // URL of the hub's publish endpoint. Leave empty to publish through FrankenPHP's built-in Mercure hub. // Default: null
+ *         public_url?: scalar|Param|null, // URL of the hub's public endpoint // Default: null
+ *         publisher?: array{ // Configuration of the JSON Web Token used to publish to this hub. Use with "subscriber" to sign publisher and subscriber tokens with different keys.
+ *             value?: scalar|Param|null, // JSON Web Token to use to publish to this hub.
+ *             provider?: scalar|Param|null, // The ID of a service implementing TokenProviderInterface.
+ *             factory?: scalar|Param|null, // The ID of a service implementing TokenFactoryInterface, used to create the JSON Web Token.
+ *             topics?: list<scalar|Param|null>,
+ *             secret?: scalar|Param|null, // The JWT Secret to use.
+ *             passphrase?: scalar|Param|null, // The JWT secret passphrase. // Default: ""
+ *             algorithm?: scalar|Param|null, // The algorithm to use to sign the JWT. With "secret", one of LcobucciFactory::SIGN_ALGORITHMS ("hmac.sha256", the default). With "jwks_uri", a JWA name from WebTokenFactory::SIGN_ALGORITHMS ("HS256", the default).
+ *             jwks_uri?: scalar|Param|null, // URL of a JSON Web Key Set (JWKS) to fetch the signing key from, instead of "secret". Requires "protocol_version: 1.0" and "web-token/jwt-library".
+ *             key_id?: scalar|Param|null, // The "kid" of the key to select from "jwks_uri", required when the key set holds more than one matching key.
+ *             claims?: array<mixed>,
+ *         },
+ *         subscriber?: array{ // Configuration of the JSON Web Tokens created for subscribers (e.g. the authorization cookie).
+ *             factory?: scalar|Param|null, // The ID of a service implementing TokenFactoryInterface, used to create the JSON Web Tokens.
+ *             secret?: scalar|Param|null, // The JWT Secret to use.
+ *             passphrase?: scalar|Param|null, // The JWT secret passphrase. // Default: ""
+ *             algorithm?: scalar|Param|null, // The algorithm to use to sign the JWT. With "secret", one of LcobucciFactory::SIGN_ALGORITHMS ("hmac.sha256", the default). With "jwks_uri", a JWA name from WebTokenFactory::SIGN_ALGORITHMS ("HS256", the default).
+ *             jwks_uri?: scalar|Param|null, // URL of a JSON Web Key Set (JWKS) to fetch the signing key from, instead of "secret". Requires "protocol_version: 1.0" and "web-token/jwt-library".
+ *             key_id?: scalar|Param|null, // The "kid" of the key to select from "jwks_uri", required when the key set holds more than one matching key.
+ *             claims?: array<mixed>,
+ *         },
+ *         jwt?: Param|string|array{ // JSON Web Token configuration.
+ *             value?: scalar|Param|null, // JSON Web Token to use to publish to this hub.
+ *             provider?: scalar|Param|null, // The ID of a service to call to provide the JSON Web Token.
+ *             factory?: scalar|Param|null, // The ID of a service to call to create the JSON Web Token.
+ *             publish?: list<scalar|Param|null>,
+ *             subscribe?: list<scalar|Param|null>,
+ *             secret?: scalar|Param|null, // The JWT Secret to use.
+ *             passphrase?: scalar|Param|null, // The JWT secret passphrase. // Default: ""
+ *             algorithm?: scalar|Param|null, // The algorithm to use to sign the JWT. With "secret", one of LcobucciFactory::SIGN_ALGORITHMS ("hmac.sha256", the default). With "jwks_uri", a JWA name from WebTokenFactory::SIGN_ALGORITHMS ("HS256", the default).
+ *             jwks_uri?: scalar|Param|null, // URL of a JSON Web Key Set (JWKS) to fetch the signing key from, instead of "secret". Requires "protocol_version: 1.0" and "web-token/jwt-library".
+ *             key_id?: scalar|Param|null, // The "kid" of the key to select from "jwks_uri", required when the key set holds more than one matching key.
+ *             claims?: array<mixed>,
+ *         },
+ *         jwt_provider?: scalar|Param|null, // Deprecated: The child node "jwt_provider" at path "mercure.hubs..jwt_provider" is deprecated, use "jwt.provider" instead. // The ID of a service to call to generate the JSON Web Token.
+ *         bus?: scalar|Param|null, // Name of the Messenger bus where the handler for this hub must be registered. Default to the default bus if Messenger is enabled.
+ *         http_client?: scalar|Param|null, // The ID of the HTTP client service to publish to this hub with, e.g. a scoped client with a short timeout. Defaults to "http_client".
+ *         protocol_version?: value-of<\Symfony\Component\Mercure\ProtocolVersion>|\Symfony\Component\Mercure\ProtocolVersion|Param, // The Mercure protocol version spoken by this hub: "1.0" (default) or "0.x". Affects the default cookie name, the JWT claim shape built by "jwt.secret", and how the mercure() Twig function interprets matcher-typed topics. // Default: "1.0"
+ *         cookie_name?: scalar|Param|null, // Name of the subscriber authorization cookie. Defaults to a value computed from "protocol_version" when not set: "__Secure-mercure_access_token" for "1.0" ("mercure_access_token" in debug mode, matching the hub's "playground" mode), "mercureAuthorization" for "0.x". // Default: null
+ *     }>,
+ *     default_hub?: scalar|Param|null,
+ *     default_cookie_lifetime?: int|Param|null, // Default lifetime of the cookie containing the JWT, in seconds. Defaults to the value of "framework.session.cookie_lifetime". // Default: null
+ *     clear_cookie_on_logout?: bool|Param, // Clear the subscriber authorization cookie of every hub when the user logs out. Requires "symfony/security-http". // Default: true
+ *     enable_profiler?: bool|Param, // Deprecated: The child node "enable_profiler" at path "mercure.enable_profiler" is deprecated. // Enable Symfony Web Profiler integration.
+ * }
+ * @psalm-type AustralNotifyConfig = array{
+ *     async?: bool|Param, // Push sends with Messenger when a worker "messenger:consume" runs, at once otherwise // Default: true
+ *     mercure?: array{
+ *         enabled?: bool|Param, // Cookie of the subscriber, template parameter "mercure" and updates of the pages // Default: true
+ *         domain?: scalar|Param|null, // Domain of the topics (https://<domain>/<topic>), null: the host of the request // Default: null
+ *         contexts?: list<"admin"|"website"|Param>,
+ *         subscriptions?: bool|Param, // The hub has the "subscriptions" directive: the active subscriptions show the users editing the same entity // Default: false
+ *     },
+ *     deployment?: array{
+ *         cache_pool?: scalar|Param|null, // Cache pool (PSR-6) of the state of a deployment, preferably a pool kept by cache:clear and shared by the servers // Default: "cache.app"
+ *         max_duration?: int|Param, // Seconds after which a deployment never stopped is forgotten // Default: 3600
+ *         contexts?: list<"admin"|"website"|Param>,
  *     },
  * }
  * @psalm-type AustralTrashConfig = array{
@@ -2126,6 +2226,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     austral_activity?: AustralActivityConfig,
  *     austral_api?: AustralApiConfig,
  *     austral_graphic_items?: AustralGraphicItemsConfig,
+ *     mercure?: MercureConfig,
+ *     austral_notify?: AustralNotifyConfig,
  *     austral_trash?: AustralTrashConfig,
  *     austral_seo?: AustralSeoConfig,
  *     austral_content_block?: AustralContentBlockConfig,
@@ -2156,6 +2258,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         austral_activity?: AustralActivityConfig,
  *         austral_api?: AustralApiConfig,
  *         austral_graphic_items?: AustralGraphicItemsConfig,
+ *         mercure?: MercureConfig,
+ *         austral_notify?: AustralNotifyConfig,
  *         austral_trash?: AustralTrashConfig,
  *         austral_seo?: AustralSeoConfig,
  *         austral_content_block?: AustralContentBlockConfig,
@@ -2188,6 +2292,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         austral_activity?: AustralActivityConfig,
  *         austral_api?: AustralApiConfig,
  *         austral_graphic_items?: AustralGraphicItemsConfig,
+ *         mercure?: MercureConfig,
+ *         austral_notify?: AustralNotifyConfig,
  *         austral_trash?: AustralTrashConfig,
  *         austral_seo?: AustralSeoConfig,
  *         austral_content_block?: AustralContentBlockConfig,
@@ -2219,6 +2325,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         austral_activity?: AustralActivityConfig,
  *         austral_api?: AustralApiConfig,
  *         austral_graphic_items?: AustralGraphicItemsConfig,
+ *         mercure?: MercureConfig,
+ *         austral_notify?: AustralNotifyConfig,
  *         austral_trash?: AustralTrashConfig,
  *         austral_seo?: AustralSeoConfig,
  *         austral_content_block?: AustralContentBlockConfig,

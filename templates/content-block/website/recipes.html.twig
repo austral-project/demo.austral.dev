@@ -1,0 +1,19 @@
+{# Chosen recipes, on the colors of their tiles: five of them make two large tiles, then three #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="section recipes"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <header class="section-heading section-heading-link">
+    {{ site.title(values.title.text ?? '', 'h2', 'title-section') }}
+    {% if values.link and values.link.href %}<a href="{{ values.link.href }}">{{ values.link.label }}</a>{% endif %}
+  </header>
+  <div class="recipes-tiles{{ data.recipes|length == 5 ? ' recipes-tiles-large' }}">
+    {% for recipe in data.recipes %}
+      <a class="recipes-tile color-{{ recipe.color.value }}" href="{{ austral_path(recipe) }}">
+        {{ site.image(recipe, '', '(max-width: 64rem) 80vw, 38rem') }}
+        <span>
+          <strong>{{ recipe.title }}</strong>
+          <span>{{ include('website/recipe-meta/recipe-meta.html.twig', {parts: ['category', 'level', 'duration']}) }}</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

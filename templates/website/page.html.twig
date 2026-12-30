@@ -1,0 +1,13 @@
+{# Pages of the site: each section is a content block #}
+{% extends 'website/layout.html.twig' %}
+{% import 'website/macro/macro.html.twig' as site %}
+
+{% block content %}
+  {% set content %}{{ austral_content_block(currentPage) }}{% endset %}
+  {% if currentPage.keyname starts with 'error' %}
+    {{ include('website/error/error.html.twig') }}
+  {% elseif '<h1' not in content %}
+    <header class="page-heading">{{ site.title(currentPage.refH1OrDefault, 'h1', 'title-page') }}</header>
+  {% endif %}
+  {{ content }}
+{% endblock %}

@@ -1,0 +1,8 @@
+{# Links of a navigation. context.section: page of the section shown, in the header #}
+<ul>
+  {% for row in values.links|filter(row => row.link and row.link.href) %}
+    {% set link = row.link %}
+    {% set current = link.isCurrent ? 'page' : (context.extra.section is defined and link.entityKey == 'Page:' ~ context.extra.section ? 'true' : null) %}
+    <li><a href="{{ link.href }}"{% if current %} aria-current="{{ current }}"{% endif %}{% if link.target %} target="{{ link.target }}" rel="{{ link.rel }}"{% endif %}>{{ link.label }}</a></li>
+  {% endfor %}
+</ul>

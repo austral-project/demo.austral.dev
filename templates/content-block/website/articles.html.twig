@@ -1,0 +1,19 @@
+{# Articles of the magazine, the last ones first #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="articles"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {% for article in data.articles %}
+    <a class="articles-item color-{{ article.color.value }}" href="{{ austral_path(article) }}">
+      <span class="articles-visual">{{ site.image(article, '', '(max-width: 64rem) 80vw, 48rem', loop.index <= 2) }}</span>
+      <span class="articles-text">
+        <span class="articles-meta">
+          {%- if article.publishedAt %}{{ article.publishedAt|website_date('day') }}{% endif -%}
+          {%- if article.publishedChef %}, {{ 'website.articles.by'|trans({'%name%': article.publishedChef.name}, 'austral') }}{% endif -%}
+        </span>
+        <strong>{{ article.title }}</strong>
+        <span>{{ article.summary }}</span>
+      </span>
+    </a>
+  {% else %}
+    <p class="text-lead">{{ values.empty }}</p>
+  {% endfor %}
+</section>

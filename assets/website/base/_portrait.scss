@@ -1,0 +1,51 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// A chef comes out of the bottom of a tile
+.portrait {
+  position: relative;
+  overflow: clip;
+
+  img {
+    position: absolute;
+    bottom: -0.8rem;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    translate: -50% 0;
+  }
+}
+
+.portrait-circle::before {
+  position: absolute;
+  bottom: -12rem;
+  left: 50%;
+  width: 42rem;
+  height: 42rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--neutral-light) 60%, transparent);
+  content: "";
+  translate: -50% 0;
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: var(--avatar-width);
+  height: var(--avatar-width);
+  border-radius: 50%;
+  overflow: clip;
+
+  img {
+    position: absolute;
+    bottom: -12.5%;
+    left: 0;
+    width: 100%;
+  }
+}

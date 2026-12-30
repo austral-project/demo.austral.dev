@@ -1,0 +1,11 @@
+test-workshop:
+  chef: paul
+  price: 65
+  color: green
+  image: tile.webp
+  recipes: [ test-tart, test-stew ]
+  fr: { title: Atelier test, summary: Un atelier., alt: L'atelier, content: "Pétrir.\nGoûter." }
+  en: { title: Test workshop, summary: A workshop., alt: The workshop, content: "Knead.\nTaste." }
+  sessions:
+    - { day: 10, time: '14:00', hours: 3, capacity: 6, taken: 4 }
+    - { day: 20, time: '18:30', hours: 2.5, capacity: 5, taken: 5 }

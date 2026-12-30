@@ -1,0 +1,148 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-root);
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--neutral-light);
+  color: var(--neutral-dark);
+  font: 400 1.6rem/1.6 var(--fonts-font-1-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-6-400);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-md);
+  background: var(--neutral-dark);
+  color: var(--neutral-light);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
+
+// A page is loaded in AJAX (module ReloadTrigger of the design system): the content waits, a line moves at the top
+#content {
+  transition: opacity 0.2s;
+}
+
+body.load {
+  cursor: progress;
+
+  #content {
+    opacity: 0.4;
+  }
+
+  &::before {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-6-400);
+    animation: page-load 1.2s ease-in-out infinite;
+    content: "";
+    transform-origin: 0 50%;
+  }
+}
+
+@keyframes page-load {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

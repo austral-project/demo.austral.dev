@@ -1,7 +1,8 @@
 #!/bin/sh
 # Run at every start of the "php" container by the entrypoint of australproject/php (SCRIPT_AUTO=1, the default),
-# as www-data. Set SCRIPT_AUTO=0 on the other services built from the same image (worker, cron): replicas would
-# each run it.
+# as www-data. For a single "php" container only (compose.yaml): with several replicas each one would run it. Set
+# SCRIPT_AUTO=0 on the other services built from the same image (worker, cron), and on the php service of a server with
+# replicas, where the deployment runs the migrations once.
 set -eu
 
 cd "$(dirname "$0")/.."

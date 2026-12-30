@@ -1,0 +1,19 @@
+test-article:
+  color: blue
+  image: tile.webp
+  days_ago: 3
+  chef: paul
+  fr:
+    title: Article test
+    summary: Un article.
+    alt: L'article
+    blocks:
+      - { component: site-text, values: { title: Un intertitre, text: <p>Du texte.</p> } }
+      - { component: site-quote, values: { text: Une phrase., chef: paul, author: Paul Garnier, role: Boulanger } }
+      - { component: site-workshop, values: { title: Venez, workshop: test-workshop } }
+  en:
+    title: Test article
+    summary: An article.
+    alt: The article
+    blocks:
+      - { component: site-text, values: { text: <p>Some text.</p> } }

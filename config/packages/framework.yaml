@@ -3,7 +3,10 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    # Its own cookie name: another site can give a PHPSESSID to all the subdomains (cookie_domain of austral.dev), which
+    # would hide the one of this site: a new session for every page, and every form refused
+    session:
+        name: austral_demo_session
 
     #esi: true
     #fragments: true

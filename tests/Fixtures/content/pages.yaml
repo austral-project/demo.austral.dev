@@ -1,0 +1,60 @@
+homepage:
+  fr:
+    name: Accueil
+    blocks:
+      - { component: site-hero, values: { title: Bienvenue, text: Un texte., primary: { label: Recettes, page: recipes }, recipe: test-tart } }
+      - { component: site-recipes, values: { title: À la une } }
+      - { component: site-sessions, values: { title: Bientôt, number: 1 } }
+      - { component: site-chefs, values: { title: Les chefs, view: short } }
+      - { component: site-feature, values: { title: À lire, link: { label: Lire, article: test-article }, image: { file: tile.webp, alt: Une image }, color: blue } }
+      - { component: site-action, values: { title: À vous, link: { label: Entrer, url: /austral-admin/ } } }
+  en:
+    name: Home
+    blocks:
+      - { component: site-hero, values: { title: Welcome, recipe: test-tart } }
+      - { component: site-recipes, values: { title: Chosen, recipes: [ test-tart, test-stew ] } }
+recipes:
+  entity: App\Entity\Recipe
+  fr:
+    name: Recettes
+    h1: Les recettes
+    blocks:
+      - { component: site-recipe-list, values: { empty: Rien ici. } }
+  en:
+    name: Recipes
+    h1: The recipes
+    blocks:
+      - { component: site-recipe-list, values: { empty: Nothing here. } }
+workshops:
+  entity: App\Entity\Workshop
+  fr:
+    name: Ateliers
+    blocks:
+      - { component: site-agenda, values: { empty: Aucune date. } }
+      - { component: site-tiles, values: { tiles: [ { title: Fourni, text: Tout., color: yellow } ] } }
+  en:
+    name: Workshops
+    blocks:
+      - { component: site-agenda, values: { empty: No date. } }
+chefs:
+  fr:
+    name: Chefs
+    blocks:
+      - { component: site-chefs, values: { view: full } }
+  en:
+    name: Chefs
+    blocks:
+      - { component: site-chefs, values: { view: full } }
+magazine:
+  entity: App\Entity\Article
+  fr:
+    name: Magazine
+    blocks:
+      - { component: site-articles, values: { empty: Rien. } }
+  en:
+    name: Magazine
+    blocks:
+      - { component: site-articles, values: { empty: Nothing. } }
+error-404:
+  fr: { name: Introuvable, h1: Cette page a brûlé, summary: Ou presque. }
+  en: { name: Not found, h1: This page got burnt, summary: Almost. }

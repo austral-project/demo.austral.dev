@@ -1,0 +1,35 @@
+test-tart:
+  category: desserts
+  chef: paul
+  level: easy
+  duration: 70
+  servings: 8
+  color: yellow
+  image: tile.webp
+  tags: [ autumn ]
+  published: true
+  featured: true
+  fr: { title: Tarte test, summary: Une tarte., alt: La tarte, ingredients: [ [ 1.5, kg, Pommes ], [ null, une pincée, Sel ] ], content: "Couper.\nCuire." }
+  en: { title: Test tart, summary: A tart., alt: The tart, ingredients: [ [ 1.5, kg, Apples ], [ null, a pinch, Salt ] ], content: "Cut.\nBake." }
+test-stew:
+  category: mains
+  chef: paul
+  level: hard
+  duration: 120
+  servings: 4
+  color: pink
+  image: tile.webp
+  published: true
+  fr: { title: Ragoût test, summary: Un ragoût., alt: Le ragoût, ingredients: [ [ 500, g, Carottes ] ], content: Mijoter. }
+  en: { title: Test stew, summary: A stew., alt: The stew, ingredients: [ [ 500, g, Carrots ] ], content: Simmer. }
+test-draft:
+  category: mains
+  chef: paul
+  level: easy
+  duration: 10
+  servings: 2
+  color: none
+  image: tile.webp
+  published: false
+  fr: { title: Brouillon test, summary: Pas prête., alt: Rien, ingredients: [ [ 1, null, Pomme ] ], content: Attendre. }
+  en: { title: Test draft, summary: Not ready., alt: Nothing, ingredients: [ [ 1, null, Apple ] ], content: Wait. }

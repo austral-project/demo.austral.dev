@@ -1,0 +1,61 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.agenda {
+  padding: clamp(5.6rem, 7vw, 9.6rem) var(--page-margin) 0;
+
+  .session-date {
+    flex: 0 0 9.6rem;
+
+    strong {
+      font-size: 4.4rem;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+  }
+
+  .session-text {
+    flex-basis: 30rem;
+
+    h3 {
+      font-size: 2.2rem;
+      letter-spacing: -0.015em;
+    }
+
+    span {
+      font-size: 1.6rem;
+    }
+  }
+}
+
+.agenda-month {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 4.8rem;
+  margin-bottom: 5.6rem;
+
+  .title-area {
+    flex: 1 0 20rem;
+  }
+
+  ul {
+    flex: 4 1 64rem;
+    min-width: 0;
+    border-bottom: 1px solid var(--neutral-dark);
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.4rem 2.8rem;
+    padding: 2.4rem 0;
+    border-top: 1px solid var(--neutral-dark);
+  }
+}

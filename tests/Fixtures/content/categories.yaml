@@ -1,0 +1,2 @@
+desserts: { fr: Desserts, en: Desserts }
+mains: { fr: Plats, en: Mains }

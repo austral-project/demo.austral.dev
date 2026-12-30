@@ -1,0 +1,11 @@
+{# Footer: the house, then the navigation "footer" #}
+<footer class="site-footer" id="site-footer">
+  <div class="site-footer-content">
+    <div class="site-footer-house">
+      <p class="site-footer-name">{{ 'website.name'|trans({}, 'austral') }}</p>
+      <p>{{ 'website.footer.text'|trans({}, 'austral') }}</p>
+    </div>
+    {{ austral_navigation('footer') }}
+  </div>
+  <p class="site-footer-credits">{{ 'website.footer.credits'|trans({}, 'austral') }}</p>
+</footer>

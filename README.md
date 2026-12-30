@@ -141,6 +141,89 @@ cd my-project
 The styles and scripts of the back office are built in the image: `npm` is only needed on the folder to develop them
 (`docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work node:24-alpine sh -c "npm install && npm run watch"`).
 
+## Demo account
+
+`php bin/console app:install` creates the site and the account that every visitor of the back office shares, with its group
+"Démo". Its login and its password are public, the login page shows them: they are in the parameter `app.demo_account`
+(`config/services.yaml`), the only place to change them. Never put a real password there.
+
+- Run the command again at any time, before or after `austral:admin:roles` and the creation of your own account: the rights
+  of the group and the password of the demo account are given back, the visitors stay logged in.
+- The rights of the group are in `App\Demo\DemoAccountInstaller`. Accounts, groups, roles, domains, configuration, API
+  tokens, errors, sending of emails, components of the blocks, protection of the URLs by password and "delete all" are closed.
+- In "My account", the visitors change the names, the language and the theme only. The login, the email, the password, the
+  two-factor authentication, the passkeys and the MCP tokens are refused (`App\EventListener\DemoAccountListener`). The
+  other accounts keep everything.
+- Create your own root account with `austral:security:user` ([Root account](#root-account)), with another login than the one of the demo. The visitors do
+  not see it: the activity and the trash show them the actions of the demo account only.
+- 5 wrong passwords in 15 minutes block the demo account for the address that sent them only. Behind a reverse proxy,
+  `SYMFONY_TRUSTED_PROXIES` is needed (see below): without it, every visitor has the same address.
+
+## API
+
+The contents of the site are given in JSON by austral/api-bundle, read only, under `/api/v1`:
+
+| Resource | Content |
+|----------|---------|
+| `recipes`, `recipes/{id}` | filters `category` (id), `level` (`easy`, `hard`) and `search`; one: ingredients, preparation, tags |
+| `articles`, `articles/{id}` | one: its blocks |
+| `workshops`, `workshops/{id}` | one: its recipes and its sessions to come, with the seats left; never the bookings |
+| `chefs`, `chefs/{id}` | one: the biography |
+| `categories` | those with published recipes |
+| `pages`, `tree`, `config`, `redirections`, `domains` | resources of api-bundle |
+
+`?language=fr` or `en`. Every request needs a token (`php bin/console austral:api:token:create "Name"`, or the module "API tokens"
+of the back office). The drafts need a token with `--preview`. The module "Explore the API" of the back office tries them without token; the visitors have
+it too, on the published content only.
+
+A resource is a class of `App\Api`; `App\Api\ContentNormalizer` has the data that the lists and the blocks share. A new component
+is in the API when its template of the channel `api` is `true` (`App\Website\ComponentInstaller`).
+
+## The two copies online
+
+Online, the same images run twice. Without `APP_DEMO_COPY` (development), there is one copy, which does everything.
+
+| `APP_DEMO_COPY` | Seen by | Database and files |
+|-----------------|---------|--------------------|
+| `showcase` | everyone | created by `app:install`; the pages only read them, MariaDB refuses their writes |
+| `workshop` | the visitors who entered the back office | replaced by those of the showcase every hour |
+
+- One address: the reverse proxy sends to the workshop the path of the back office and the requests with the cookie
+  `austral_demo`, given at the login and removed at the logout (`App\EventListener\DemoCopyListener`). It gives no right.
+- `php bin/console app:demo:reset`, every hour in the workshop, closes this copy, copies the tables and the files of the
+  showcase, removes the sessions, moves the dates to the current day, opens the copy and checks two pages. When it fails, the
+  copy stays closed until the next run, which starts again from the beginning.
+- The reset needs both databases on the same MariaDB server, with a user who can read the first one, and:
+
+| Variable | Value |
+|----------|-------|
+| `APP_DEMO_REFERENCE_DATABASE` | database of the showcase |
+| `APP_DEMO_REFERENCE_DIR` | folder with the `uploads`, `thumbnail`, `storage` and `share` of the showcase |
+| `APP_DEMO_CHECK_URL` | web server of the workshop, e.g. `http://nginx-workshop` (optional) |
+
+- `app:install --reset-dates`, every night in the showcase: the workshops are always to come.
+- Your root account is created in the showcase, the only copy that is not replaced, then protected in the workshop, where the
+  back office is: see below.
+
+### Root account
+
+A root account must protect its login (`austral_security.two_factor.required_roles`): at its first login, the back office asks
+for an authenticator application or a passkey, and opens nothing else before. The computer can then log in with the passkey of a
+phone (button "My phone"). The login page shows these buttons to everyone, the demo account has no access to these settings.
+
+1. Set `AUSTRAL_TWO_FACTOR_KEY` (`openssl rand -base64 32`), and keep it.
+2. In the showcase: `php bin/console austral:security:user --email=you@example.com --root --create`.
+3. In the workshop: `php bin/console app:demo:reset`, which copies the account.
+4. Log in and add the application or the passkey **at once**: until then, the password alone is enough.
+
+The reset keeps the names, the login, the password, the two-factor authentication and the passkeys that the root accounts have in
+the workshop (`App\Demo\RootAccountKeeper`). The right to be root, the account being active and its avatar come from the
+showcase: a root account made in the workshop disappears, and one removed from the showcase is removed everywhere.
+
+Access lost: `austral:security:two-factor --email=... --reset`, `austral:security:passkey ... --remove` or
+`austral:security:user --email=... --password` **in the workshop**. In the showcase they change nothing for an account that is
+already in the workshop.
+
 ## Docker images and deployment
 
 The `Dockerfile` builds two images from the same build of the project, without the dev packages:
@@ -165,8 +248,15 @@ are volumes. On a server:
   engines can index the site otherwise;
 - set `AUSTRAL_TWO_FACTOR_KEY` (`openssl rand -base64 32`) with the two-factor authentication, and keep it: another key
   resets the two-factor authentication of the users;
-- behind a reverse proxy that terminates TLS (Traefik, Caddy...), set `HTTPS=auto` and trust the proxy in Symfony
-  (`framework.trusted_proxies`, `framework.trusted_headers`), so that the URLs of the back office use `https`;
+- behind a reverse proxy that terminates TLS (Traefik, Caddy...), set `HTTPS=auto` and `SYMFONY_TRUSTED_PROXIES` to the
+  network of the proxy as the `nginx` container sees it (`docker network inspect <network>`, e.g. `172.20.0.0/16`), never to
+  every address (`0.0.0.0/0`): a visitor could then choose his own address. The back office needs them, and so do the
+  bookings of the site: without `HTTPS=auto`, the CSRF protection refuses the forms sent in HTTPS; without the network,
+  every visitor has the address of the proxy, and they share the 10 bookings by 15 minutes of the limiter. `compose.yaml`
+  gives the network to Symfony, and to Nginx (`REAL_IP_FROM`), which gives the address of the visitor to PHP;
+- `TZ` (`Europe/Paris` by default) is the time zone of the dates of the site too (`APP_TIMEZONE`, in `.env` without Docker):
+  a session cannot be booked any more once it has started at this time. The dates are saved without time zone: do not
+  change it on a site that has sessions;
 - set `SCRIPT_AUTO=0` on any other service built from the `php` image (worker, cron): replicas would each run the
   migrations.
 

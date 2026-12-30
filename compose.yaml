@@ -18,6 +18,10 @@ x-php-environment: &php-environment
   AUSTRAL_HTTP_ENV: ${AUSTRAL_HTTP_ENV:-prod}
   # Two-factor authentication: not available while it is empty
   AUSTRAL_TWO_FACTOR_KEY: ${AUSTRAL_TWO_FACTOR_KEY:-}
+  # Network of the reverse proxy, empty without proxy: see README.md
+  SYMFONY_TRUSTED_PROXIES: ${SYMFONY_TRUSTED_PROXIES:-}
+  # Time zone of the dates of the site, and of the system
+  APP_TIMEZONE: ${TZ:-Europe/Paris}
   TZ: ${TZ:-Europe/Paris}
 
 services:
@@ -47,6 +51,8 @@ services:
       FASTCGI_PASS: php:9900
       # "auto": HTTPS read from X-Forwarded-Proto, behind a reverse proxy that terminates TLS
       HTTPS: ${HTTPS:-off}
+      # Networks whose X-Forwarded-For gives the address of the visitor: the reverse proxy only
+      REAL_IP_FROM: ${SYMFONY_TRUSTED_PROXIES:-}
       TZ: ${TZ:-Europe/Paris}
     volumes:
       - uploads:/home/www-data/website/public/uploads:ro

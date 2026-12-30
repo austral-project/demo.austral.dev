@@ -1,0 +1,1927 @@
+# Recipes of the demonstration, in display order.
+
+apple-tart:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 70
+  servings: 8
+  color: yellow
+  image: recipes/apple-tart.webp
+  tags: [autumn, vegetarian, egg-free, apple]
+  published: true
+  featured: true
+  fr:
+    title: "Tarte aux pommes"
+    summary: "Une pâte fine, des pommes en rosace, et rien pour cacher les défauts. C'est ce qui la rend bonne."
+    alt: "Tarte aux pommes en rosace vue du dessus"
+    ingredients:
+      - [6, null, "Pommes"]
+      - [250, "g", "Farine"]
+      - [125, "g", "Beurre froid"]
+      - [60, "g", "Sucre"]
+      - [5, "cl", "Eau froide"]
+      - [1, "c. à c.", "Cannelle"]
+      - [null, "une pincée", "Sel"]
+    content: |-
+      Sabler la farine, 100 g de beurre et le sel du bout des doigts, ajouter l'eau, puis laisser reposer la pâte 30 minutes au frais.
+      Éplucher les pommes et les couper en lamelles.
+      Étaler la pâte, disposer les pommes en rosace, du bord vers le centre.
+      Parsemer de sucre, de cannelle et du reste de beurre en noisettes.
+      Enfourner 40 minutes à 180 °C.
+  en:
+    title: "Apple tart"
+    summary: "Thin pastry, a rosette of apples and nowhere for mistakes to hide. That is why it is so good."
+    alt: "Apple tart with a rosette of apples, seen from above"
+    ingredients:
+      - [6, null, "Apples"]
+      - [250, "g", "Flour"]
+      - [125, "g", "Cold butter"]
+      - [60, "g", "Sugar"]
+      - [5, "cl", "Cold water"]
+      - [1, "tsp", "Cinnamon"]
+      - [null, "a pinch", "Salt"]
+    content: |-
+      Rub the flour, 100 g of the butter and the salt together, add the water, then chill the pastry for 30 minutes.
+      Peel the apples and slice them thinly.
+      Roll out the pastry and arrange the apples in a rosette, from the edge to the centre.
+      Sprinkle with sugar and cinnamon, and dot with the remaining butter.
+      Bake for 40 minutes at 180°C.
+
+pumpkin-soup:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 45
+  servings: 4
+  color: green
+  image: recipes/pumpkin-soup.webp
+  tags: [autumn, vegetarian, egg-free]
+  published: true
+  featured: true
+  fr:
+    title: "Soupe de potiron"
+    summary: "Elle réchauffe, elle console et elle fait croire aux enfants que l'orange est un goût."
+    alt: "Soupe de potiron et spirale de crème dans une assiette"
+    ingredients:
+      - [1, "kg", "Potiron"]
+      - [2, null, "Pommes de terre"]
+      - [1, null, "Oignon"]
+      - [75, "cl", "Bouillon de légumes"]
+      - [10, "cl", "Crème liquide"]
+      - [2, "c. à s.", "Huile d'olive"]
+      - [null, "une pincée", "Muscade"]
+    content: |-
+      Faire fondre l'oignon émincé dans l'huile d'olive, sans le brûler. Il n'a rien fait.
+      Ajouter le potiron et les pommes de terre en morceaux, puis le bouillon.
+      Laisser cuire 25 minutes à petits bouillons.
+      Mixer, ajouter la muscade, saler, poivrer et finir par la crème.
+  en:
+    title: "Pumpkin soup"
+    summary: "It warms you up, it cheers you up and it convinces children that orange is a flavour."
+    alt: "Pumpkin soup with a swirl of cream"
+    ingredients:
+      - [1, "kg", "Pumpkin"]
+      - [2, null, "Potatoes"]
+      - [1, null, "Onion"]
+      - [75, "cl", "Vegetable stock"]
+      - [10, "cl", "Single cream"]
+      - [2, "tbsp", "Olive oil"]
+      - [null, "a pinch", "Nutmeg"]
+    content: |-
+      Soften the sliced onion in the olive oil without burning it. It has done nothing wrong.
+      Add the diced pumpkin and potatoes, then the stock.
+      Simmer for 25 minutes.
+      Blend, add the nutmeg, season and finish with the cream.
+
+mushroom-risotto:
+  category: mains
+  chef: awa
+  level: hard
+  duration: 50
+  servings: 4
+  color: pink
+  image: recipes/mushroom-risotto.webp
+  tags: [autumn, egg-free]
+  published: true
+  featured: true
+  fr:
+    title: "Risotto aux champignons"
+    summary: "Vingt minutes à remuer sans regarder son téléphone. Le plat est bon, l'exercice aussi."
+    alt: "Risotto crémeux et lamelles de champignons"
+    ingredients:
+      - [320, "g", "Riz arborio"]
+      - [400, "g", "Champignons"]
+      - [1, "l", "Bouillon chaud"]
+      - [12, "cl", "Vin blanc sec"]
+      - [2, null, "Échalotes"]
+      - [80, "g", "Parmesan"]
+      - [50, "g", "Beurre"]
+    content: |-
+      Poêler les champignons à feu vif, saler et réserver.
+      Faire suer les échalotes dans la moitié du beurre, puis nacrer le riz 2 minutes.
+      Verser le vin blanc et le laisser s'évaporer.
+      Ajouter le bouillon louche par louche, en remuant, pendant 18 minutes environ.
+      Hors du feu, incorporer le reste du beurre, le parmesan et les champignons. Couvrir 2 minutes.
+  en:
+    title: "Mushroom risotto"
+    summary: "Twenty minutes of stirring without checking your phone. Good dish, good exercise."
+    alt: "Creamy risotto topped with sliced mushrooms"
+    ingredients:
+      - [320, "g", "Arborio rice"]
+      - [400, "g", "Mushrooms"]
+      - [1, "l", "Hot stock"]
+      - [12, "cl", "Dry white wine"]
+      - [2, null, "Shallots"]
+      - [80, "g", "Parmesan"]
+      - [50, "g", "Butter"]
+    content: |-
+      Fry the mushrooms over a high heat, season with salt and set aside.
+      Sweat the shallots in half the butter, then toast the rice for 2 minutes.
+      Pour in the wine and let it evaporate.
+      Add the stock one ladle at a time, stirring, for about 18 minutes.
+      Off the heat, stir in the remaining butter, the Parmesan and the mushrooms. Cover for 2 minutes.
+
+chocolate-mousse:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 20
+  servings: 6
+  color: blue
+  image: recipes/chocolate-mousse.webp
+  tags: [chocolate, gluten-free, vegetarian]
+  published: true
+  featured: true
+  fr:
+    title: "Mousse au chocolat"
+    summary: "Deux ingrédients et une pincée de sel, zéro excuse. Prévoyez une cuillère de plus pour les visites nocturnes."
+    alt: "Mousse au chocolat et copeaux dans un ramequin"
+    ingredients:
+      - [200, "g", "Chocolat noir"]
+      - [6, null, "Œufs très frais"]
+      - [null, "une pincée", "Sel"]
+    content: |-
+      Faire fondre le chocolat au bain-marie, puis le laisser tiédir.
+      Séparer les blancs des jaunes et mélanger les jaunes au chocolat.
+      Monter les blancs en neige avec le sel.
+      Incorporer les blancs en trois fois, délicatement.
+      Laisser prendre au moins 4 heures au réfrigérateur et manger dans la journée.
+  en:
+    title: "Chocolate mousse"
+    summary: "Two ingredients and a pinch of salt, no excuses. Keep a spare spoon for midnight visits."
+    alt: "Chocolate mousse with shavings in a ramekin"
+    ingredients:
+      - [200, "g", "Dark chocolate"]
+      - [6, null, "Very fresh eggs"]
+      - [null, "a pinch", "Salt"]
+    content: |-
+      Melt the chocolate over a pan of simmering water, then let it cool slightly.
+      Separate the eggs and stir the yolks into the chocolate.
+      Whisk the egg whites with the salt until stiff.
+      Gently fold in the whites in three goes.
+      Chill for at least 4 hours and eat the same day.
+
+gratin-dauphinois:
+  category: mains
+  chef: awa
+  level: easy
+  duration: 90
+  servings: 6
+  color: purple
+  image: recipes/gratin-dauphinois.webp
+  tags: [winter, gluten-free, vegetarian, egg-free]
+  published: true
+  featured: true
+  fr:
+    title: "Gratin dauphinois"
+    summary: "Pas de fromage, sinon un Dauphinois arrive et vous explique la vie."
+    alt: "Gratin dauphinois doré dans un plat bleu"
+    ingredients:
+      - [1.2, "kg", "Pommes de terre"]
+      - [50, "cl", "Lait entier"]
+      - [30, "cl", "Crème entière"]
+      - [2, "gousses", "Ail"]
+      - [20, "g", "Beurre"]
+      - [null, "une pincée", "Muscade"]
+    content: |-
+      Couper les pommes de terre en rondelles fines, sans les rincer : l'amidon fait le travail.
+      Les cuire 10 minutes dans le lait et la crème avec l'ail, la muscade et le sel.
+      Verser dans un plat beurré.
+      Enfourner 1 heure à 160 °C, jusqu'à ce que le dessus soit doré.
+  en:
+    title: "Gratin dauphinois"
+    summary: "No cheese, or someone from the Dauphiné will turn up and set you straight."
+    alt: "Golden gratin dauphinois in a blue dish"
+    ingredients:
+      - [1.2, "kg", "Potatoes"]
+      - [50, "cl", "Whole milk"]
+      - [30, "cl", "Double cream"]
+      - [2, "cloves", "Garlic"]
+      - [20, "g", "Butter"]
+      - [null, "a pinch", "Nutmeg"]
+    content: |-
+      Slice the potatoes thinly without rinsing them: the starch does the work.
+      Cook them for 10 minutes in the milk and cream with the garlic, nutmeg and salt.
+      Pour into a buttered dish.
+      Bake for 1 hour at 160°C until the top is golden.
+
+sourdough:
+  category: bakery
+  chef: paul
+  level: hard
+  duration: 1440
+  servings: 8
+  color: green
+  image: recipes/sourdough.webp
+  tags: [vegetarian, egg-free, bread]
+  published: false
+  featured: false
+  fr:
+    title: "Pain au levain"
+    summary: "Vingt-quatre heures d'attente pour une croûte qui chante. Vous l'entendrez en sortant le pain du four."
+    alt: "Pain au levain à la croûte grignée"
+    ingredients:
+      - [500, "g", "Farine de blé T65"]
+      - [100, "g", "Levain actif"]
+      - [350, "g", "Eau"]
+      - [10, "g", "Sel"]
+    content: |-
+      Mélanger la farine et l'eau, puis laisser reposer 1 heure.
+      Ajouter le levain et le sel, puis pétrir 5 minutes.
+      Laisser lever 5 heures en faisant quatre rabats la première partie du temps.
+      Façonner, mettre en banneton et garder une nuit au réfrigérateur.
+      Cuire en cocotte 25 minutes à 250 °C avec le couvercle, puis 20 minutes à 220 °C sans.
+      Attendre qu'il refroidisse. C'est l'étape la plus difficile.
+  en:
+    title: "Sourdough bread"
+    summary: "Twenty-four hours of waiting for a crust that sings. You will hear it as the loaf leaves the oven."
+    alt: "Sourdough loaf with a scored crust"
+    ingredients:
+      - [500, "g", "Strong bread flour"]
+      - [100, "g", "Active sourdough starter"]
+      - [350, "g", "Water"]
+      - [10, "g", "Salt"]
+    content: |-
+      Mix the flour and water, then leave to rest for 1 hour.
+      Add the starter and the salt, then knead for 5 minutes.
+      Leave to rise for 5 hours, folding the dough four times early on.
+      Shape, place in a proving basket and refrigerate overnight.
+      Bake in a casserole dish for 25 minutes at 250°C with the lid on, then 20 minutes at 220°C without it.
+      Let it cool down. This is the hardest step.
+
+ratatouille:
+  category: mains
+  chef: awa
+  level: easy
+  duration: 90
+  servings: 6
+  color: blue
+  image: recipes/ratatouille.webp
+  tags: [summer, vegetarian, gluten-free, egg-free]
+  published: true
+  featured: false
+  fr:
+    title: "Ratatouille"
+    summary: "Tout l'été en rondelles. Meilleure le lendemain, à condition qu'il en reste."
+    alt: "Ratatouille de légumes en rondelles dans un plat rouge"
+    ingredients:
+      - [2, null, "Aubergines"]
+      - [3, null, "Courgettes"]
+      - [6, null, "Tomates"]
+      - [2, null, "Oignons"]
+      - [3, "gousses", "Ail"]
+      - [6, "c. à s.", "Huile d'olive"]
+      - [4, "brins", "Thym"]
+    content: |-
+      Faire fondre les oignons et l'ail avec deux tomates concassées, puis étaler cette sauce dans le plat.
+      Couper les autres légumes en rondelles de même épaisseur.
+      Les ranger debout, en alternant les couleurs.
+      Arroser d'huile, ajouter le thym et enfourner 1 heure à 180 °C.
+  en:
+    title: "Ratatouille"
+    summary: "A whole summer in slices. Even better the next day, if there is any left."
+    alt: "Sliced vegetable ratatouille in a red dish"
+    ingredients:
+      - [2, null, "Aubergines"]
+      - [3, null, "Courgettes"]
+      - [6, null, "Tomatoes"]
+      - [2, null, "Onions"]
+      - [3, "cloves", "Garlic"]
+      - [6, "tbsp", "Olive oil"]
+      - [4, "sprigs", "Thyme"]
+    content: |-
+      Soften the onions and garlic with two chopped tomatoes, then spread this sauce in the dish.
+      Cut the other vegetables into slices of the same thickness.
+      Stand them up in the dish, alternating the colours.
+      Drizzle with oil, add the thyme and bake for 1 hour at 180°C.
+
+croissants:
+  category: bakery
+  chef: paul
+  level: hard
+  duration: 900
+  servings: 12
+  color: yellow
+  image: recipes/croissants.webp
+  tags: [vegetarian, butter]
+  published: true
+  featured: false
+  fr:
+    title: "Croissants"
+    summary: "Du beurre, de la patience, et votre dimanche. Le lundi, vous saluerez votre boulanger autrement."
+    alt: "Deux croissants dorés"
+    ingredients:
+      - [500, "g", "Farine"]
+      - [250, "g", "Beurre de tourage"]
+      - [25, "cl", "Lait"]
+      - [60, "g", "Sucre"]
+      - [20, "g", "Levure fraîche"]
+      - [10, "g", "Sel"]
+      - [1, null, "Œuf, pour dorer"]
+    content: |-
+      Pétrir la farine, le lait, le sucre, la levure et le sel, puis laisser la pâte une nuit au frais.
+      Étaler la pâte en carré, enfermer le beurre dedans.
+      Faire trois tours simples, avec 30 minutes au frais entre chaque.
+      Étaler, détailler douze triangles et les rouler.
+      Laisser pousser 2 heures à moins de 26 °C, sinon le beurre s'échappe.
+      Dorer à l'œuf et enfourner 18 minutes à 190 °C.
+  en:
+    title: "Croissants"
+    summary: "Butter, patience and your whole Sunday. On Monday, you will greet your baker differently."
+    alt: "Two golden croissants"
+    ingredients:
+      - [500, "g", "Flour"]
+      - [250, "g", "Butter for laminating"]
+      - [25, "cl", "Milk"]
+      - [60, "g", "Sugar"]
+      - [20, "g", "Fresh yeast"]
+      - [10, "g", "Salt"]
+      - [1, null, "Egg, for glazing"]
+    content: |-
+      Knead the flour, milk, sugar, yeast and salt, then chill the dough overnight.
+      Roll the dough into a square and wrap it around the butter.
+      Make three single folds, chilling for 30 minutes between each.
+      Roll out, cut into twelve triangles and roll them up.
+      Leave to prove for 2 hours below 26°C, or the butter will escape.
+      Brush with egg and bake for 18 minutes at 190°C.
+
+lemon-meringue-tart:
+  category: desserts
+  chef: louise
+  level: hard
+  duration: 120
+  servings: 8
+  color: purple
+  image: recipes/lemon-meringue-tart.webp
+  tags: [lemon, vegetarian]
+  published: true
+  featured: false
+  fr:
+    title: "Tarte au citron meringuée"
+    summary: "Acide dessous, nuage dessus. Le chalumeau est facultatif, le sourire en l'allumant ne l'est pas."
+    alt: "Tarte au citron couverte de meringues dorées"
+    ingredients:
+      - [1, null, "Pâte sablée"]
+      - [4, null, "Citrons"]
+      - [3, null, "Œufs"]
+      - [120, "g", "Sucre, pour la crème"]
+      - [100, "g", "Beurre"]
+      - [3, null, "Blancs d'œufs"]
+      - [150, "g", "Sucre, pour la meringue"]
+    content: |-
+      Cuire la pâte à blanc 20 minutes à 180 °C.
+      Fouetter le jus des citrons, les œufs et le sucre sur feu doux jusqu'à ce que la crème épaississe, puis ajouter le beurre.
+      Garnir le fond de tarte et laisser prendre 2 heures au frais.
+      Monter les blancs avec le sucre au bain-marie, jusqu'à 60 °C, puis fouetter hors du feu jusqu'au bec d'oiseau.
+      Pocher la meringue et la colorer au chalumeau ou sous le gril.
+  en:
+    title: "Lemon meringue tart"
+    summary: "Sharp below, cloudy above. The blowtorch is optional, grinning as you light it is not."
+    alt: "Lemon tart covered with golden meringue"
+    ingredients:
+      - [1, null, "Sweet shortcrust pastry"]
+      - [4, null, "Lemons"]
+      - [3, null, "Eggs"]
+      - [120, "g", "Sugar, for the curd"]
+      - [100, "g", "Butter"]
+      - [3, null, "Egg whites"]
+      - [150, "g", "Sugar, for the meringue"]
+    content: |-
+      Blind bake the pastry for 20 minutes at 180°C.
+      Whisk the lemon juice, eggs and sugar over a low heat until thick, then add the butter.
+      Fill the tart case and chill for 2 hours.
+      Whisk the egg whites and sugar over simmering water until they reach 60°C, then whisk off the heat to stiff peaks.
+      Pipe the meringue and brown it with a blowtorch or under the grill.
+
+mussels:
+  category: mains
+  chef: awa
+  level: easy
+  duration: 30
+  servings: 4
+  color: yellow
+  image: recipes/mussels.webp
+  tags: [seafood, quick, egg-free]
+  published: true
+  featured: false
+  fr:
+    title: "Moules marinières"
+    summary: "Le seul plat où la fourchette est fournie avec le repas."
+    alt: "Moules marinières dans une cocotte noire"
+    ingredients:
+      - [2, "kg", "Moules"]
+      - [4, null, "Échalotes"]
+      - [25, "cl", "Vin blanc sec"]
+      - [40, "g", "Beurre"]
+      - [1, "bouquet", "Persil"]
+    content: |-
+      Gratter et rincer les moules. Jeter celles qui sont cassées ou restent ouvertes quand on les tapote.
+      Faire fondre les échalotes dans le beurre, puis verser le vin et porter à ébullition.
+      Ajouter les moules, couvrir et cuire 5 minutes à feu vif, en secouant la cocotte.
+      Jeter celles qui sont restées fermées, parsemer de persil et servir aussitôt.
+  en:
+    title: "Moules marinières"
+    summary: "The only dish that comes with its own cutlery."
+    alt: "Moules marinières in a black casserole dish"
+    ingredients:
+      - [2, "kg", "Mussels"]
+      - [4, null, "Shallots"]
+      - [25, "cl", "Dry white wine"]
+      - [40, "g", "Butter"]
+      - [1, "bunch", "Parsley"]
+    content: |-
+      Scrub and rinse the mussels. Discard any that are broken or stay open when tapped.
+      Soften the shallots in the butter, then add the wine and bring to the boil.
+      Add the mussels, cover and cook for 5 minutes over a high heat, shaking the pan.
+      Discard any that have stayed closed, scatter with parsley and serve at once.
+
+hummus:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 15
+  servings: 6
+  color: pink
+  image: recipes/hummus.webp
+  tags: [vegan, vegetarian, quick, gluten-free, egg-free]
+  published: true
+  featured: false
+  fr:
+    title: "Houmous"
+    summary: "Le secret est dans l'eau glacée. L'autre secret est d'en faire le double."
+    alt: "Houmous, pois chiches et huile d'olive dans un bol"
+    ingredients:
+      - [400, "g", "Pois chiches cuits"]
+      - [100, "g", "Tahini"]
+      - [1, null, "Citron"]
+      - [1, "gousse", "Ail"]
+      - [5, "cl", "Eau glacée"]
+      - [3, "c. à s.", "Huile d'olive"]
+      - [1, "c. à c.", "Paprika"]
+    content: |-
+      Mixer le tahini, le jus du citron et l'ail jusqu'à obtenir une crème.
+      Ajouter les pois chiches, sauf une poignée, et mixer 3 minutes en versant l'eau glacée.
+      Dessiner une spirale au dos d'une cuillère, puis ajouter l'huile, le paprika et les pois chiches gardés.
+  en:
+    title: "Hummus"
+    summary: "The secret is ice-cold water. The other secret is to make twice as much."
+    alt: "Hummus with chickpeas and olive oil in a bowl"
+    ingredients:
+      - [400, "g", "Cooked chickpeas"]
+      - [100, "g", "Tahini"]
+      - [1, null, "Lemon"]
+      - [1, "clove", "Garlic"]
+      - [5, "cl", "Ice-cold water"]
+      - [3, "tbsp", "Olive oil"]
+      - [1, "tsp", "Paprika"]
+    content: |-
+      Blend the tahini, lemon juice and garlic to a cream.
+      Add the chickpeas, saving a handful, and blend for 3 minutes while pouring in the ice-cold water.
+      Make a swirl with the back of a spoon, then add the oil, paprika and reserved chickpeas.
+
+margherita:
+  category: mains
+  chef: paul
+  level: easy
+  duration: 150
+  servings: 2
+  color: green
+  image: recipes/margherita.webp
+  tags: [vegetarian, egg-free, tomato]
+  published: true
+  featured: false
+  fr:
+    title: "Pizza margherita"
+    summary: "Tomate, mozzarella, basilic. Pour l'ananas, voyez avec votre conscience."
+    alt: "Pizza margherita, mozzarella et basilic"
+    ingredients:
+      - [300, "g", "Farine"]
+      - [19, "cl", "Eau"]
+      - [5, "g", "Levure fraîche"]
+      - [6, "g", "Sel"]
+      - [200, "g", "Tomates pelées"]
+      - [250, "g", "Mozzarella"]
+      - [1, "bouquet", "Basilic"]
+      - [2, "c. à s.", "Huile d'olive"]
+    content: |-
+      Pétrir la farine, l'eau, la levure et le sel 10 minutes, puis laisser lever 2 heures.
+      Préchauffer le four au maximum, avec la plaque dedans.
+      Étaler deux pâtes à la main, du centre vers le bord.
+      Garnir de tomates écrasées et salées, puis de mozzarella égouttée.
+      Cuire 7 à 9 minutes, puis ajouter le basilic et l'huile.
+  en:
+    title: "Pizza margherita"
+    summary: "Tomato, mozzarella, basil. As for pineapple, that is between you and your conscience."
+    alt: "Pizza margherita with mozzarella and basil"
+    ingredients:
+      - [300, "g", "Flour"]
+      - [19, "cl", "Water"]
+      - [5, "g", "Fresh yeast"]
+      - [6, "g", "Salt"]
+      - [200, "g", "Tinned plum tomatoes"]
+      - [250, "g", "Mozzarella"]
+      - [1, "bunch", "Basil"]
+      - [2, "tbsp", "Olive oil"]
+    content: |-
+      Knead the flour, water, yeast and salt for 10 minutes, then leave to rise for 2 hours.
+      Preheat the oven to its highest setting with the tray inside.
+      Stretch two bases by hand, from the centre outwards.
+      Top with crushed, salted tomatoes, then drained mozzarella.
+      Bake for 7 to 9 minutes, then add the basil and oil.
+
+crepes:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 60
+  servings: 6
+  color: blue
+  image: recipes/crepes.webp
+  tags: [vegetarian, quick]
+  published: true
+  featured: false
+  fr:
+    title: "Crêpes"
+    summary: "La première est toujours ratée. Elle appartient à celui qui cuisine, c'est la loi."
+    alt: "Crêpes pliées, sucre et citron"
+    ingredients:
+      - [250, "g", "Farine"]
+      - [50, "cl", "Lait"]
+      - [4, null, "Œufs"]
+      - [50, "g", "Beurre fondu"]
+      - [1, "c. à s.", "Sucre"]
+      - [null, "une pincée", "Sel"]
+    content: |-
+      Mélanger la farine, le sucre et le sel, puis ajouter les œufs au centre.
+      Verser le lait petit à petit en fouettant, puis le beurre fondu.
+      Laisser reposer 30 minutes. Vous aussi.
+      Cuire dans une poêle bien chaude et légèrement beurrée, 1 minute par face.
+  en:
+    title: "Crêpes"
+    summary: "The first one always fails. It belongs to the cook, that is the law."
+    alt: "Folded crêpes with sugar and lemon"
+    ingredients:
+      - [250, "g", "Flour"]
+      - [50, "cl", "Milk"]
+      - [4, null, "Eggs"]
+      - [50, "g", "Melted butter"]
+      - [1, "tbsp", "Sugar"]
+      - [null, "a pinch", "Salt"]
+    content: |-
+      Mix the flour, sugar and salt, then add the eggs in the middle.
+      Whisk in the milk a little at a time, then the melted butter.
+      Rest the batter for 30 minutes. You too.
+      Cook in a hot, lightly buttered pan for 1 minute on each side.
+
+focaccia:
+  category: bakery
+  chef: paul
+  level: easy
+  duration: 200
+  servings: 8
+  color: purple
+  image: recipes/focaccia.webp
+  tags: [vegan, vegetarian, egg-free, bread]
+  published: true
+  featured: false
+  fr:
+    title: "Focaccia"
+    summary: "On y plante les doigts comme sur un piano. Aucune fausse note possible."
+    alt: "Focaccia aux tomates cerises et au romarin"
+    ingredients:
+      - [500, "g", "Farine"]
+      - [38, "cl", "Eau tiède"]
+      - [10, "g", "Levure fraîche"]
+      - [10, "g", "Sel"]
+      - [8, "c. à s.", "Huile d'olive"]
+      - [200, "g", "Tomates cerises"]
+      - [3, "brins", "Romarin"]
+      - [null, "un peu", "Fleur de sel"]
+    content: |-
+      Mélanger la farine, l'eau, la levure, le sel et la moitié de l'huile. La pâte colle, c'est normal.
+      Laisser lever 2 heures, en repliant la pâte deux fois.
+      Verser sur une plaque huilée, étaler et laisser lever encore 30 minutes.
+      Creuser la pâte du bout des doigts, ajouter les tomates, le romarin, l'huile et la fleur de sel.
+      Enfourner 22 minutes à 220 °C.
+  en:
+    title: "Focaccia"
+    summary: "You press your fingers in as if playing the piano. There are no wrong notes."
+    alt: "Focaccia with cherry tomatoes and rosemary"
+    ingredients:
+      - [500, "g", "Flour"]
+      - [38, "cl", "Warm water"]
+      - [10, "g", "Fresh yeast"]
+      - [10, "g", "Salt"]
+      - [8, "tbsp", "Olive oil"]
+      - [200, "g", "Cherry tomatoes"]
+      - [3, "sprigs", "Rosemary"]
+      - [null, "a little", "Flaky sea salt"]
+    content: |-
+      Mix the flour, water, yeast, salt and half the oil. The dough is sticky, and that is fine.
+      Leave to rise for 2 hours, folding the dough twice.
+      Tip onto an oiled tray, spread out and leave to rise for another 30 minutes.
+      Dimple the dough with your fingertips, then add the tomatoes, rosemary, oil and flaky salt.
+      Bake for 22 minutes at 220°C.
+
+tomato-salad:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 15
+  servings: 4
+  color: green
+  image: recipes/tomato-salad.webp
+  tags: [summer, vegan, vegetarian, quick, gluten-free, egg-free, tomato]
+  published: true
+  featured: false
+  fr:
+    title: "Salade de tomates"
+    summary: "Une recette de saison au sens strict : en janvier, faites la soupe."
+    alt: "Salade de tomates, oignon rouge et basilic"
+    ingredients:
+      - [1, "kg", "Tomates mûres"]
+      - [1, null, "Oignon rouge"]
+      - [4, "c. à s.", "Huile d'olive"]
+      - [1, "c. à s.", "Vinaigre de vin"]
+      - [1, "bouquet", "Basilic"]
+      - [null, "une pincée", "Fleur de sel"]
+    content: |-
+      Sortir les tomates du réfrigérateur. Mieux : ne jamais les y mettre.
+      Les couper en rondelles, les saler et attendre 10 minutes.
+      Ajouter l'oignon émincé, l'huile, le vinaigre et le basilic.
+      Garder du pain pour le jus.
+  en:
+    title: "Tomato salad"
+    summary: "Seasonal in the strictest sense: in January, make the soup."
+    alt: "Tomato salad with red onion and basil"
+    ingredients:
+      - [1, "kg", "Ripe tomatoes"]
+      - [1, null, "Red onion"]
+      - [4, "tbsp", "Olive oil"]
+      - [1, "tbsp", "Wine vinegar"]
+      - [1, "bunch", "Basil"]
+      - [null, "a pinch", "Flaky sea salt"]
+    content: |-
+      Take the tomatoes out of the fridge. Better still, never put them in.
+      Slice them, add salt and wait 10 minutes.
+      Add the sliced onion, oil, vinegar and basil.
+      Save some bread for the juices.
+
+salmon:
+  category: mains
+  chef: awa
+  level: easy
+  duration: 25
+  servings: 4
+  color: yellow
+  image: recipes/salmon.webp
+  tags: [seafood, quick, gluten-free, egg-free, lemon]
+  published: true
+  featured: false
+  fr:
+    title: "Saumon rôti au citron"
+    summary: "Douze minutes au four. À treize, on discute ; à vingt, on commande une pizza."
+    alt: "Pavé de saumon, citron et asperges"
+    ingredients:
+      - [4, "pavés", "Saumon"]
+      - [2, null, "Citrons"]
+      - [500, "g", "Asperges vertes"]
+      - [3, "c. à s.", "Huile d'olive"]
+      - [4, "brins", "Aneth"]
+    content: |-
+      Préchauffer le four à 200 °C.
+      Étaler les asperges sur une plaque, avec la moitié de l'huile et du sel.
+      Poser le saumon dessus, couvrir de rondelles de citron et arroser du reste de l'huile.
+      Enfourner 12 minutes, puis ajouter l'aneth.
+  en:
+    title: "Roast salmon with lemon"
+    summary: "Twelve minutes in the oven. At thirteen we talk, at twenty we order pizza."
+    alt: "Salmon fillet with lemon and asparagus"
+    ingredients:
+      - [4, "fillets", "Salmon"]
+      - [2, null, "Lemons"]
+      - [500, "g", "Green asparagus"]
+      - [3, "tbsp", "Olive oil"]
+      - [4, "sprigs", "Dill"]
+    content: |-
+      Preheat the oven to 200°C.
+      Spread the asparagus on a tray with half the oil and some salt.
+      Lay the salmon on top, cover with lemon slices and drizzle with the remaining oil.
+      Roast for 12 minutes, then add the dill.
+
+strawberry-tart:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 80
+  servings: 8
+  color: pink
+  image: recipes/strawberry-tart.webp
+  tags: [spring, vegetarian]
+  published: true
+  featured: false
+  fr:
+    title: "Tarte aux fraises"
+    summary: "Elle ne se garde pas. Quelle tristesse, il va falloir la finir."
+    alt: "Tarte aux fraises vue du dessus"
+    ingredients:
+      - [1, null, "Pâte sablée"]
+      - [600, "g", "Fraises"]
+      - [40, "cl", "Lait"]
+      - [4, null, "Jaunes d'œufs"]
+      - [80, "g", "Sucre"]
+      - [35, "g", "Fécule de maïs"]
+      - [1, null, "Gousse de vanille"]
+    content: |-
+      Cuire la pâte à blanc 25 minutes à 180 °C et la laisser refroidir.
+      Chauffer le lait avec la vanille fendue et grattée.
+      Fouetter les jaunes, le sucre et la fécule, verser le lait chaud et cuire jusqu'à épaississement.
+      Laisser refroidir la crème, garnir le fond et ranger les fraises en rond.
+  en:
+    title: "Strawberry tart"
+    summary: "It does not keep. How sad, you will have to finish it."
+    alt: "Strawberry tart seen from above"
+    ingredients:
+      - [1, null, "Sweet shortcrust pastry"]
+      - [600, "g", "Strawberries"]
+      - [40, "cl", "Milk"]
+      - [4, null, "Egg yolks"]
+      - [80, "g", "Sugar"]
+      - [35, "g", "Cornflour"]
+      - [1, null, "Vanilla pod"]
+    content: |-
+      Blind bake the pastry for 25 minutes at 180°C and leave to cool.
+      Heat the milk with the split and scraped vanilla pod.
+      Whisk the yolks, sugar and cornflour, pour in the hot milk and cook until thick.
+      Let the custard cool, fill the tart case and arrange the strawberries in circles.
+
+onion-soup:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 75
+  servings: 4
+  color: blue
+  image: recipes/onion-soup.webp
+  tags: [winter, egg-free]
+  published: true
+  featured: false
+  fr:
+    title: "Soupe à l'oignon"
+    summary: "On pleure au début, jamais à la fin."
+    alt: "Soupe à l'oignon et croûtons gratinés"
+    ingredients:
+      - [1, "kg", "Oignons"]
+      - [50, "g", "Beurre"]
+      - [1, "c. à s.", "Farine"]
+      - [15, "cl", "Vin blanc sec"]
+      - [1, "l", "Bouillon de bœuf"]
+      - [8, "tranches", "Baguette"]
+      - [150, "g", "Comté râpé"]
+    content: |-
+      Faire fondre les oignons émincés dans le beurre 40 minutes, à feu doux, jusqu'à ce qu'ils soient bien bruns.
+      Saupoudrer de farine, remuer, puis verser le vin et le bouillon.
+      Laisser mijoter 20 minutes.
+      Couvrir les tranches de pain de comté, les gratiner et les poser sur la soupe.
+  en:
+    title: "French onion soup"
+    summary: "There are tears at the start, never at the end."
+    alt: "Onion soup with cheese toasts"
+    ingredients:
+      - [1, "kg", "Onions"]
+      - [50, "g", "Butter"]
+      - [1, "tbsp", "Flour"]
+      - [15, "cl", "Dry white wine"]
+      - [1, "l", "Beef stock"]
+      - [8, "slices", "Baguette"]
+      - [150, "g", "Grated Comté"]
+    content: |-
+      Cook the sliced onions in the butter for 40 minutes over a low heat until deep brown.
+      Sprinkle in the flour, stir, then pour in the wine and stock.
+      Simmer for 20 minutes.
+      Top the bread with Comté, grill until golden and place on the soup.
+
+tomato-pasta:
+  category: mains
+  chef: awa
+  level: easy
+  duration: 35
+  servings: 4
+  color: purple
+  image: recipes/tomato-pasta.webp
+  tags: [vegetarian, egg-free, quick, tomato]
+  published: true
+  featured: false
+  fr:
+    title: "Pâtes à la tomate"
+    summary: "Le plat des soirs sans idée. C'est souvent là qu'on mange le mieux."
+    alt: "Spaghettis à la sauce tomate et basilic"
+    ingredients:
+      - [400, "g", "Spaghettis"]
+      - [800, "g", "Tomates pelées"]
+      - [2, "gousses", "Ail"]
+      - [4, "c. à s.", "Huile d'olive"]
+      - [1, "bouquet", "Basilic"]
+    content: |-
+      Faire blondir l'ail écrasé dans l'huile d'olive.
+      Ajouter les tomates, saler et laisser mijoter 25 minutes.
+      Cuire les pâtes une minute de moins que sur le paquet et garder une louche d'eau.
+      Finir la cuisson dans la sauce avec cette eau, puis ajouter le basilic.
+  en:
+    title: "Tomato pasta"
+    summary: "The dish for evenings with no ideas. Those are often the best dinners."
+    alt: "Spaghetti with tomato sauce and basil"
+    ingredients:
+      - [400, "g", "Spaghetti"]
+      - [800, "g", "Tinned plum tomatoes"]
+      - [2, "cloves", "Garlic"]
+      - [4, "tbsp", "Olive oil"]
+      - [1, "bunch", "Basil"]
+    content: |-
+      Gently colour the crushed garlic in the olive oil.
+      Add the tomatoes and salt, and simmer for 25 minutes.
+      Cook the pasta for a minute less than the packet says and keep a ladle of the water.
+      Finish cooking in the sauce with that water, then add the basil.
+
+brioche:
+  category: bakery
+  chef: paul
+  level: hard
+  duration: 780
+  servings: 9
+  color: yellow
+  image: recipes/brioche.webp
+  tags: [vegetarian, butter]
+  published: true
+  featured: false
+  fr:
+    title: "Couronne briochée"
+    summary: "Neuf boules pour ne pas se disputer. On se dispute quand même la dernière."
+    alt: "Couronne de brioche au sucre perlé"
+    ingredients:
+      - [500, "g", "Farine"]
+      - [5, null, "Œufs"]
+      - [200, "g", "Beurre mou"]
+      - [60, "g", "Sucre"]
+      - [20, "g", "Levure fraîche"]
+      - [8, "cl", "Lait"]
+      - [8, "g", "Sel"]
+      - [40, "g", "Sucre perlé"]
+    content: |-
+      Pétrir la farine, quatre œufs, le lait, le sucre, la levure et le sel 10 minutes.
+      Ajouter le beurre peu à peu, jusqu'à ce que la pâte se décolle du bol.
+      Laisser lever 1 heure, puis une nuit au frais.
+      Former neuf boules, les ranger en couronne et laisser gonfler 2 heures.
+      Dorer avec le dernier œuf, parsemer de sucre perlé et enfourner 25 minutes à 170 °C.
+  en:
+    title: "Brioche crown"
+    summary: "Nine buns so nobody argues. We still argue over the last one."
+    alt: "Brioche crown with pearl sugar"
+    ingredients:
+      - [500, "g", "Flour"]
+      - [5, null, "Eggs"]
+      - [200, "g", "Soft butter"]
+      - [60, "g", "Sugar"]
+      - [20, "g", "Fresh yeast"]
+      - [8, "cl", "Milk"]
+      - [8, "g", "Salt"]
+      - [40, "g", "Pearl sugar"]
+    content: |-
+      Knead the flour, four of the eggs, the milk, sugar, yeast and salt for 10 minutes.
+      Add the butter gradually until the dough comes away from the bowl.
+      Leave to rise for 1 hour, then chill overnight.
+      Shape into nine balls, arrange in a ring and leave to rise for 2 hours.
+      Glaze with the last egg, sprinkle with pearl sugar and bake for 25 minutes at 170°C.
+
+tabbouleh:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 30
+  servings: 6
+  color: pink
+  image: recipes/tabbouleh.webp
+  tags: [summer, vegan, vegetarian, egg-free, lemon]
+  published: true
+  featured: false
+  fr:
+    title: "Taboulé libanais"
+    summary: "Une salade de persil avec un peu de boulgour. Jamais l'inverse."
+    alt: "Taboulé libanais au persil et au citron"
+    ingredients:
+      - [3, "bouquets", "Persil plat"]
+      - [1, "bouquet", "Menthe"]
+      - [60, "g", "Boulgour fin"]
+      - [4, null, "Tomates"]
+      - [2, null, "Citrons"]
+      - [1, null, "Oignon"]
+      - [6, "c. à s.", "Huile d'olive"]
+    content: |-
+      Laver le persil et la menthe, bien les sécher, puis les ciseler au couteau.
+      Mélanger le boulgour avec le jus des citrons et laisser gonfler 15 minutes.
+      Couper les tomates et l'oignon en tout petits dés.
+      Tout mélanger avec l'huile, saler et servir frais.
+  en:
+    title: "Lebanese tabbouleh"
+    summary: "A parsley salad with a little bulgur. Never the other way round."
+    alt: "Lebanese tabbouleh with parsley and lemon"
+    ingredients:
+      - [3, "bunches", "Flat-leaf parsley"]
+      - [1, "bunch", "Mint"]
+      - [60, "g", "Fine bulgur wheat"]
+      - [4, null, "Tomatoes"]
+      - [2, null, "Lemons"]
+      - [1, null, "Onion"]
+      - [6, "tbsp", "Olive oil"]
+    content: |-
+      Wash the parsley and mint, dry them well, then chop them with a knife.
+      Mix the bulgur with the lemon juice and leave to swell for 15 minutes.
+      Cut the tomatoes and onion into tiny dice.
+      Mix everything with the oil, add salt and serve chilled.
+
+creme-brulee:
+  category: desserts
+  chef: louise
+  level: hard
+  duration: 80
+  servings: 6
+  color: green
+  image: recipes/creme-brulee.webp
+  tags: [gluten-free, vegetarian]
+  published: true
+  featured: false
+  fr:
+    title: "Crème brûlée"
+    summary: "Le dessert que l'on casse avant de le manger. Tout le monde a besoin de ça le vendredi."
+    alt: "Crème brûlée au caramel craquelé"
+    ingredients:
+      - [50, "cl", "Crème entière"]
+      - [6, null, "Jaunes d'œufs"]
+      - [80, "g", "Sucre"]
+      - [1, null, "Gousse de vanille"]
+      - [6, "c. à c.", "Cassonade"]
+    content: |-
+      Chauffer la crème avec la vanille, puis laisser infuser 15 minutes.
+      Mélanger les jaunes et le sucre sans les faire mousser, puis verser la crème.
+      Cuire en ramequins 40 minutes à 110 °C : la crème doit trembler un peu.
+      Laisser 4 heures au frais.
+      Saupoudrer de cassonade et caraméliser au chalumeau juste avant de servir.
+  en:
+    title: "Crème brûlée"
+    summary: "The dessert you smash before eating. Everyone needs that on a Friday."
+    alt: "Crème brûlée with cracked caramel"
+    ingredients:
+      - [50, "cl", "Double cream"]
+      - [6, null, "Egg yolks"]
+      - [80, "g", "Caster sugar"]
+      - [1, null, "Vanilla pod"]
+      - [6, "tsp", "Demerara sugar"]
+    content: |-
+      Heat the cream with the vanilla, then leave to infuse for 15 minutes.
+      Mix the yolks and sugar without frothing, then pour in the cream.
+      Bake in ramekins for 40 minutes at 110°C: the custard should wobble slightly.
+      Chill for 4 hours.
+      Sprinkle with sugar and caramelise with a blowtorch just before serving.
+
+quiche:
+  category: starters
+  chef: louise
+  level: easy
+  duration: 60
+  servings: 6
+  color: blue
+  image: recipes/quiche.webp
+  tags: []
+  published: true
+  featured: false
+  fr:
+    title: "Quiche lorraine"
+    summary: "Froide au pique-nique, tiède au dîner, debout devant le réfrigérateur à minuit."
+    alt: "Quiche lorraine aux lardons"
+    ingredients:
+      - [1, null, "Pâte brisée"]
+      - [200, "g", "Lardons fumés"]
+      - [4, null, "Œufs"]
+      - [40, "cl", "Crème entière"]
+      - [null, "une pincée", "Muscade"]
+    content: |-
+      Cuire la pâte à blanc 15 minutes à 180 °C.
+      Faire revenir les lardons sans matière grasse et les égoutter.
+      Battre les œufs, la crème et la muscade. Saler peu.
+      Répartir les lardons, verser l'appareil et enfourner 30 minutes à 180 °C.
+  en:
+    title: "Quiche Lorraine"
+    summary: "Cold at a picnic, warm at dinner, standing by the fridge at midnight."
+    alt: "Quiche Lorraine with bacon lardons"
+    ingredients:
+      - [1, null, "Shortcrust pastry"]
+      - [200, "g", "Smoked bacon lardons"]
+      - [4, null, "Eggs"]
+      - [40, "cl", "Double cream"]
+      - [null, "a pinch", "Nutmeg"]
+    content: |-
+      Blind bake the pastry for 15 minutes at 180°C.
+      Fry the lardons without added fat and drain them.
+      Beat the eggs, cream and nutmeg. Go easy on the salt.
+      Scatter in the lardons, pour in the filling and bake for 30 minutes at 180°C.
+
+paella:
+  category: mains
+  chef: awa
+  level: hard
+  duration: 75
+  servings: 6
+  color: purple
+  image: recipes/paella.webp
+  tags: [seafood, gluten-free, egg-free, summer]
+  published: true
+  featured: false
+  fr:
+    title: "Paella"
+    summary: "On ne remue pas. Même si ça démange. Surtout si ça démange."
+    alt: "Paella aux crevettes, moules et citron"
+    ingredients:
+      - [500, "g", "Riz rond à paella"]
+      - [12, null, "Crevettes"]
+      - [500, "g", "Moules nettoyées"]
+      - [4, null, "Hauts de cuisse de poulet"]
+      - [150, "g", "Petits pois"]
+      - [2, null, "Tomates râpées"]
+      - [1.5, "l", "Bouillon de volaille"]
+      - [2, "doses", "Safran"]
+      - [6, "c. à s.", "Huile d'olive"]
+    content: |-
+      Dorer le poulet en morceaux dans l'huile, 15 minutes.
+      Ajouter les tomates, puis le riz, et remuer 2 minutes. C'est la dernière fois.
+      Verser le bouillon chaud et le safran, et cuire 10 minutes à feu vif.
+      Disposer les crevettes, les moules et les petits pois, puis cuire 10 minutes à feu doux.
+      Vérifier la cuisson du poulet, jeter les moules restées fermées et laisser reposer 5 minutes sous un torchon.
+  en:
+    title: "Paella"
+    summary: "Do not stir. Even if you are itching to. Especially if you are itching to."
+    alt: "Paella with prawns, mussels and lemon"
+    ingredients:
+      - [500, "g", "Paella rice"]
+      - [12, null, "Prawns"]
+      - [500, "g", "Cleaned mussels"]
+      - [4, null, "Chicken thighs"]
+      - [150, "g", "Peas"]
+      - [2, null, "Grated tomatoes"]
+      - [1.5, "l", "Chicken stock"]
+      - [2, "sachets", "Saffron"]
+      - [6, "tbsp", "Olive oil"]
+    content: |-
+      Brown the chicken pieces in the oil for 15 minutes.
+      Add the tomatoes, then the rice, and stir for 2 minutes. That is the last time.
+      Pour in the hot stock and saffron, and cook for 10 minutes over a high heat.
+      Arrange the prawns, mussels and peas on top, then cook for 10 minutes over a low heat.
+      Check that the chicken is cooked through, discard any closed mussels and rest for 5 minutes under a tea towel.
+
+cookies:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 30
+  servings: 12
+  color: yellow
+  image: recipes/cookies.webp
+  tags: [chocolate, vegetarian, quick]
+  published: true
+  featured: false
+  fr:
+    title: "Cookies aux pépites de chocolat"
+    summary: "Sortez-les quand ils ont l'air pas assez cuits. Faites-nous confiance."
+    alt: "Quatre cookies aux pépites de chocolat"
+    ingredients:
+      - [220, "g", "Farine"]
+      - [120, "g", "Beurre mou"]
+      - [120, "g", "Sucre roux"]
+      - [1, null, "Œuf"]
+      - [200, "g", "Chocolat noir"]
+      - [1, "c. à c.", "Levure chimique"]
+      - [null, "une pincée", "Sel"]
+    content: |-
+      Travailler le beurre et le sucre, puis ajouter l'œuf.
+      Incorporer la farine, la levure et le sel, puis le chocolat en morceaux.
+      Former douze boules espacées sur une plaque.
+      Enfourner 10 minutes à 180 °C et laisser refroidir sur la plaque.
+  en:
+    title: "Chocolate chip cookies"
+    summary: "Take them out when they look underdone. Trust us."
+    alt: "Four chocolate chip cookies"
+    ingredients:
+      - [220, "g", "Flour"]
+      - [120, "g", "Soft butter"]
+      - [120, "g", "Brown sugar"]
+      - [1, null, "Egg"]
+      - [200, "g", "Dark chocolate"]
+      - [1, "tsp", "Baking powder"]
+      - [null, "a pinch", "Salt"]
+    content: |-
+      Cream the butter and sugar, then add the egg.
+      Mix in the flour, baking powder and salt, then the chopped chocolate.
+      Shape into twelve well-spaced balls on a tray.
+      Bake for 10 minutes at 180°C and leave to cool on the tray.
+
+lentil-dahl:
+  category: mains
+  chef: awa
+  level: easy
+  duration: 40
+  servings: 4
+  color: green
+  image: recipes/lentil-dahl.webp
+  tags: [vegan, vegetarian, gluten-free, egg-free, winter]
+  published: true
+  featured: false
+  fr:
+    title: "Dahl de lentilles corail"
+    summary: "Un placard, une casserole, quarante minutes. Votre livreur va s'inquiéter."
+    alt: "Dahl de lentilles corail et coriandre"
+    ingredients:
+      - [300, "g", "Lentilles corail"]
+      - [40, "cl", "Lait de coco"]
+      - [50, "cl", "Eau"]
+      - [1, null, "Oignon"]
+      - [3, "gousses", "Ail"]
+      - [2, "c. à c.", "Curcuma"]
+      - [2, "c. à c.", "Cumin"]
+      - [1, "bouquet", "Coriandre"]
+      - [2, "c. à s.", "Huile végétale"]
+    content: |-
+      Faire dorer l'oignon et l'ail hachés dans l'huile.
+      Ajouter les épices et remuer 1 minute.
+      Verser les lentilles rincées, l'eau et presque tout le lait de coco, puis cuire 20 minutes à feu doux.
+      Saler, ajouter le reste du lait de coco et la coriandre.
+  en:
+    title: "Red lentil dahl"
+    summary: "One cupboard, one pan, forty minutes. Your delivery driver will start to worry."
+    alt: "Red lentil dahl with coriander"
+    ingredients:
+      - [300, "g", "Red lentils"]
+      - [40, "cl", "Coconut milk"]
+      - [50, "cl", "Water"]
+      - [1, null, "Onion"]
+      - [3, "cloves", "Garlic"]
+      - [2, "tsp", "Turmeric"]
+      - [2, "tsp", "Cumin"]
+      - [1, "bunch", "Coriander"]
+      - [2, "tbsp", "Vegetable oil"]
+    content: |-
+      Fry the chopped onion and garlic in the oil until golden.
+      Add the spices and stir for 1 minute.
+      Add the rinsed lentils, the water and most of the coconut milk, then simmer for 20 minutes.
+      Season with salt, then add the remaining coconut milk and the coriander.
+
+floating-islands:
+  category: desserts
+  chef: louise
+  level: hard
+  duration: 50
+  servings: 6
+  color: pink
+  image: recipes/floating-islands.webp
+  tags: [gluten-free, vegetarian]
+  published: true
+  featured: false
+  fr:
+    title: "Îles flottantes"
+    summary: "Un archipel sans passeport, entouré de crème anglaise."
+    alt: "Îles flottantes, caramel et amandes"
+    ingredients:
+      - [5, null, "Œufs"]
+      - [50, "cl", "Lait"]
+      - [120, "g", "Sucre"]
+      - [1, null, "Gousse de vanille"]
+      - [60, "g", "Sucre, pour le caramel"]
+      - [30, "g", "Amandes effilées"]
+    content: |-
+      Chauffer le lait avec la vanille.
+      Fouetter les jaunes avec 80 g de sucre, verser le lait et cuire à feu doux sans dépasser 83 °C. Laisser refroidir.
+      Monter les blancs avec le reste du sucre et les pocher en quenelles 2 minutes par face dans l'eau frémissante.
+      Poser les îles sur la crème, napper de caramel et parsemer d'amandes grillées.
+  en:
+    title: "Floating islands"
+    summary: "An archipelago with no passport control, surrounded by custard."
+    alt: "Floating islands with caramel and almonds"
+    ingredients:
+      - [5, null, "Eggs"]
+      - [50, "cl", "Milk"]
+      - [120, "g", "Sugar"]
+      - [1, null, "Vanilla pod"]
+      - [60, "g", "Sugar, for the caramel"]
+      - [30, "g", "Flaked almonds"]
+    content: |-
+      Heat the milk with the vanilla.
+      Whisk the yolks with 80 g of the sugar, pour in the milk and cook gently without going above 83°C. Leave to cool.
+      Whisk the egg whites with the remaining sugar and poach spoonfuls for 2 minutes on each side in simmering water.
+      Float the islands on the custard, drizzle with caramel and scatter with toasted almonds.
+
+goat-cheese-salad:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 20
+  servings: 4
+  color: yellow
+  image: recipes/goat-cheese-salad.webp
+  tags: [vegetarian, quick, egg-free]
+  published: true
+  featured: false
+  fr:
+    title: "Salade de chèvre chaud"
+    summary: "Trois feuilles de salade et la conscience est tranquille."
+    alt: "Salade verte, chèvre chaud et noix"
+    ingredients:
+      - [2, null, "Crottins de chèvre"]
+      - [4, "tranches", "Pain de campagne"]
+      - [150, "g", "Mesclun"]
+      - [60, "g", "Cerneaux de noix"]
+      - [2, "c. à c.", "Miel"]
+      - [3, "c. à s.", "Huile de noix"]
+      - [1, "c. à s.", "Vinaigre de cidre"]
+    content: |-
+      Couper les crottins en deux et les poser sur le pain avec un peu de miel.
+      Passer 5 minutes sous le gril.
+      Assaisonner la salade avec l'huile, le vinaigre et du sel.
+      Ajouter les toasts chauds et les noix.
+  en:
+    title: "Warm goat's cheese salad"
+    summary: "A few salad leaves and your conscience is clear."
+    alt: "Green salad with warm goat's cheese and walnuts"
+    ingredients:
+      - [2, null, "Small round goat's cheeses"]
+      - [4, "slices", "Country bread"]
+      - [150, "g", "Mixed salad leaves"]
+      - [60, "g", "Walnut halves"]
+      - [2, "tsp", "Honey"]
+      - [3, "tbsp", "Walnut oil"]
+      - [1, "tbsp", "Cider vinegar"]
+    content: |-
+      Halve the cheeses and place them on the bread with a little honey.
+      Grill for 5 minutes.
+      Dress the leaves with the oil, vinegar and some salt.
+      Add the warm toasts and the walnuts.
+
+fougasse:
+  category: bakery
+  chef: paul
+  level: easy
+  duration: 160
+  servings: 4
+  color: purple
+  image: recipes/fougasse.webp
+  tags: [vegan, vegetarian, egg-free, bread]
+  published: true
+  featured: false
+  fr:
+    title: "Fougasse aux olives"
+    summary: "Un pain plein de trous, et c'est exprès."
+    alt: "Fougasse ajourée aux olives"
+    ingredients:
+      - [400, "g", "Farine"]
+      - [26, "cl", "Eau"]
+      - [8, "g", "Levure fraîche"]
+      - [7, "g", "Sel"]
+      - [120, "g", "Olives noires"]
+      - [3, "c. à s.", "Huile d'olive"]
+      - [1, "c. à s.", "Herbes de Provence"]
+    content: |-
+      Pétrir la farine, l'eau, la levure, le sel et l'huile 10 minutes.
+      Ajouter les olives et les herbes, puis laisser lever 1 h 30.
+      Étaler en forme de feuille et inciser de part en part. Bien écarter les fentes.
+      Laisser reposer 20 minutes, puis enfourner 20 minutes à 230 °C.
+  en:
+    title: "Olive fougasse"
+    summary: "A bread full of holes, and on purpose."
+    alt: "Leaf-shaped fougasse with olives"
+    ingredients:
+      - [400, "g", "Flour"]
+      - [26, "cl", "Water"]
+      - [8, "g", "Fresh yeast"]
+      - [7, "g", "Salt"]
+      - [120, "g", "Black olives"]
+      - [3, "tbsp", "Olive oil"]
+      - [1, "tbsp", "Herbes de Provence"]
+    content: |-
+      Knead the flour, water, yeast, salt and oil for 10 minutes.
+      Add the olives and herbs, then leave to rise for 1½ hours.
+      Shape into a leaf and cut slits right through. Open them up well.
+      Rest for 20 minutes, then bake for 20 minutes at 230°C.
+
+lasagna:
+  category: mains
+  chef: awa
+  level: hard
+  duration: 150
+  servings: 8
+  color: blue
+  image: recipes/lasagna.webp
+  tags: [tomato]
+  published: true
+  featured: false
+  fr:
+    title: "Lasagnes à la bolognaise"
+    summary: "Beaucoup de couches, peu de restes."
+    alt: "Lasagnes gratinées dans un plat bleu"
+    ingredients:
+      - [12, null, "Feuilles de lasagnes"]
+      - [600, "g", "Bœuf haché"]
+      - [800, "g", "Tomates pelées"]
+      - [1, null, "Oignon"]
+      - [2, null, "Carottes"]
+      - [70, "g", "Beurre"]
+      - [70, "g", "Farine"]
+      - [80, "cl", "Lait"]
+      - [120, "g", "Parmesan râpé"]
+    content: |-
+      Faire revenir l'oignon et les carottes en dés, ajouter la viande et bien la dorer.
+      Verser les tomates et laisser mijoter 1 h 15.
+      Préparer la béchamel : beurre fondu, farine, puis lait versé peu à peu en fouettant.
+      Alterner sauce, pâtes et béchamel, puis finir par le parmesan.
+      Enfourner 35 minutes à 180 °C et attendre 10 minutes avant de couper.
+  en:
+    title: "Lasagne alla bolognese"
+    summary: "Many layers, few leftovers."
+    alt: "Baked lasagne in a blue dish"
+    ingredients:
+      - [12, null, "Lasagne sheets"]
+      - [600, "g", "Minced beef"]
+      - [800, "g", "Tinned plum tomatoes"]
+      - [1, null, "Onion"]
+      - [2, null, "Carrots"]
+      - [70, "g", "Butter"]
+      - [70, "g", "Flour"]
+      - [80, "cl", "Milk"]
+      - [120, "g", "Grated Parmesan"]
+    content: |-
+      Fry the diced onion and carrots, add the meat and brown it well.
+      Add the tomatoes and simmer for 1 hour 15 minutes.
+      Make the white sauce: melted butter, flour, then the milk whisked in gradually.
+      Layer the meat sauce, pasta and white sauce, then finish with the Parmesan.
+      Bake for 35 minutes at 180°C and wait 10 minutes before cutting.
+
+chocolate-fondant:
+  category: desserts
+  chef: louise
+  level: hard
+  duration: 25
+  servings: 4
+  color: purple
+  image: recipes/chocolate-fondant.webp
+  tags: [chocolate, vegetarian, quick]
+  published: true
+  featured: false
+  fr:
+    title: "Fondant au cœur coulant"
+    summary: "Tout se joue à une minute près. Gardez votre calme et une minuterie."
+    alt: "Fondant au chocolat au cœur coulant"
+    ingredients:
+      - [150, "g", "Chocolat noir"]
+      - [100, "g", "Beurre"]
+      - [3, null, "Œufs"]
+      - [70, "g", "Sucre"]
+      - [40, "g", "Farine"]
+    content: |-
+      Faire fondre le chocolat et le beurre.
+      Fouetter les œufs et le sucre, ajouter le chocolat, puis la farine.
+      Répartir dans quatre moules beurrés et farinés.
+      Enfourner 9 minutes à 200 °C, démouler aussitôt et servir.
+  en:
+    title: "Molten chocolate cake"
+    summary: "It all comes down to one minute. Keep calm and keep a timer."
+    alt: "Chocolate cake with a molten centre"
+    ingredients:
+      - [150, "g", "Dark chocolate"]
+      - [100, "g", "Butter"]
+      - [3, null, "Eggs"]
+      - [70, "g", "Sugar"]
+      - [40, "g", "Flour"]
+    content: |-
+      Melt the chocolate and butter.
+      Whisk the eggs and sugar, add the chocolate, then the flour.
+      Divide between four buttered and floured moulds.
+      Bake for 9 minutes at 200°C, turn out straight away and serve.
+
+pea-soup:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 25
+  servings: 4
+  color: pink
+  image: recipes/pea-soup.webp
+  tags: [spring, vegetarian, quick, gluten-free, egg-free]
+  published: true
+  featured: false
+  fr:
+    title: "Velouté de petits pois"
+    summary: "Les petits pois surgelés sont très bien. Voilà, c'est dit."
+    alt: "Velouté de petits pois et basilic"
+    ingredients:
+      - [600, "g", "Petits pois"]
+      - [1, null, "Oignon"]
+      - [60, "cl", "Bouillon de légumes"]
+      - [10, "cl", "Crème liquide"]
+      - [20, "g", "Beurre"]
+      - [4, "feuilles", "Basilic"]
+    content: |-
+      Faire fondre l'oignon dans le beurre.
+      Ajouter les petits pois et le bouillon, puis cuire 10 minutes.
+      Mixer longuement, puis passer au tamis si vous avez du monde à impressionner.
+      Ajouter la crème et le basilic.
+  en:
+    title: "Cream of pea soup"
+    summary: "Frozen peas are perfectly fine. There, we said it."
+    alt: "Cream of pea soup with basil"
+    ingredients:
+      - [600, "g", "Peas"]
+      - [1, null, "Onion"]
+      - [60, "cl", "Vegetable stock"]
+      - [10, "cl", "Single cream"]
+      - [20, "g", "Butter"]
+      - [4, "leaves", "Basil"]
+    content: |-
+      Soften the onion in the butter.
+      Add the peas and stock, then cook for 10 minutes.
+      Blend for a good while, then sieve if you have someone to impress.
+      Add the cream and basil.
+
+meatballs:
+  category: mains
+  chef: awa
+  level: easy
+  duration: 60
+  servings: 4
+  color: yellow
+  image: recipes/meatballs.webp
+  tags: [tomato]
+  published: true
+  featured: false
+  fr:
+    title: "Boulettes à la tomate"
+    summary: "Comptez cinq boulettes par personne. Puis recomptez, il en manque toujours une."
+    alt: "Boulettes de viande à la sauce tomate"
+    ingredients:
+      - [500, "g", "Bœuf haché"]
+      - [60, "g", "Chapelure"]
+      - [1, null, "Œuf"]
+      - [40, "g", "Parmesan râpé"]
+      - [800, "g", "Tomates pelées"]
+      - [1, null, "Oignon"]
+      - [3, "c. à s.", "Huile d'olive"]
+    content: |-
+      Mélanger la viande, la chapelure, l'œuf, le parmesan et du sel.
+      Former vingt boulettes et les dorer dans l'huile.
+      Les réserver, faire revenir l'oignon et ajouter les tomates.
+      Remettre les boulettes et laisser mijoter 25 minutes.
+  en:
+    title: "Meatballs in tomato sauce"
+    summary: "Allow five meatballs each. Then count again, one is always missing."
+    alt: "Meatballs in tomato sauce"
+    ingredients:
+      - [500, "g", "Minced beef"]
+      - [60, "g", "Breadcrumbs"]
+      - [1, null, "Egg"]
+      - [40, "g", "Grated Parmesan"]
+      - [800, "g", "Tinned plum tomatoes"]
+      - [1, null, "Onion"]
+      - [3, "tbsp", "Olive oil"]
+    content: |-
+      Mix the meat, breadcrumbs, egg, Parmesan and some salt.
+      Shape into twenty balls and brown them in the oil.
+      Set them aside, fry the onion and add the tomatoes.
+      Return the meatballs to the pan and simmer for 25 minutes.
+
+clafoutis:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 60
+  servings: 8
+  color: green
+  image: recipes/clafoutis.webp
+  tags: [summer, vegetarian]
+  published: true
+  featured: false
+  fr:
+    title: "Clafoutis aux cerises"
+    summary: "Avec les noyaux, dit la tradition. Le dentiste de Louise est d'accord."
+    alt: "Clafoutis aux cerises doré"
+    ingredients:
+      - [600, "g", "Cerises"]
+      - [4, null, "Œufs"]
+      - [100, "g", "Farine"]
+      - [100, "g", "Sucre"]
+      - [30, "cl", "Lait"]
+      - [30, "g", "Beurre"]
+    content: |-
+      Beurrer le plat et y ranger les cerises. Prévenir les convives si vous gardez les noyaux.
+      Fouetter les œufs et le sucre, puis ajouter la farine et le lait.
+      Verser sur les cerises.
+      Enfourner 40 minutes à 180 °C et servir tiède.
+  en:
+    title: "Cherry clafoutis"
+    summary: "Leave the stones in, says tradition. Louise's dentist agrees."
+    alt: "Golden cherry clafoutis"
+    ingredients:
+      - [600, "g", "Cherries"]
+      - [4, null, "Eggs"]
+      - [100, "g", "Flour"]
+      - [100, "g", "Sugar"]
+      - [30, "cl", "Milk"]
+      - [30, "g", "Butter"]
+    content: |-
+      Butter the dish and arrange the cherries in it. Warn your guests if you leave the stones in.
+      Whisk the eggs and sugar, then add the flour and milk.
+      Pour over the cherries.
+      Bake for 40 minutes at 180°C and serve warm.
+
+flammekueche:
+  category: mains
+  chef: paul
+  level: easy
+  duration: 60
+  servings: 4
+  color: blue
+  image: recipes/flammekueche.webp
+  tags: [egg-free]
+  published: true
+  featured: false
+  fr:
+    title: "Flammekueche"
+    summary: "Fine, croustillante, impossible à prononcer la bouche pleine."
+    alt: "Flammekueche aux lardons et oignons"
+    ingredients:
+      - [250, "g", "Farine"]
+      - [12, "cl", "Eau"]
+      - [3, "c. à s.", "Huile végétale"]
+      - [200, "g", "Crème épaisse"]
+      - [100, "g", "Fromage blanc"]
+      - [2, null, "Oignons"]
+      - [200, "g", "Lardons fumés"]
+    content: |-
+      Pétrir la farine, l'eau, l'huile et du sel, puis laisser reposer 30 minutes.
+      Étaler la pâte le plus finement possible.
+      Étaler la crème mélangée au fromage blanc, puis ajouter les oignons émincés et les lardons.
+      Cuire 10 minutes dans un four à 250 °C.
+  en:
+    title: "Flammekueche"
+    summary: "Thin, crisp and impossible to pronounce with your mouth full."
+    alt: "Flammekueche with lardons and onions"
+    ingredients:
+      - [250, "g", "Flour"]
+      - [12, "cl", "Water"]
+      - [3, "tbsp", "Vegetable oil"]
+      - [200, "g", "Crème fraîche"]
+      - [100, "g", "Fromage blanc"]
+      - [2, null, "Onions"]
+      - [200, "g", "Smoked bacon lardons"]
+    content: |-
+      Knead the flour, water, oil and some salt, then rest for 30 minutes.
+      Roll out the dough as thinly as you can.
+      Spread with the crème fraîche and fromage blanc, then add the sliced onions and lardons.
+      Bake for 10 minutes at 250°C.
+
+deviled-eggs:
+  category: starters
+  chef: awa
+  level: easy
+  duration: 25
+  servings: 4
+  color: purple
+  image: recipes/deviled-eggs.webp
+  tags: [vegetarian, quick, gluten-free]
+  published: true
+  featured: false
+  fr:
+    title: "Œufs mimosa"
+    summary: "Le retour des années quatre-vingt, sans les épaulettes."
+    alt: "Œufs mimosa et ciboulette"
+    ingredients:
+      - [6, null, "Œufs"]
+      - [4, "c. à s.", "Mayonnaise"]
+      - [1, "c. à c.", "Moutarde"]
+      - [1, "botte", "Ciboulette"]
+    content: |-
+      Cuire les œufs 10 minutes à l'eau bouillante, puis les refroidir dans l'eau glacée.
+      Les écaler, les couper en deux et retirer les jaunes.
+      Écraser les jaunes, sauf deux, avec la mayonnaise et la moutarde.
+      Garnir les blancs, râper les jaunes gardés et ajouter la ciboulette.
+  en:
+    title: "Devilled eggs"
+    summary: "The eighties are back, without the shoulder pads."
+    alt: "Devilled eggs with chives"
+    ingredients:
+      - [6, null, "Eggs"]
+      - [4, "tbsp", "Mayonnaise"]
+      - [1, "tsp", "Mustard"]
+      - [1, "bunch", "Chives"]
+    content: |-
+      Boil the eggs for 10 minutes, then cool them in iced water.
+      Peel them, cut in half and remove the yolks.
+      Mash all but two of the yolks with the mayonnaise and mustard.
+      Fill the whites, grate the reserved yolks on top and add the chives.
+
+waffles:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 45
+  servings: 6
+  color: yellow
+  image: recipes/waffles.webp
+  tags: [vegetarian]
+  published: true
+  featured: false
+  fr:
+    title: "Gaufres et crème fouettée"
+    summary: "Chaque petit carré est une piscine à crème. L'ingénierie au service du goûter."
+    alt: "Gaufres, crème fouettée et groseilles"
+    ingredients:
+      - [300, "g", "Farine"]
+      - [45, "cl", "Lait"]
+      - [3, null, "Œufs"]
+      - [100, "g", "Beurre fondu"]
+      - [40, "g", "Sucre"]
+      - [2, "c. à c.", "Levure chimique"]
+      - [20, "cl", "Crème entière froide"]
+      - [100, "g", "Groseilles"]
+    content: |-
+      Mélanger la farine, la levure et le sucre, puis les jaunes, le lait et le beurre.
+      Monter les blancs en neige et les incorporer.
+      Cuire 4 minutes dans un gaufrier bien chaud.
+      Fouetter la crème et la servir avec les groseilles.
+  en:
+    title: "Waffles with whipped cream"
+    summary: "Every little square is a swimming pool for cream. Engineering at its best."
+    alt: "Waffles with whipped cream and redcurrants"
+    ingredients:
+      - [300, "g", "Flour"]
+      - [45, "cl", "Milk"]
+      - [3, null, "Eggs"]
+      - [100, "g", "Melted butter"]
+      - [40, "g", "Sugar"]
+      - [2, "tsp", "Baking powder"]
+      - [20, "cl", "Cold whipping cream"]
+      - [100, "g", "Redcurrants"]
+    content: |-
+      Mix the flour, baking powder and sugar, then the yolks, milk and butter.
+      Whisk the egg whites until stiff and fold them in.
+      Cook for 4 minutes in a hot waffle iron.
+      Whip the cream and serve with the redcurrants.
+
+buckwheat-galette:
+  category: mains
+  chef: louise
+  level: easy
+  duration: 100
+  servings: 4
+  color: pink
+  image: recipes/buckwheat-galette.webp
+  tags: [gluten-free]
+  published: true
+  featured: false
+  fr:
+    title: "Galette complète"
+    summary: "Un repas entier dans un carré. Les coins sont pour les impatients."
+    alt: "Galette de sarrasin, œuf, jambon et fromage"
+    ingredients:
+      - [250, "g", "Farine de sarrasin"]
+      - [55, "cl", "Eau"]
+      - [5, null, "Œufs"]
+      - [4, "tranches", "Jambon"]
+      - [160, "g", "Emmental râpé"]
+      - [40, "g", "Beurre demi-sel"]
+      - [8, "g", "Gros sel"]
+    content: |-
+      Mélanger la farine, le sel, l'eau et un œuf, puis laisser reposer 1 heure.
+      Cuire la galette 2 minutes dans une grande poêle beurrée et la retourner.
+      Casser un œuf au centre, ajouter le fromage et le jambon.
+      Replier les bords et servir quand le blanc est pris.
+  en:
+    title: "Ham, cheese and egg galette"
+    summary: "A whole meal in a square. The corners are for the impatient."
+    alt: "Buckwheat galette with egg, ham and cheese"
+    ingredients:
+      - [250, "g", "Buckwheat flour"]
+      - [55, "cl", "Water"]
+      - [5, null, "Eggs"]
+      - [4, "slices", "Ham"]
+      - [160, "g", "Grated Emmental"]
+      - [40, "g", "Salted butter"]
+      - [8, "g", "Coarse salt"]
+    content: |-
+      Mix the flour, salt, water and one egg, then rest for 1 hour.
+      Cook the galette for 2 minutes in a large buttered pan, then flip it.
+      Break an egg in the middle, then add the cheese and ham.
+      Fold in the edges and serve once the white has set.
+
+bagels:
+  category: bakery
+  chef: paul
+  level: easy
+  duration: 150
+  servings: 8
+  color: blue
+  image: recipes/bagels.webp
+  tags: [vegan, vegetarian, egg-free, bread]
+  published: true
+  featured: false
+  fr:
+    title: "Bagels au sésame"
+    summary: "Ils prennent un bain avant d'aller au four. On en sort plus détendu, eux aussi."
+    alt: "Trois bagels au sésame et au pavot"
+    ingredients:
+      - [500, "g", "Farine"]
+      - [30, "cl", "Eau tiède"]
+      - [10, "g", "Levure fraîche"]
+      - [10, "g", "Sel"]
+      - [2, "c. à s.", "Sucre roux"]
+      - [3, "c. à s.", "Graines de sésame et de pavot"]
+    content: |-
+      Pétrir la farine, l'eau, la levure, le sel et la moitié du sucre 10 minutes, puis laisser lever 1 heure.
+      Former huit boules, percer le centre et agrandir le trou.
+      Laisser reposer 20 minutes.
+      Pocher 1 minute par face dans l'eau frémissante avec le reste du sucre.
+      Couvrir de graines et enfourner 20 minutes à 210 °C.
+  en:
+    title: "Sesame bagels"
+    summary: "They take a bath before going in the oven. It relaxes them, as it does us."
+    alt: "Three bagels with sesame and poppy seeds"
+    ingredients:
+      - [500, "g", "Strong bread flour"]
+      - [30, "cl", "Warm water"]
+      - [10, "g", "Fresh yeast"]
+      - [10, "g", "Salt"]
+      - [2, "tbsp", "Brown sugar"]
+      - [3, "tbsp", "Sesame and poppy seeds"]
+    content: |-
+      Knead the flour, water, yeast, salt and half the sugar for 10 minutes, then leave to rise for 1 hour.
+      Shape into eight balls, poke a hole through the middle and widen it.
+      Rest for 20 minutes.
+      Poach for 1 minute on each side in simmering water with the remaining sugar.
+      Cover with seeds and bake for 20 minutes at 210°C.
+
+gingerbread:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 75
+  servings: 10
+  color: green
+  image: recipes/gingerbread.webp
+  tags: [winter, vegetarian, christmas]
+  published: true
+  featured: false
+  fr:
+    title: "Pain d'épices"
+    summary: "Il se bonifie avec le temps, lui. Attendez deux jours, si vous y arrivez."
+    alt: "Pain d'épices tranché et fleurs d'amandes"
+    ingredients:
+      - [250, "g", "Farine de seigle"]
+      - [250, "g", "Miel"]
+      - [15, "cl", "Lait"]
+      - [1, null, "Œuf"]
+      - [2, "c. à c.", "Quatre-épices"]
+      - [1, "c. à c.", "Cannelle"]
+      - [2, "c. à c.", "Levure chimique"]
+    content: |-
+      Chauffer doucement le lait et le miel.
+      Mélanger la farine, les épices et la levure, puis verser le lait au miel et l'œuf battu.
+      Verser dans un moule à cake beurré.
+      Enfourner 50 minutes à 160 °C et emballer une fois froid.
+  en:
+    title: "Spiced honey loaf"
+    summary: "It gets better with age. Wait two days, if you can."
+    alt: "Sliced spiced loaf with almond flowers"
+    ingredients:
+      - [250, "g", "Rye flour"]
+      - [250, "g", "Honey"]
+      - [15, "cl", "Milk"]
+      - [1, null, "Egg"]
+      - [2, "tsp", "Mixed spice"]
+      - [1, "tsp", "Cinnamon"]
+      - [2, "tsp", "Baking powder"]
+    content: |-
+      Gently warm the milk and honey.
+      Mix the flour, spices and baking powder, then add the honeyed milk and the beaten egg.
+      Pour into a buttered loaf tin.
+      Bake for 50 minutes at 160°C and wrap once cold.
+
+shortbread:
+  category: desserts
+  chef: louise
+  level: easy
+  duration: 70
+  servings: 24
+  color: purple
+  image: recipes/shortbread.webp
+  tags: [winter, vegetarian, christmas, butter]
+  published: true
+  featured: false
+  fr:
+    title: "Sablés étoilés"
+    summary: "Officiellement pour décorer la table. Officieusement, il n'en restera pas une branche."
+    alt: "Sablés en forme d'étoile, glaçage et perles"
+    ingredients:
+      - [300, "g", "Farine"]
+      - [150, "g", "Beurre mou"]
+      - [120, "g", "Sucre"]
+      - [1, null, "Œuf"]
+      - [100, "g", "Sucre glace"]
+      - [1, "c. à s.", "Jus de citron"]
+    content: |-
+      Mélanger le beurre et le sucre, puis ajouter l'œuf et la farine.
+      Laisser 30 minutes au frais.
+      Étaler sur 5 mm et découper des étoiles.
+      Enfourner 10 minutes à 180 °C.
+      Mélanger le sucre glace et le citron, puis glacer les sablés froids.
+  en:
+    title: "Star biscuits"
+    summary: "Officially, they decorate the table. Unofficially, not one point will be left."
+    alt: "Star-shaped biscuits with icing and sprinkles"
+    ingredients:
+      - [300, "g", "Flour"]
+      - [150, "g", "Soft butter"]
+      - [120, "g", "Sugar"]
+      - [1, null, "Egg"]
+      - [100, "g", "Icing sugar"]
+      - [1, "tbsp", "Lemon juice"]
+    content: |-
+      Mix the butter and sugar, then add the egg and flour.
+      Chill for 30 minutes.
+      Roll out to 5 mm and cut out stars.
+      Bake for 10 minutes at 180°C.
+      Mix the icing sugar and lemon juice, then ice the cooled biscuits.
+
+yule-log:
+  category: desserts
+  chef: louise
+  level: hard
+  duration: 180
+  servings: 10
+  color: pink
+  image: recipes/yule-log.webp
+  tags: [winter, vegetarian, chocolate, christmas]
+  published: true
+  featured: false
+  fr:
+    title: "Bûche de Noël"
+    summary: "Si elle se fend, ajoutez des copeaux. C'est de l'écorce, personne ne dira rien."
+    alt: "Bûche de Noël au chocolat"
+    ingredients:
+      - [4, null, "Œufs"]
+      - [120, "g", "Sucre"]
+      - [100, "g", "Farine"]
+      - [20, "g", "Cacao"]
+      - [300, "g", "Chocolat noir"]
+      - [35, "cl", "Crème entière"]
+      - [30, "g", "Beurre"]
+    content: |-
+      Fouetter les œufs et le sucre 8 minutes, puis incorporer la farine et le cacao tamisés.
+      Étaler sur une plaque et cuire 10 minutes à 190 °C.
+      Rouler le biscuit encore chaud dans un torchon humide et laisser refroidir.
+      Verser la crème chaude sur le chocolat, ajouter le beurre, laisser refroidir puis fouetter.
+      Garnir, rouler, couvrir de ganache et strier à la fourchette.
+      Garder 2 heures au frais avant de servir.
+  en:
+    title: "Yule log"
+    summary: "If it cracks, add chocolate shavings. It is bark, nobody will say a word."
+    alt: "Chocolate Yule log"
+    ingredients:
+      - [4, null, "Eggs"]
+      - [120, "g", "Sugar"]
+      - [100, "g", "Flour"]
+      - [20, "g", "Cocoa powder"]
+      - [300, "g", "Dark chocolate"]
+      - [35, "cl", "Double cream"]
+      - [30, "g", "Butter"]
+    content: |-
+      Whisk the eggs and sugar for 8 minutes, then fold in the sifted flour and cocoa.
+      Spread on a tray and bake for 10 minutes at 190°C.
+      Roll up the warm sponge in a damp tea towel and leave to cool.
+      Pour the hot cream over the chocolate, add the butter, leave to cool, then whisk.
+      Fill, roll, cover with ganache and score with a fork.
+      Chill for 2 hours before serving.

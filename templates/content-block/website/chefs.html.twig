@@ -1,0 +1,44 @@
+{# The chefs: in short on tiles, or in detail with their recipes and their next session #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% if 'full' == (values.view.value ?? null) %}
+  <div class="chefs"{% if anchor %} id="{{ anchor }}"{% endif %}>
+    {{ site.title(values.title.text ?? '', 'h2', 'title-section') }}
+    {% for row in data.chefs %}
+      {% set chef = row.chef %}
+      <section class="chef color-{{ chef.color.value }}">
+        <div class="portrait portrait-circle">{{ site.image(chef, 'website.chefs.portrait'|trans({'%name%': chef.name}, 'austral'), '42rem', loop.first) }}</div>
+        <div class="chef-text">
+          {{ site.title(chef.name, 'h2', 'title-chef') }}
+          {{ site.paragraphs(chef.biography) }}
+          <dl>
+            {% if row.recipes %}
+              <div>
+                <dt>{{ 'website.chefs.recipes'|trans({}, 'austral') }}</dt>
+                <dd>{% for recipe in row.recipes|slice(0, 4) %}<a href="{{ austral_path(recipe) }}">{{ recipe.title }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}</dd>
+              </div>
+            {% endif %}
+            {% if row.session %}
+              <div>
+                <dt>{{ 'website.chefs.session'|trans({}, 'austral') }}</dt>
+                <dd><a href="{{ austral_path(row.session.workshop) }}">{{ row.session.workshop }}, {{ row.session.startAt|website_date('weekday_day') }}</a></dd>
+              </div>
+            {% endif %}
+          </dl>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="section chefs-short"{% if anchor %} id="{{ anchor }}"{% endif %}>
+    <header class="section-heading">{{ site.title(values.title.text ?? '', 'h2', 'title-section') }}</header>
+    <ul>
+      {% for row in data.chefs %}
+        <li>
+          <div class="portrait color-{{ row.chef.color.value }}">{{ site.image(row.chef, '', '32rem') }}</div>
+          <h3>{{ row.chef }}</h3>
+          <p>{{ row.chef.short }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

@@ -28,6 +28,8 @@ return [
     Austral\ActivityBundle\AustralActivityBundle::class => ['all' => true],
     Austral\ApiBundle\AustralApiBundle::class => ['all' => true],
     Austral\GraphicItemsBundle\AustralGraphicItemsBundle::class => ['all' => true],
+    Symfony\Bundle\MercureBundle\MercureBundle::class => ['all' => true],
+    Austral\NotifyBundle\AustralNotifyBundle::class => ['all' => true],
     Austral\TrashBundle\AustralTrashBundle::class => ['all' => true],
     Austral\SeoBundle\AustralSeoBundle::class => ['all' => true],
     Austral\ContentBlockBundle\AustralContentBlockBundle::class => ['all' => true],

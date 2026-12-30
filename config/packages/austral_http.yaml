@@ -1,12 +1,12 @@
 austral_http:
     # Language of the pages without language: framework.default_locale when not set
-    # default_language: en
-    languages:          [ en ]
+    default_language:   fr
+    languages:          [ fr, en ]
     env:
         # Environment of this site: with "prod", robots.txt (seo-bundle) lets the search engines index it.
         # Set AUSTRAL_HTTP_ENV to another value on every other site (preprod, local...).
         current:        '%env(AUSTRAL_HTTP_ENV)%'
-        list:           [ prod ]    # environments proposed for a domain (domain-bundle)
+        list:           [ prod, preprod, local ]    # environments proposed for a domain (domain-bundle)
     compression_gzip:               # pages of the administration and of the website
         default:        true
         # admin:        true        # pages of the administration, default when not set
@@ -22,10 +22,9 @@ austral_http:
         # admin:
         #     directives:
         #         img-src:  [ "'self'", "data:", "blob:" ]
-        # website:
-        #     report_only:  false
-        #     directives:
-        #         script-src: [ "'self'", "'nonce'", "https://www.googletagmanager.com" ]
+        # The pages of the site have no inline style nor script without nonce
+        website:
+            report_only:    false
 
     # Security headers by context (header: value, ~ removes a default header)
     # security_headers:
@@ -36,3 +35,7 @@ austral_http:
 
     content_security_policy_report:
         log_level:          warning # channel austral_csp: keep it out of the alert handlers
+
+    # The file that closes the whole site (austral:http:close), in the folder shared by the php containers
+    maintenance:
+        closed_file:        '%kernel.share_dir%/austral-closed.json'

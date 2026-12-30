@@ -1,6 +1,6 @@
 austral_email:
-    # Sends with Messenger when a worker "messenger:consume" runs (seen by its heartbeat, austral_tools.status), at once otherwise
-    async:              true
+    # At once, without Messenger: the demo has no worker, and sends no email
+    async:              false
     # An unknown template is created disabled when an email is sent (needs defaults.from)
     create_not_exist:   true
     history:

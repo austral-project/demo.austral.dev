@@ -1,0 +1,13 @@
+{# A booking just made: booking #}
+{% import 'website/macro/macro.html.twig' as site %}
+<div class="booking-done">
+  <twig:Austral:Status status="{{ {pending: 'warning', confirmed: 'success', cancelled: 'error'}[booking.status.value] }}" value="{{ booking.status.label|trans({}, 'austral') }}"/>
+  {{ site.title('website.booking.done'|trans({'%firstname%': booking.firstname}, 'austral'), 'h2', 'title-panel') }}
+  <p>
+    {{ 'website.booking.summary'|trans({'%seats%': 'website.workshop.seats'|trans({'%count%': booking.seats}, 'austral'), '%date%': booking.session.startAt|website_date('full')}, 'austral') }}
+    {{ 'website.booking.reference'|trans({}, 'austral') }} <strong>{{ booking.reference }}</strong>.
+  </p>
+  <p>{{ 'website.booking.confirm'|trans({}, 'austral') }}</p>
+  <twig:Austral:Button href="{{ path('austral_admin.module.workshops.bookings.list') }}" size="lg" full="{{ true }}" isInternal="{{ false }}" entitled="{{ 'website.booking.link'|trans({}, 'austral') }}"/>
+  <a class="booking-again" href="{{ austral_path(currentPage) }}">{{ 'website.booking.again'|trans({}, 'austral') }}</a>
+</div>

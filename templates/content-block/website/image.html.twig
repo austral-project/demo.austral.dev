@@ -1,0 +1,8 @@
+{# An image on a color, with its caption #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% if values.image %}
+  <figure class="picture"{% if anchor %} id="{{ anchor }}"{% endif %}>
+    <div class="color-{{ values.color.value ?? 'none' }}">{{ site.block_image(values.image, '(max-width: 64rem) 100vw, 60rem') }}</div>
+    {% if values.caption %}<figcaption>{{ values.caption }}</figcaption>{% endif %}
+  </figure>
+{% endif %}

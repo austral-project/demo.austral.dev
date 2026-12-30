@@ -1,0 +1,27 @@
+{# Opening of the homepage: a recipe of the house on the shapes of the logo #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set recipe = austral_content_block_object(values.recipe) %}
+<section class="hero"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="hero-text">
+    {{ site.title(values.title.text ?? '', 'h1', 'title-hero') }}
+    <p class="text-lead">{{ values.text }}</p>
+    <div class="buttons">
+      {{ site.link(values.primary, 'solid', 'lg') }}
+      {{ site.link(values.secondary, 'outline', 'lg') }}
+    </div>
+  </div>
+  {% if recipe %}
+    <div class="hero-visual">
+      <span class="shape hero-shape-long color-{{ recipe.color.value }}" aria-hidden="true"></span>
+      <span class="shape hero-shape-short color-green" aria-hidden="true"></span>
+      {{ site.image(recipe, recipe.imageAlt, '(max-width: 64rem) 90vw, 45vw', true) }}
+      <a class="hero-recipe" href="{{ austral_path(recipe) }}">
+        <strong>{{ recipe.title }}</strong>
+        <span>
+          {{- include('website/recipe-meta/recipe-meta.html.twig', {parts: ['level', 'duration']}) -}}
+          , {{ 'website.recipe.for'|trans({'%count%': recipe.servings}, 'austral') }}
+        </span>
+      </a>
+    </div>
+  {% endif %}
+</section>

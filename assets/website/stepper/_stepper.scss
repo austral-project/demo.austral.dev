@@ -1,0 +1,48 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// A number between two buttons (servings, seats)
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-md);
+  background: var(--neutral-light);
+}
+
+.stepper-button {
+  flex: none;
+  width: 4.8rem;
+  height: 4.8rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-2-10);
+  cursor: pointer;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1;
+
+  &:hover {
+    background: var(--color-2-100);
+  }
+}
+
+.stepper-value {
+  flex: 1;
+  min-width: 0;
+  min-height: 4.8rem;
+  border: 0;
+  background: none;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 4.8rem;
+  text-align: center;
+}

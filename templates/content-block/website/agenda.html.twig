@@ -1,0 +1,36 @@
+{# The sessions to come, by month #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set months = {} %}
+{% for session in data.sessions %}
+  {% set month = session.startAt|date('Y-m') %}
+  {% set months = months|merge({(month): (months[month] ?? [])|merge([session])}) %}
+{% endfor %}
+<section class="agenda"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {% for sessions in months %}
+    <div class="agenda-month">
+      {{ site.title((sessions|first).startAt|website_date('month', true), 'h2', 'title-month') }}
+      <ul>
+        {% for session in sessions %}
+          <li>
+            <div class="session-date">
+              <strong>{{ session.startAt|date('j') }}</strong>
+              <span>{{ session.startAt|website_date('weekday') }}</span>
+            </div>
+            <div class="session-text">
+              <h3>{{ session.workshop }}</h3>
+              <span>
+                {{- 'website.workshop.hours'|trans({'%start%': session.startAt|website_date('time'), '%end%': session.endAt|website_date('time')}, 'austral') -}}
+                {%- if session.workshop.publishedChef %}, {{ 'website.workshop.with'|trans({'%name%': session.workshop.publishedChef.name}, 'austral') }}{% endif -%}
+              </span>
+            </div>
+            {{ site.seats(session) }}
+            <span class="session-price">{{ site.price(session.workshop.price) }}</span>
+            {{ site.session_link(session) }}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% else %}
+    <p class="text-lead">{{ values.empty }}</p>
+  {% endfor %}
+</section>

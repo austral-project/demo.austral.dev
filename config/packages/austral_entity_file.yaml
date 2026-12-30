@@ -1,12 +1,13 @@
 # Every option has a default value in the bundle: uncomment what the project changes
-# austral_entity_file:
-    # Command that compresses the uploaded images (no compression when not set), and its options by tool
-    # compression:
-    #     command: ''
-    #     options:
-    #         webp:       { quality: 70 }
-    #         mozjpeg:    { quality: 70 }
-    #         oxipng:     { level: 1 }
+austral_entity_file:
+    # Service that compresses the uploaded images and creates their WebP version (image australproject/image-optimizer:sharp),
+    # e.g. api://image-optimizer:3000; no compression and no WebP version when the variable is empty
+    compression:
+        command:        '%env(default::AUSTRAL_IMAGE_OPTIMIZER)%'
+        options:
+            webp:       { quality: 70 }
+            mozjpeg:    { quality: 70 }
+            oxipng:     { level: 1 }
 
     # Croppers of the images, merged with the default ones (desktop, tablet, mobile)
     # cropper:
@@ -23,11 +24,35 @@
     # 100M, images, PDF, EPS, ZIP, RAR and application/octet-stream). A list of mimeTypes replaces the default list.
     # upload_max_filesize and post_max_size of PHP still apply. The configuration page of the admin
     # (/austral-admin/status-configuration) warns about a rule without size.max or that accepts every MIME type.
-    # uploads:
-    #     default_image:
-    #         size:       { max: '5M' }
-    #     default_file:
-    #         mimeTypes:  [ application/pdf, application/zip, text/plain ]
+    uploads:
+        default_image:
+            size:       { max: '2M' }
+            mimeTypes:  [ image/jpeg, image/png, image/webp ]
+        default_file:
+            size:       { max: '5M' }
+            mimeTypes:  [ application/pdf ]
+        # Rules of the bundles, larger or open to SVG by default. The pictos of the libraries are not uploaded: they stay in SVG
+        content_block_file:
+            size:       { max: '5M' }
+            mimeTypes:  [ application/pdf ]
+        page_image:
+            size:       { max: '2M' }
+            mimeTypes:  [ image/jpeg, image/png, image/webp ]
+        social_image:
+            size:       { max: '2M' }
+            mimeTypes:  [ image/jpeg, image/png, image/webp ]
+        avatar:
+            size:       { max: '2M' }
+            mimeTypes:  [ image/jpeg, image/png, image/webp ]
+        editor_component:
+            size:       { max: '2M' }
+            mimeTypes:  [ image/jpeg, image/png, image/webp ]
+        graphic_items_picto:
+            size:       { max: '2M' }
+            mimeTypes:  [ image/jpeg, image/png, image/webp ]
+        social_network_picto:
+            size:       { max: '2M' }
+            mimeTypes:  [ image/jpeg, image/png, image/webp ]
     #     # A rule can store its files in the private folder: they are then served only after a vote
     #     # (AUSTRAL_FILE_ACCESS); #[UploadParameters(visibility: 'private')] on a field wins over the rule.
     #     invoice:

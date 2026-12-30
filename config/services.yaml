@@ -7,6 +7,17 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Contents created by app:install, and their images
+    app.content_directory: '%kernel.project_dir%/content'
+    app.image_directory: '%kernel.project_dir%/assets/content'
+    # Account shared by the visitors of the back office, created by app:install and shown on the login page: public, never a real
+    # password. Its rights: App\Demo\DemoAccountInstaller
+    app.demo_account:
+        username: demo
+        email: demo@example.com
+        password: austral-demo
+        firstname: Camille
+        lastname: Martin
 
 services:
     # default configuration for services in *this* file
@@ -21,3 +32,8 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    parameters:
+        app.content_directory: '%kernel.project_dir%/tests/Fixtures/content'
+        app.image_directory: '%kernel.project_dir%/tests/Fixtures/images'

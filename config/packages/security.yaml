@@ -18,12 +18,21 @@ security:
         default_target_path: austral_admin_index
         use_referer: true
         enable_csrf: true
-      # Login with a passkey, with "austral_admin.security.passkey: true" and the table austral_security_passkey
-      # passkey:
-      #   login_path: austral_admin_security_login
-      #   check_path: austral_admin_security_passkey_check
-      #   default_target_path: austral_admin_index
-      #   use_referer: true
+      # Second step of the login, for the accounts that have enabled it
+      two_factor:
+        auth_form_path: austral_admin_security_two_factor
+        check_path: austral_admin_security_two_factor_check
+        default_target_path: austral_admin_index
+        enable_csrf: true
+      # Login with a passkey, and login of a computer with the passkey of a phone
+      passkey:
+        login_path: austral_admin_security_login
+        check_path: austral_admin_security_passkey_check
+        default_target_path: austral_admin_index
+      passkey_phone:
+        login_path: austral_admin_security_login
+        check_path: austral_admin_security_phone_login_check
+        default_target_path: austral_admin_index
       # 5 failed logins in 15 minutes block the account and the IP address for a while (symfony/rate-limiter)
       login_throttling:
         max_attempts: 5
@@ -45,8 +54,15 @@ security:
       lazy: true
       provider: austral_security_user
 
+    # The site knows the person connected to the back office: the pages not published, the quick edit
+    website:
+      context: austral_admin
+      lazy: true
+      provider: austral_security_user
+
   # The first matching rule is used
   access_control:
+    - { path: '^%austral_admin.path%/login/2fa', roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
     - { path: '^%austral_admin.path%/(login|logout|password)', roles: PUBLIC_ACCESS }
     - { path: '^%austral_admin.path%', roles: ROLE_ADMIN_ACCESS }
 

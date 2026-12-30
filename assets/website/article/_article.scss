@@ -1,0 +1,182 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.article-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+  padding: clamp(4rem, 6vw, 8.8rem) var(--page-margin) 0;
+  text-align: center;
+
+  .title-area {
+    --title-align: center;
+
+    align-items: center;
+    max-width: 104rem;
+  }
+
+  p {
+    max-width: 62rem;
+    color: var(--base-500);
+    font-size: 2rem;
+  }
+}
+
+.article-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(4rem, 5vw, 7.2rem);
+  padding: 4.8rem 2rem;
+  overflow: clip;
+
+  .shape {
+    top: -50%;
+    left: 58%;
+    width: 24rem;
+    height: 210%;
+    background: color-mix(in srgb, var(--neutral-light) 55%, transparent);
+  }
+
+  img {
+    position: relative;
+    width: min(100%, 60rem);
+  }
+}
+
+.article-content {
+  padding: clamp(5.6rem, 7vw, 10.4rem) var(--page-margin) var(--section-margin);
+
+  .content-block-area > * {
+    max-width: 104rem;
+    margin: clamp(5.6rem, 6vw, 8.8rem) auto 0;
+    padding: 0;
+  }
+
+  .content-block-area > :first-child {
+    margin-top: 0;
+  }
+
+  .tiles li {
+    padding: 3.6rem;
+  }
+
+  .tiles h3 {
+    margin-bottom: 1rem;
+    font-size: 2.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .tiles p {
+    font-size: 1.7rem;
+    line-height: 1.7;
+  }
+
+  // The first words of an article are larger
+  .prose:first-child p:first-child {
+    color: var(--neutral-dark);
+    font-size: 2.1rem;
+    line-height: 1.7;
+  }
+
+  .prose + .prose {
+    margin-top: 5.6rem;
+  }
+}
+
+.prose {
+  padding: 0 var(--page-margin) var(--section-margin);
+
+  .article-content .content-block-area > & {
+    max-width: 68rem;
+  }
+
+  .title-area {
+    margin-bottom: 1.6rem;
+  }
+
+  .text-area p {
+    padding: 0;
+    color: var(--base-700);
+    font-size: 1.8rem;
+    line-height: 1.8;
+
+    + p {
+      margin-top: 2.4rem;
+    }
+  }
+}
+
+.quote {
+  --avatar-width: 6.4rem;
+
+  padding: 0 var(--page-margin) var(--section-margin);
+
+  blockquote {
+    font-size: clamp(3rem, 4.2vw, 5.8rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin-top: 2.8rem;
+    font-size: 1.7rem;
+  }
+}
+
+.picture {
+  padding: 0 var(--page-margin) var(--section-margin);
+
+  > div {
+    display: flex;
+    justify-content: center;
+    padding: 4.8rem 2rem;
+  }
+
+  img {
+    width: min(100%, 60rem);
+  }
+
+  figcaption {
+    margin-top: 1.2rem;
+    color: var(--base-500);
+    font-size: 1.5rem;
+  }
+}
+
+.invitation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4rem 4.8rem;
+  margin: 0 var(--page-margin) var(--section-margin);
+
+  .article-content .content-block-area > & {
+    padding: 3.2rem 0;
+    border-block: 1px solid var(--neutral-dark);
+  }
+
+  > div {
+    flex: 1 1 38rem;
+    min-width: 0;
+  }
+
+  p {
+    margin-top: 0.6rem;
+    color: var(--base-500);
+    font-size: 1.7rem;
+  }
+}

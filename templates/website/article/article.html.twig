@@ -1,0 +1,17 @@
+{# Page of an article: its opening, then its content blocks #}
+{% extends 'website/layout.html.twig' %}
+{% import 'website/macro/macro.html.twig' as site %}
+
+{% block content %}
+  <article class="article">
+    <header class="article-heading">
+      {{ site.title(currentPage.title, 'h1', 'title-article') }}
+      <p>{{ currentPage.summary }}</p>
+    </header>
+    <div class="article-visual color-{{ currentPage.color.value }}">
+      <span class="shape" aria-hidden="true"></span>
+      {{ site.image(currentPage, currentPage.imageAlt, '(max-width: 64rem) 100vw, 60rem', true) }}
+    </div>
+    <div class="article-content">{{ austral_content_block(currentPage) }}</div>
+  </article>
+{% endblock %}

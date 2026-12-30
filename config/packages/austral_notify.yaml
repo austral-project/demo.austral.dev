@@ -1,0 +1,16 @@
+austral_notify:
+    # At once, without Messenger: the demo has no worker
+    async:              false
+    mercure:
+        # Real time of the administration, off without a hub (MERCURE_ENABLED)
+        enabled:        '%env(bool:MERCURE_ENABLED)%'
+        # Domain of the topics (https://<domain>/<topic>), null: the host of the request (framework.trusted_hosts is set)
+        domain:         ~
+        # HTTP contexts with Mercure: admin, website
+        contexts:       [ admin ]
+        # The hub has the "subscriptions" directive: the users on the same form are shown in the admin. The visitors share one
+        # account: App\EventListener\DemoVisitorListener tells them apart
+        subscriptions:  true
+    deployment:
+        # Cache pool (PSR-6) of the state of a deployment
+        cache_pool:     cache.app

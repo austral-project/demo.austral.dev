@@ -1,0 +1,6 @@
+{# A title and a formatted text #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="prose"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {{ site.title(values.title.text ?? '', 'h2', 'title-month') }}
+  <twig:Austral:Text size="md" wysiwyg="{{ true }}" value="{{ values.text|austral_content_block_wysiwyg }}"/>
+</section>

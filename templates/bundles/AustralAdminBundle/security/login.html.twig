@@ -1,0 +1,7 @@
+{# Login of the back office, after the public account of the demo #}
+{% extends '@!AustralAdmin/security/login.html.twig' %}
+
+{% block security_content %}
+  {{ include('admin/demo/login.html.twig') }}
+  {{ parent() }}
+{% endblock %}

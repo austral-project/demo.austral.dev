@@ -1,4 +1,6 @@
 austral_content_block:
+    preview:
+        entries: [ website ]
     # Render channels, by name: format html (Twig templates of the components) or json (serialised value objects).
     # The channel "web" is always there. A component is offered on a channel only if it has a template for it.
     # channels:

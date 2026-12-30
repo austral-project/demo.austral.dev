@@ -1,0 +1,10 @@
+{# Call to action, in white on black #}
+{% import 'website/macro/macro.html.twig' as site %}
+<section class="action"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <span class="shape" aria-hidden="true"></span>
+  <div class="action-content">
+    {{ site.title(values.title.text ?? '', 'h2', 'title-section') }}
+    {% if values.text %}<p>{{ values.text }}</p>{% endif %}
+    {{ site.link(values.link, 'solid', 'lg') }}
+  </div>
+</section>

@@ -28,6 +28,6 @@ class Password extends BasePassword
 {
   public function __construct()
   {
-      parent::__construct();
+    parent::__construct();
   }
 }

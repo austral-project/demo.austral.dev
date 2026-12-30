@@ -1,0 +1,81 @@
+{# Page of a recipe #}
+{% extends 'website/layout.html.twig' %}
+{% import 'website/macro/macro.html.twig' as site %}
+
+{% block content %}
+  {% set servings = currentPage.servings %}
+  <article>
+    <header class="recipe-opening color-{{ currentPage.color.value }}">
+      <div class="recipe-opening-text">
+        <nav class="breadcrumb" aria-label="{{ 'website.breadcrumb'|trans({}, 'austral') }}">
+          <a href="{{ austral_path(pageParent) }}">{{ pageParent.name }}</a>
+          {% if currentPage.category %}
+            <span aria-hidden="true">/</span>
+            <span>{{ currentPage.category }}</span>
+          {% endif %}
+        </nav>
+        <div>
+          {{ site.title(currentPage.title, 'h1', 'title-recipe') }}
+          <p class="text-lead">{{ currentPage.summary }}</p>
+        </div>
+        <dl class="recipe-facts">
+          <div><dt>{{ 'website.recipe.level'|trans({}, 'austral') }}</dt><dd>{{ site.level(currentPage) }}</dd></div>
+          {% if currentPage.duration %}<div><dt>{{ 'website.recipe.duration'|trans({}, 'austral') }}</dt><dd>{{ currentPage.duration|website_duration }}</dd></div>{% endif %}
+          {% if currentPage.publishedChef %}<div><dt>{{ 'website.recipe.by'|trans({}, 'austral') }}</dt><dd>{{ currentPage.publishedChef }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      <div class="recipe-opening-visual">{{ site.image(currentPage, currentPage.imageAlt, '(max-width: 64rem) 100vw, 45vw', true) }}</div>
+    </header>
+
+    <div class="recipe-body">
+      <section class="ingredients" data-servings="{{ servings }}">
+        {{ site.title('website.recipe.ingredients'|trans({}, 'austral'), 'h2', 'title-panel') }}
+        <div class="stepper" role="group" aria-label="{{ 'website.recipe.count'|trans({}, 'austral') }}">
+          {{ site.step('website.recipe.less'|trans({}, 'austral'), -1) }}
+          {# data-one, data-many: texts for another number of servings #}
+          <span class="stepper-value" aria-live="polite" data-servings-text data-one="{{ 'website.recipe.servings'|trans({'%count%': 1}, 'austral') }}" data-many="{{ 'website.recipe.servings'|trans({'%count%': 999}, 'austral')|replace({'999': '%count%'}) }}">{{ 'website.recipe.servings'|trans({'%count%': servings}, 'austral') }}</span>
+          {{ site.step('website.recipe.more'|trans({}, 'austral'), 1) }}
+        </div>
+        <ul>
+          {% for ingredient in currentPage.ingredients %}
+            <li>
+              <span>{{ ingredient.name }}</span>
+              <strong>
+                {%- if ingredient.amount is not null -%}
+                  <span data-quantity="{{ ingredient.amount }}" data-unit="{{ ingredient.unit }}">{{ (ingredient.amount ~ '')|replace({'.': 'website.recipe.decimal'|trans({}, 'austral')}) }}</span>
+                {%- endif -%}
+                {%- if ingredient.amount is not null and ingredient.unit %}&nbsp;{% endif -%}
+                {{- ingredient.unit -}}
+              </strong>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if currentPage|austral_entity_file_exist('document') %}
+          <twig:Austral:Button href="{{ download(currentPage, 'document') }}" theme="outline" size="md" isInternal="{{ false }}" entitled="{{ 'website.recipe.document'|trans({}, 'austral') }}"/>
+        {% endif %}
+      </section>
+      <section class="preparation">
+        {{ site.title('website.recipe.content'|trans({}, 'austral'), 'h2', 'title-part') }}
+        {{ site.paragraphs(currentPage.content) }}
+        {% if currentPage.tags|length %}
+          <ul class="tags">
+            {% for tag in currentPage.tags %}<li><twig:Austral:Tag size="lg" value="{{ tag.name }}"/></li>{% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+    </div>
+
+    {% if session %}
+      {% set workshop = session.workshop %}
+      {% set date = session.startAt|website_date('day') %}
+      <aside class="recipe-workshop color-{{ workshop.publishedChef ? workshop.publishedChef.color.value : workshop.color.value }}">
+        {% if workshop.publishedChef %}<div class="portrait">{{ site.image(workshop.publishedChef, 'website.chefs.portrait'|trans({'%name%': workshop.publishedChef.name}, 'austral'), '32rem') }}</div>{% endif %}
+        <div class="recipe-workshop-text">
+          {{ site.title(workshop.publishedChef ? 'website.recipe.workshop'|trans({'%chef%': workshop.publishedChef.name|split(' ')|first, '%date%': date}, 'austral') : 'website.recipe.workshop_without_chef'|trans({'%date%': date}, 'austral'), 'h2', 'title-part') }}
+          <p>{{ 'website.recipe.session'|trans({'%title%': workshop.title, '%date%': session.startAt|website_date('weekday_at'), '%seats%': 'website.workshop.seats_left'|trans({'%count%': session.seatsLeft}, 'austral')}, 'austral') }}</p>
+          <twig:Austral:Button href="{{ austral_path(workshop) }}" size="md" entitled="{{ 'website.recipe.link'|trans({}, 'austral') }}"/>
+        </div>
+      </aside>
+    {% endif %}
+  </article>
+{% endblock %}

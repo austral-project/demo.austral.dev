@@ -1,0 +1,43 @@
+# Chefs of the demonstration, in display order. They are all invented.
+paul:
+  name: Paul Garnier
+  color: yellow
+  image: chefs/paul.webp
+  fr:
+    short: "Boulanger. Parle à son levain, qui lui répond."
+    biography: |-
+      Paul se lève à trois heures du matin depuis vingt ans et prétend que ce n'est pas un problème. Son levain a un prénom, un anniversaire et un meilleur coin de réfrigérateur que le vôtre.
+      Il enseigne le pain comme on apprend à nager : en vous mettant les mains dedans tout de suite.
+  en:
+    short: "Baker. Talks to his sourdough starter, which answers."
+    biography: |-
+      Paul has been getting up at three in the morning for twenty years and claims it is not a problem. His starter has a name, a birthday and a better spot in the fridge than your leftovers.
+      He teaches bread the way people learn to swim: hands in, straight away.
+awa:
+  name: Awa Ndiaye
+  color: pink
+  image: chefs/awa.webp
+  fr:
+    short: "Cuisinière. Goûte tout, deux fois, par sécurité."
+    biography: |-
+      Awa a commencé par les soupes de sa grand-mère et n'a jamais vraiment arrêté. Elle ne pèse rien, goûte tout et retrouve l'épice manquante les yeux fermés.
+      Dans ses ateliers, on remue beaucoup, on parle encore plus et personne ne repart avant la dernière cuillère.
+  en:
+    short: "Cook. Tastes everything twice, just to be safe."
+    biography: |-
+      Awa started with her grandmother's soups and never really stopped. She weighs nothing, tastes everything and can name the missing spice with her eyes closed.
+      In her workshops there is a lot of stirring, even more talking, and nobody leaves before the last spoonful.
+louise:
+  name: Louise Morel
+  color: green
+  image: chefs/louise.webp
+  fr:
+    short: "Pâtissière. Pèse au gramme près, puis ajoute une noix de beurre."
+    biography: |-
+      Louise possède quatre balances et n'en croit aucune. Elle aime les tartes nettes, les minuteries bruyantes et les gens qui lèchent le plat.
+      Elle répète que la pâtisserie est une science exacte, juste avant d'ajouter une noix de beurre au jugé.
+  en:
+    short: "Pastry chef. Weighs to the gram, then adds a knob of butter."
+    biography: |-
+      Louise owns four sets of scales and trusts none of them. She likes neat tarts, loud timers and people who lick the bowl.
+      She will tell you that pastry is an exact science, just before adding a knob of butter by eye.

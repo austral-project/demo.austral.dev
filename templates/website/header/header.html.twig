@@ -1,0 +1,24 @@
+{# Header: navigation "header", languages, booking #}
+{% set page = currentPage ?? null %}
+<header class="site-header">
+  <a class="site-logo" href="{{ path('austral_website_homepage') }}">
+    {{ include('website/logo/logo.svg.twig') }}
+    <span>{{ 'website.name'|trans({}, 'austral') }}</span>
+  </a>
+  <div class="site-menu" id="site-menu">
+    {# The page of a recipe is in the section of its parent #}
+    {{ austral_navigation('header', {extra: {section: (page.isHomepage is defined ? page : pageParent ?? null).id ?? null}}) }}
+  </div>
+  <div class="site-actions">
+    <nav class="site-languages" id="site-languages" aria-label="{{ 'website.header.languages'|trans({}, 'austral') }}">
+      {% for language, path in website_languages(page) %}
+        {% if language == app.request.locale %}
+          <span aria-current="true">{{ language|upper }}</span>
+        {% else %}
+          <a href="{{ path }}" lang="{{ language }}" hreflang="{{ language }}">{{ language|upper }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <twig:Austral:Button href="{{ website_page('workshops') }}" size="md" entitled="{{ 'website.header.booking'|trans({}, 'austral') }}"/>
+  </div>
+</header>

@@ -1,0 +1,37 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.opening {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.4rem 4.8rem;
+  padding: clamp(4rem, 5vw, 6.4rem) var(--page-margin);
+
+  .text-lead {
+    margin-top: 2.4rem;
+    color: var(--base-700);
+  }
+}
+
+.opening-text {
+  flex: 1 1 46rem;
+  min-width: 0;
+}
+
+.opening-visual {
+  flex: 1 1 36rem;
+  min-width: 0;
+  max-width: 52rem;
+  margin: -3.6rem auto;
+
+  img {
+    width: 100%;
+  }
+}

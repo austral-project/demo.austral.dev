@@ -1,0 +1,162 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.recipe-opening {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.recipe-opening-text {
+  display: flex;
+  flex: 1 1 46rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4.8rem;
+  min-width: 0;
+  padding: clamp(2.8rem, 3vw, 4rem) var(--page-margin) clamp(4rem, 5vw, 7.2rem);
+
+  .text-lead {
+    max-width: 50rem;
+    margin-top: 2.8rem;
+    color: var(--base-700);
+  }
+}
+
+.recipe-opening-visual {
+  display: flex;
+  flex: 1 1 52rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 4rem;
+
+  img {
+    width: min(100%, 64rem);
+  }
+}
+
+.recipe-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4.4rem;
+
+  dt {
+    color: var(--base-600);
+    font-size: 1.4rem;
+  }
+
+  dd {
+    margin-top: 0.2rem;
+    font-size: 2rem;
+    font-weight: 600;
+  }
+}
+
+.recipe-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 5.6rem clamp(4rem, 7vw, 10.4rem);
+  padding: clamp(5.6rem, 7vw, 10.4rem) var(--page-margin);
+}
+
+.ingredients {
+  flex: 1 1 34rem;
+  min-width: 0;
+  max-width: 52rem;
+  padding: 3.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-2-10);
+
+  .stepper {
+    margin: 2rem 0 0.8rem;
+  }
+
+  .stepper-value {
+    font-size: 1.7rem;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--color-2-100);
+    font-size: 1.7rem;
+    line-height: 1.5;
+  }
+
+  li strong {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .button {
+    width: 100%;
+    margin-top: 2.4rem;
+  }
+}
+
+.preparation {
+  flex: 1.6 1 46rem;
+  min-width: 0;
+  max-width: 72rem;
+
+  .title-area {
+    margin-bottom: 2.4rem;
+  }
+
+  p {
+    font-size: 2rem;
+    line-height: 1.65;
+  }
+
+  p + p {
+    margin-top: 2.2rem;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 3.6rem;
+}
+
+.recipe-workshop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 0 var(--page-margin) var(--section-margin);
+
+  .portrait {
+    flex: 1 1 30rem;
+    min-height: 34rem;
+
+    img {
+      height: 31rem;
+    }
+  }
+}
+
+.recipe-workshop-text {
+  display: flex;
+  flex: 2 1 46rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.6rem;
+  min-width: 0;
+  padding: clamp(2.8rem, 4vw, 5.6rem);
+
+  p {
+    color: var(--base-700);
+    font-size: 1.8rem;
+  }
+}

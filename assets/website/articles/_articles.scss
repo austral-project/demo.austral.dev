@@ -1,0 +1,63 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 48rem), 1fr));
+  gap: 1.6rem;
+  padding: clamp(4rem, 5vw, 6.4rem) var(--page-margin) var(--section-margin);
+}
+
+.articles-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding: clamp(2.4rem, 3vw, 4rem);
+  overflow: clip;
+  text-decoration: none;
+
+  &:hover {
+    img {
+      scale: 1.04;
+    }
+
+    strong {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.5rem;
+    }
+  }
+}
+
+.articles-visual img {
+  width: min(100%, 38rem);
+  margin: 0 auto;
+  transition: scale 0.4s;
+}
+
+.articles-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  color: var(--base-700);
+  font-size: 1.7rem;
+
+  strong {
+    color: var(--neutral-dark);
+    font-size: clamp(2.8rem, 2.6vw, 3.6rem);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+
+.articles-meta {
+  color: var(--base-600);
+  font-size: 1.5rem;
+}

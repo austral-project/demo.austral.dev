@@ -1,0 +1,18 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.error-page {
+  padding: clamp(6.4rem, 10vw, 14.4rem) var(--page-margin) var(--section-margin);
+  background: var(--color-4-10);
+
+  .text-lead {
+    margin: 2.8rem 0 3.6rem;
+    color: var(--base-700);
+  }
+}

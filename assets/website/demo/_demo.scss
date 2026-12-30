@@ -1,0 +1,29 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 2rem;
+  padding: 0.6rem 2rem;
+  background: var(--neutral-dark);
+  color: var(--neutral-light);
+  font-size: 1.4rem;
+  line-height: 1.5;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.2rem;
+    font-weight: 600;
+    text-underline-offset: 0.4rem;
+  }
+}

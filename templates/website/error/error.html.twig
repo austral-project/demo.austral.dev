@@ -1,0 +1,10 @@
+{# Error page of the site (a page "error-404"): its title, its summary, then the ways out #}
+{% import 'website/macro/macro.html.twig' as site %}
+<div class="error-page">
+  {{ site.title(currentPage.refH1OrDefault, 'h1', 'title-page') }}
+  <p class="text-lead">{{ currentPage.summary }}</p>
+  <div class="buttons">
+    <twig:Austral:Button href="{{ path('austral_website_homepage') }}" size="lg" entitled="{{ 'website.error.homepage'|trans({}, 'austral') }}"/>
+    <twig:Austral:Button href="{{ website_page('recipes') }}" theme="outline" size="lg" entitled="{{ 'website.error.recipes'|trans({}, 'austral') }}"/>
+  </div>
+</div>

@@ -1,0 +1,191 @@
+# Pages of the site (App\Website\SiteInstaller), created by app:install, then changed in the back office. The first one is the homepage.
+# entity: the pages of its objects are under this page. blocks: components of config/website/components.yaml.
+# Links: "page", "recipe", "workshop" and "article" are keys of the files of this folder, "url" is another address.
+homepage:
+  fr:
+    name: Accueil
+    h1: Ce soir, c'est vous le chef.
+    summary: Des recettes écrites par trois chefs, et des ateliers pour les refaire à leurs côtés.
+    description: "La Table d'Austral, une maison de cuisine imaginaire : des recettes, des ateliers avec trois chefs et un magazine. Le site de démonstration d'Austral."
+    blocks:
+      - component: site-hero
+        values:
+          title: Ce soir, c'est vous le chef.
+          text: Des recettes écrites par trois chefs, et des ateliers pour les refaire à leurs côtés, les mains dans la farine.
+          primary: { label: Choisir un atelier, page: workshops }
+          secondary: { label: Voir les recettes, page: recipes }
+          recipe: apple-tart
+      - component: site-recipes
+        values:
+          title: On passe à table
+          link: { label: Toutes les recettes, page: recipes }
+          recipes: [ pumpkin-soup, mushroom-risotto, gratin-dauphinois, chocolate-mousse, yule-log ]
+      - component: site-sessions
+        values:
+          title: Une place à côté du chef
+          text: Douze personnes au plus, un tablier chacun, et on mange ce qu'on a préparé.
+          number: 4
+      - component: site-chefs
+        values:
+          title: Trois chefs, trois caractères
+          view: short
+      - component: site-feature
+        values:
+          title: Le levain, ce colocataire exigeant
+          text: Il faut le nourrir, lui parler un peu, et accepter qu'il décide de l'heure. Paul Garnier raconte dix ans de vie commune.
+          link: { label: Lire l'article, article: sourdough-flatmate }
+          image: { file: recipes/sourdough.webp, alt: Un pain au levain vu du dessus }
+          color: blue
+      - component: site-action
+        anchor: admin
+        values:
+          title: Ce site est à vous, jusqu'à la prochaine heure
+          text: "Entrez en cuisine : changez une recette, déplacez un bloc, confirmez une réservation. Tout est permis, tout revient en place."
+          link: { label: Ouvrir l'administration, url: /austral-admin/ }
+  en:
+    name: Home
+    h1: Tonight, you are the chef.
+    summary: Recipes written by three chefs, and workshops to cook them again by their side.
+    description: "La Table d'Austral, an imaginary cookery school: recipes, workshops with three chefs and a magazine. The demo site of Austral."
+    blocks:
+      - component: site-hero
+        values:
+          title: Tonight, you are the chef.
+          text: Recipes written by three chefs, and workshops to cook them again by their side, with flour up to your elbows.
+          primary: { label: Choose a workshop, page: workshops }
+          secondary: { label: See the recipes, page: recipes }
+          recipe: apple-tart
+      - component: site-recipes
+        values:
+          title: Dinner is served
+          link: { label: All the recipes, page: recipes }
+          recipes: [ pumpkin-soup, mushroom-risotto, gratin-dauphinois, chocolate-mousse, yule-log ]
+      - component: site-sessions
+        values:
+          title: A place next to the chef
+          text: Twelve people at most, an apron each, and we eat what we have cooked.
+          number: 4
+      - component: site-chefs
+        values:
+          title: Three chefs, three characters
+          view: short
+      - component: site-feature
+        values:
+          title: Sourdough starter, the demanding flatmate
+          text: You have to feed it, talk to it a little, and accept that it decides what time it is. Paul Garnier looks back on ten years of living together.
+          link: { label: Read the article, article: sourdough-flatmate }
+          image: { file: recipes/sourdough.webp, alt: A sourdough loaf seen from above }
+          color: blue
+      - component: site-action
+        anchor: admin
+        values:
+          title: This site is yours, until the next hour
+          text: "Step into the kitchen: change a recipe, move a block, confirm a booking. Everything is allowed, everything goes back into place."
+          link: { label: Open the back office, url: /austral-admin/ }
+
+recipes:
+  entity: App\Entity\Recipe
+  fr:
+    name: Recettes
+    h1: Qu'est-ce qu'on mange ?
+    summary: Toutes les recettes de la maison, à filtrer par ingrédient, par catégorie ou par niveau.
+    blocks:
+      - component: site-recipe-list
+        values:
+          empty: Rien dans les placards avec ces filtres. Retirez-en un.
+  en:
+    name: Recipes
+    h1: What are we eating?
+    summary: Every recipe of the house, to filter by ingredient, by category or by level.
+    blocks:
+      - component: site-recipe-list
+        values:
+          empty: Nothing in the cupboards with these filters. Take one off.
+
+workshops:
+  entity: App\Entity\Workshop
+  fr:
+    name: Ateliers
+    h1: Enfilez un tablier
+    summary: Trois heures en petit groupe, avec un chef qui répond à toutes les questions, même à celle sur les grumeaux.
+    blocks:
+      - component: site-opening
+        values:
+          title: Enfilez un tablier
+          text: Trois heures en petit groupe, avec un chef qui répond à toutes les questions, même à celle sur les grumeaux.
+          image: { file: workshops/dough.webp, alt: Une boule de pâte et un rouleau sur une planche farinée }
+          color: blue
+      - component: site-agenda
+        values:
+          empty: Aucune date n'est prévue pour le moment. Les couteaux sont à l'aiguisage, revenez bientôt.
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: Tout est fourni, text: "Tablier, couteaux, produits. Venez avec les cheveux attachés et l'estomac vide.", color: yellow }
+            - { title: Débutants bienvenus, text: "Savoir faire cuire des pâtes suffit. Et encore, on peut en discuter.", color: pink }
+            - { title: On repart avec, text: "La recette, une boîte bien remplie et l'odeur du beurre sur les mains.", color: green }
+  en:
+    name: Workshops
+    h1: Put on an apron
+    summary: Three hours in a small group, with a chef who answers every question, even the one about lumps.
+    blocks:
+      - component: site-opening
+        values:
+          title: Put on an apron
+          text: Three hours in a small group, with a chef who answers every question, even the one about lumps.
+          image: { file: workshops/dough.webp, alt: A ball of dough and a rolling pin on a floured board }
+          color: blue
+      - component: site-agenda
+        values:
+          empty: No date is planned for now. The knives are being sharpened, come back soon.
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: Everything is provided, text: "Apron, knives, ingredients. Come with your hair tied back and an empty stomach.", color: yellow }
+            - { title: Beginners welcome, text: "Knowing how to boil pasta is enough. And even that is open to discussion.", color: pink }
+            - { title: You go home with, text: "The recipe, a well-filled box and the smell of butter on your hands.", color: green }
+
+chefs:
+  fr:
+    name: Chefs
+    h1: Ils ont tous raté un soufflé un jour
+    summary: "Les trois chefs de la maison : leurs recettes, leurs ateliers et leurs petites manies."
+    blocks:
+      - component: site-chefs
+        values: { view: full }
+  en:
+    name: Chefs
+    h1: They have all ruined a soufflé at some point
+    summary: "The three chefs of the house: their recipes, their workshops and their little quirks."
+    blocks:
+      - component: site-chefs
+        values: { view: full }
+
+magazine:
+  entity: App\Entity\Article
+  fr:
+    name: Magazine
+    h1: À lire pendant que ça cuit
+    summary: Des histoires de levain, de beurre et de bouillon, racontées par les chefs de la maison.
+    blocks:
+      - component: site-articles
+        values:
+          empty: Le premier article est encore au four.
+  en:
+    name: Magazine
+    h1: To read while it cooks
+    summary: Stories of sourdough, butter and stock, told by the chefs of the house.
+    blocks:
+      - component: site-articles
+        values:
+          empty: The first article is still in the oven.
+
+error-404:
+  fr:
+    name: Page introuvable
+    h1: Cette page a brûlé
+    summary: Ou elle n'a jamais existé. Repartez de l'accueil, ou cherchez une recette.
+  en:
+    name: Page not found
+    h1: This page got burnt
+    summary: Or it never existed. Start again from the homepage, or look for a recipe.

@@ -14,19 +14,18 @@ austral_security:
     # Two-factor authentication: "two_factor" in the firewall of security.yaml and, for the admin,
     # austral_admin.security.two_factor (README)
     two_factor:
-        issuer:             Austral         # name of the account in the authenticator application
+        issuer:             La Table d'Austral   # name of the account in the authenticator application
         # 32 random bytes in base64: openssl rand -base64 32. Losing it resets the two-factor authentication
         encryption_key:     '%env(default::AUSTRAL_TWO_FACTOR_KEY)%'
-        # methods:          [ totp, email ] # an authenticator application or a code by email, one by user
-        # required_roles:   [ ROLE_ADMIN_ACCESS ] # these users must enable it (role hierarchy included)
-                                            # or log in with a passkey
+        methods:            [ totp ]        # an authenticator application: the demo sends no email
+        # The root accounts must enable it or add a passkey. Not ROLE_ADMIN_ACCESS: the visitors share the demo account,
+        # which changes no way to log in (App\EventListener\DemoAccountListener)
+        required_roles:     [ ROLE_ROOT ]
 
     # Login with a passkey instead of the password, without two-factor code: "passkey" in the firewall of security.yaml
     # (README). A passkey works on its host only; HTTPS is needed, except on localhost
-    # passkey:
-    #     relying_party_name:   Austral             # name of the site shown by the browser
-    #     relying_party_id:     example.com         # shares the passkeys between the subdomains: framework.trusted_hosts
-    #                                               # is then required, with the exact hosts of the application
+    passkey:
+        relying_party_name: La Table d'Austral   # name of the site shown by the browser
 
     # The login link is enabled by "login_link" in the firewall of security.yaml (and, for the admin, by
     # austral_admin.security.login_link)

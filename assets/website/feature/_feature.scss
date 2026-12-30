@@ -1,0 +1,43 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.feature {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.feature-text {
+  display: flex;
+  flex: 1 1 44rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  min-width: 0;
+  padding: clamp(3.2rem, 5vw, 7.2rem);
+
+  p {
+    color: var(--base-700);
+    font-size: 1.8rem;
+    line-height: 1.65;
+  }
+}
+
+.feature-visual {
+  display: flex;
+  flex: 1 1 44rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 3.2rem;
+
+  img {
+    width: min(100%, 52rem);
+  }
+}

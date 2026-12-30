@@ -1,0 +1,250 @@
+# Translations of the project (domain austral).
+pages:
+  names:
+    cooking: { singular: Cooking, plural: Cooking }
+    cookingRecipes: { singular: Recipe, plural: Recipes }
+    cookingCategories: { singular: Category, plural: Categories }
+    cookingTags: { singular: Tag, plural: Tags }
+    cookingChefs: { singular: Chef, plural: Chefs }
+    workshops: { singular: Workshops, plural: Workshops }
+    workshopsWorkshops: { singular: Workshop, plural: Workshops }
+    workshopsSessions: { singular: Session, plural: Sessions }
+    workshopsBookings: { singular: Booking, plural: Bookings }
+    magazine: { singular: Magazine, plural: Magazine }
+    magazineArticles: { singular: Article, plural: Articles }
+
+fields:
+  title: { entitled: Title }
+  summary: { entitled: Summary }
+  content: { entitled: Text }
+  image: { entitled: Image }
+  document: { entitled: PDF sheet }
+  category: { entitled: Category }
+  level: { entitled: Level }
+  servings: { entitled: Servings }
+  duration: { entitled: Duration (minutes) }
+  chef: { entitled: Chef }
+  tags: { entitled: Tags }
+  isFeatured: { entitled: Featured }
+  isPublished: { entitled: Published }
+  publishedAt: { entitled: Publication date }
+  quantity: { entitled: Quantity }
+  unit: { entitled: Unit }
+  color: { entitled: Color }
+  short: { entitled: Short sentence }
+  biography: { entitled: Biography }
+  price: { entitled: Price per person }
+  recipes: { entitled: Recipes }
+  workshop: { entitled: Workshop }
+  startAt:
+    entitled: Start
+    from: { entitled: From }
+    to: { entitled: To }
+  endAt: { entitled: End }
+  capacity: { entitled: Capacity }
+  seats: { entitled: Seats }
+  status: { entitled: Status }
+  session: { entitled: Session }
+  reference: { entitled: Reference }
+  firstname: { entitled: First name }
+
+fieldset:
+  recipe: Recipe
+  ingredients: Ingredients
+  presentation: Presentation
+  more: More details
+  publication: Publication
+  content: Content
+  recipes: Recipes of the workshop
+
+choices:
+  tile_color:
+    none: Grey
+    blue: Blue
+    green: Green
+    yellow: Yellow
+    pink: Pink
+    purple: Purple
+  templates:
+    default: Page of blocks
+  recipe_level:
+    easy: Easy
+    hard: Hard
+  session_status:
+    open: Open
+    cancelled: Cancelled
+  booking_status:
+    pending: Pending
+    confirmed: Confirmed
+    cancelled: Cancelled
+
+actions:
+  add_ingredient: Add an ingredient
+  status: Change the status
+
+bookings:
+  refused:
+    seats: A booking has at least one seat.
+    cancelled: This session is cancelled.
+    past: This session has already started.
+    deleted: This session no longer exists.
+    changed: Another person has just made a change. Check it, then try again.
+    full: "{0} This session is full.|{1} 1 seat is left in this session.|]1,Inf[ %count% seats are left in this session."
+    capacity: "{1} 1 seat is already taken in this session.|]1,Inf[ %count% seats are already taken in this session."
+
+sessions:
+  refused:
+    booked: "“%name%” has bookings: cancel the session instead of deleting it."
+
+# Demo account of the back office
+demo:
+  visitor: Visitor %number%
+  banner: "Public site: do not enter anything personal. Next reset at %time%."
+  homepage: "The homepage stays published on the demo site: without it, the site does not answer."
+  login:
+    title: Demo account
+    warning: "This site is public: do not enter anything personal. All the visitors share this account and see your changes."
+    reset: "Next reset at %time%."
+    submit: Enter the demo
+
+# Texts of the site
+website:
+  name: La Table d'Austral
+  skip: Skip to content
+  demo:
+    text: Demo site of Austral, reset every hour.
+    link: Try the back office
+  header:
+    booking: Book a workshop
+    languages: Languages
+  footer:
+    text: An imaginary cookery school, to show what Austral can do. Nobody is waiting for you in the kitchen.
+    credits: Made with Austral, under the MIT license.
+  breadcrumb: Breadcrumb
+  quote: "“%text%”"
+  recipe:
+    decimal: "."
+    for: "{1} for 1 person|]1,Inf[ for %count% people"
+    servings: "{1} 1 person|]1,Inf[ %count% people"
+    count: Number of people
+    more: One more person
+    less: One person fewer
+    by: By
+    level: Level
+    duration: Time
+    ingredients: Ingredients
+    content: Method
+    document: Download the PDF sheet
+    workshop: "Make it with %chef% on %date%"
+    workshop_without_chef: "Make it in a workshop on %date%"
+    session: "Workshop “%title%”, %date%. %seats%"
+    link: See the workshop
+  recipes:
+    more: See more recipes
+    search: An ingredient or a title
+    category: Category
+    categories: All
+    level: Level
+    levels: All
+    count: "{0} No recipe|{1} 1 recipe|]1,Inf[ %count% recipes"
+  chefs:
+    portrait: "Portrait of %name%"
+    recipes: Recipes
+    session: Next workshop
+  workshop:
+    all: All the workshops
+    with: "with %name%"
+    hours: "%start% to %end%"
+    content: What we will do
+    none: No date is planned for now. Come back soon.
+    book: Book
+    see: See
+    seats: "{0} Full|{1} 1 seat|]1,Inf[ %count% seats"
+    seats_left: "{0} This session is full.|{1} 1 seat left.|]1,Inf[ %count% seats left."
+    seats_rest: "{0} Full|]0,Inf[ %count% left"
+  booking:
+    title: Book
+    session: Which date?
+    seats: How many seats?
+    more: One more seat
+    less: One seat fewer
+    firstname: Your first name, or an invented one
+    price: Price per seat
+    total: Total
+    submit: Book
+    showcase:
+      text: "Bookings are made in the demo: enter it, come back to this workshop, then find your booking in the back office."
+      link: Enter the demo
+    information: "This is a demo: nothing to pay, no email sent."
+    done: "All set, %firstname%"
+    summary: "%seats%, %date%."
+    reference: Your reference is
+    confirm: "Go to the other side: the booking is waiting for your approval in the back office."
+    link: Confirm it
+    again: Make another booking
+    errors:
+      session: Choose a date.
+      seats: Write the number of seats as a whole number.
+      closed: The last session has just closed. Your booking was not saved.
+      firstname: Write a first name, real or invented.
+      firstname_length: This first name is too long.
+      limit: Too many requests in a short time. Try again in a few minutes.
+  articles:
+    by: "by %name%"
+  error:
+    homepage: Back to the homepage
+    recipes: See the recipes
+  price:
+    format: symbol_comma_dot
+    whole: symbol_integer
+  date:
+    first: "1"
+    hour: "%hour%:00"
+    hour_minute: "%hour%:%minute%"
+    formats:
+      short: "%day% %short_month%"
+      weekday: "%weekday%"
+      weekday_time: "%weekday%, %time%"
+      time: "%time%"
+      month: "%month%"
+      day: "%ordinal% %month%"
+      weekday_day: "%weekday% %ordinal% %month%"
+      weekday_at: "%weekday% at %time%"
+      full: "%weekday% %ordinal% %month%, %time%"
+      sentence: "%weekday% %ordinal% %month% at %time%"
+    weekdays: { 1: Monday, 2: Tuesday, 3: Wednesday, 4: Thursday, 5: Friday, 6: Saturday, 7: Sunday }
+    months: { 1: January, 2: February, 3: March, 4: April, 5: May, 6: June, 7: July, 8: August, 9: September, 10: October, 11: November, 12: December }
+    short_months: { 1: Jan, 2: Feb, 3: Mar, 4: Apr, 5: May, 6: June, 7: July, 8: Aug, 9: Sept, 10: Oct, 11: Nov, 12: Dec }
+  duration:
+    minutes: "%minutes% min"
+    hours: "%hours% h"
+    hours_minutes: "%hours% h %minutes%"
+
+# Contents of the site in the explorer of the API
+api:
+  resources:
+    recipes:
+      collection: Recipes
+      collection_help: "The published recipes, in the order of the site."
+      item: A recipe
+      item_help: "A recipe with its ingredients and its preparation, by its id."
+      parameters: { category: Category, level: Level, search: Search }
+      parameters_help: { category: "Id of a category.", level: "easy or hard.", search: "Text in the title." }
+    articles:
+      collection: Articles
+      collection_help: "The articles of the magazine, the last one first."
+      item: An article
+      item_help: "An article with its blocks, by its id."
+    workshops:
+      collection: Workshops
+      collection_help: "The published workshops, in the order of the site."
+      item: A workshop
+      item_help: "A workshop with its recipes and its sessions to come, by its id."
+    chefs:
+      collection: Chefs
+      collection_help: "The published chefs."
+      item: A chef
+      item_help: "A chef with his biography, by his id."
+    categories:
+      collection: Categories
+      collection_help: "The categories with published recipes."

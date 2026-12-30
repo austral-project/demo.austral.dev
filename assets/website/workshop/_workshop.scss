@@ -1,0 +1,107 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.workshop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4.8rem clamp(4rem, 6vw, 8.8rem);
+  padding: clamp(2.8rem, 3vw, 4rem) var(--page-margin) var(--section-margin);
+}
+
+.workshop-text {
+  flex: 1.6 1 52rem;
+  min-width: 0;
+
+  .title-workshop {
+    margin-top: 1.6rem;
+  }
+
+  .text-lead {
+    max-width: 60rem;
+    margin: 2.4rem 0 3.6rem;
+  }
+
+  .title-part {
+    margin: 5.6rem 0 1.6rem;
+  }
+}
+
+.workshop-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44rem;
+  padding: 2.4rem;
+  overflow: clip;
+
+  .shape {
+    top: -40%;
+    left: 56%;
+    width: 26%;
+    height: 190%;
+    background: color-mix(in srgb, var(--neutral-light) 55%, transparent);
+  }
+
+  img {
+    position: relative;
+    width: 58%;
+  }
+
+  img + img {
+    width: 44%;
+    margin-left: -8%;
+  }
+}
+
+.workshop-content p {
+  max-width: 64rem;
+  font-size: 1.8rem;
+  line-height: 1.7;
+
+  + p {
+    margin-top: 1.8rem;
+  }
+}
+
+.workshop-chef {
+  --avatar-width: 11.2rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem 2.8rem;
+  margin-top: 4.8rem;
+  padding-top: 3.2rem;
+  border-top: 1px solid var(--neutral-dark);
+
+  > div {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  p {
+    color: var(--base-500);
+  }
+
+  .workshop-chef-name {
+    color: var(--neutral-dark);
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+}
+
+@media (max-width: 40rem) {
+  .workshop-visual {
+    min-height: 30rem;
+    padding: 1.6rem;
+  }
+}

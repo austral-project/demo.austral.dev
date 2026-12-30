@@ -1,0 +1,9 @@
+{# Short texts on colored tiles #}
+<ul class="tiles"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  {% for tile in values.tiles %}
+    <li class="color-{{ tile.color.value ?? 'none' }}">
+      <h2>{{ tile.title }}</h2>
+      {% if tile.text %}<p>{{ tile.text }}</p>{% endif %}
+    </li>
+  {% endfor %}
+</ul>

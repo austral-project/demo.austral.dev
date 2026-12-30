@@ -186,6 +186,18 @@
     "austral/maker-bundle": {
         "version": "4.x-dev"
     },
+    "austral/notify-bundle": {
+        "version": "4.9999999",
+        "recipe": {
+            "repo": "github.com/austral-project/recipes",
+            "branch": "master",
+            "version": "4.0",
+            "ref": "10bf93399502c76e7bb8dbb695c512922f5434cc"
+        },
+        "files": [
+            "config/packages/austral_notify.yaml"
+        ]
+    },
     "austral/security-bundle": {
         "version": "4.9999999",
         "recipe": {
@@ -395,6 +407,18 @@
             ".editorconfig"
         ]
     },
+    "symfony/lock": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "5.2",
+            "ref": "8e937ff2b4735d110af1770f242c1107fdab4c8e"
+        },
+        "files": [
+            "config/packages/lock.yaml"
+        ]
+    },
     "symfony/mailer": {
         "version": "7.4",
         "recipe": {
@@ -416,6 +440,18 @@
             "ref": "fadbfe33303a76e25cb63401050439aa9b1a9c7f"
         }
     },
+    "symfony/mercure-bundle": {
+        "version": "0.7",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "0.6",
+            "ref": "1daa98ea877eed42f1c34fe2bf7131132f86fd1e"
+        },
+        "files": [
+            "config/packages/mercure.yaml"
+        ]
+    },
     "symfony/monolog-bundle": {
         "version": "4.1",
         "recipe": {
@@ -426,6 +462,18 @@
         },
         "files": [
             "config/packages/monolog.yaml"
+        ]
+    },
+    "symfony/notifier": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "5.0",
+            "ref": "b912054fd9639f5fad62493cc24439048c2fd045"
+        },
+        "files": [
+            "config/packages/notifier.yaml"
         ]
     },
     "symfony/property-info": {

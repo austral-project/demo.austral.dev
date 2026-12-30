@@ -1,0 +1,250 @@
+# Translations of the project (domain austral).
+pages:
+  names:
+    cooking: { singular: Cuisine, plural: Cuisine }
+    cookingRecipes: { singular: Recette, plural: Recettes }
+    cookingCategories: { singular: Catégorie, plural: Catégories }
+    cookingTags: { singular: Étiquette, plural: Étiquettes }
+    cookingChefs: { singular: Chef, plural: Chefs }
+    workshops: { singular: Ateliers, plural: Ateliers }
+    workshopsWorkshops: { singular: Atelier, plural: Ateliers }
+    workshopsSessions: { singular: Session, plural: Sessions }
+    workshopsBookings: { singular: Réservation, plural: Réservations }
+    magazine: { singular: Magazine, plural: Magazine }
+    magazineArticles: { singular: Article, plural: Articles }
+
+fields:
+  title: { entitled: Titre }
+  summary: { entitled: Résumé }
+  content: { entitled: Texte }
+  image: { entitled: Image }
+  document: { entitled: Fiche en PDF }
+  category: { entitled: Catégorie }
+  level: { entitled: Niveau }
+  servings: { entitled: Nombre de personnes }
+  duration: { entitled: Durée (minutes) }
+  chef: { entitled: Chef }
+  tags: { entitled: Étiquettes }
+  isFeatured: { entitled: À la une }
+  isPublished: { entitled: Publié }
+  publishedAt: { entitled: Date de publication }
+  quantity: { entitled: Quantité }
+  unit: { entitled: Unité }
+  color: { entitled: Couleur }
+  short: { entitled: Phrase courte }
+  biography: { entitled: Biographie }
+  price: { entitled: Prix par personne }
+  recipes: { entitled: Recettes }
+  workshop: { entitled: Atelier }
+  startAt:
+    entitled: Début
+    from: { entitled: Du }
+    to: { entitled: Au }
+  endAt: { entitled: Fin }
+  capacity: { entitled: Capacité }
+  seats: { entitled: Places }
+  status: { entitled: État }
+  session: { entitled: Session }
+  reference: { entitled: Référence }
+  firstname: { entitled: Prénom }
+
+fieldset:
+  recipe: Recette
+  ingredients: Ingrédients
+  presentation: Présentation
+  more: Plus de détails
+  publication: Publication
+  content: Contenu
+  recipes: Recettes de l'atelier
+
+choices:
+  tile_color:
+    none: Gris
+    blue: Bleu
+    green: Vert
+    yellow: Jaune
+    pink: Rose
+    purple: Violet
+  templates:
+    default: Page de blocs
+  recipe_level:
+    easy: Facile
+    hard: Difficile
+  session_status:
+    open: Ouverte
+    cancelled: Annulée
+  booking_status:
+    pending: En attente
+    confirmed: Confirmée
+    cancelled: Annulée
+
+actions:
+  add_ingredient: Ajouter un ingrédient
+  status: Changer l'état
+
+bookings:
+  refused:
+    seats: Une réservation compte au moins une place.
+    cancelled: Cette session est annulée.
+    past: Cette session a déjà commencé.
+    deleted: Cette session n'existe plus.
+    changed: Une autre personne vient de faire une modification. Vérifiez, puis recommencez.
+    full: "{0} Cette session est complète.|{1} Il reste 1 place dans cette session.|]1,Inf[ Il reste %count% places dans cette session."
+    capacity: "{1} 1 place est déjà prise dans cette session.|]1,Inf[ %count% places sont déjà prises dans cette session."
+
+sessions:
+  refused:
+    booked: "« %name% » a des réservations : annulez la session au lieu de la supprimer."
+
+# Demo account of the back office
+demo:
+  visitor: Visiteur %number%
+  banner: "Site public : ne saisissez rien de personnel. Prochaine remise à zéro à %time%."
+  homepage: "La page d'accueil reste publiée sur le site de démonstration : sans elle, le site ne répond plus."
+  login:
+    title: Compte de démonstration
+    warning: "Ce site est public : ne saisissez rien de personnel. Tous les visiteurs partagent ce compte et voient vos modifications."
+    reset: "Prochaine remise à zéro à %time%."
+    submit: Entrer dans la démonstration
+
+# Texts of the site
+website:
+  name: La Table d'Austral
+  skip: Aller au contenu
+  demo:
+    text: Site de démonstration d'Austral, remis à zéro toutes les heures.
+    link: Essayer l'administration
+  header:
+    booking: Réserver un atelier
+    languages: Langues
+  footer:
+    text: Une maison de cuisine imaginaire, pour montrer ce qu'Austral sait faire. Personne ne vous attend en cuisine.
+    credits: Fait avec Austral, sous licence MIT.
+  breadcrumb: Fil d'Ariane
+  quote: "« %text% »"
+  recipe:
+    decimal: ","
+    for: "{1} pour 1 personne|]1,Inf[ pour %count% personnes"
+    servings: "{1} 1 personne|]1,Inf[ %count% personnes"
+    count: Nombre de personnes
+    more: Une personne de plus
+    less: Une personne de moins
+    by: Par
+    level: Niveau
+    duration: Temps
+    ingredients: Ingrédients
+    content: Préparation
+    document: Télécharger la fiche PDF
+    workshop: "Faites-la avec %chef%, le %date%"
+    workshop_without_chef: "Faites-la en atelier, le %date%"
+    session: "Atelier « %title% », %date%. %seats%"
+    link: Voir l'atelier
+  recipes:
+    more: Voir plus de recettes
+    search: Un ingrédient ou un titre
+    category: Catégorie
+    categories: Toutes
+    level: Niveau
+    levels: Tous
+    count: "{0} Aucune recette|{1} 1 recette|]1,Inf[ %count% recettes"
+  chefs:
+    portrait: "Portrait de %name%"
+    recipes: Ses recettes
+    session: Prochain atelier
+  workshop:
+    all: Tous les ateliers
+    with: "avec %name%"
+    hours: "%start% à %end%"
+    content: Au programme
+    none: Aucune date n'est prévue pour le moment. Revenez bientôt.
+    book: Réserver
+    see: Voir
+    seats: "{0} Complet|{1} 1 place|]1,Inf[ %count% places"
+    seats_left: "{0} Cette session est complète.|{1} Il reste 1 place.|]1,Inf[ Il reste %count% places."
+    seats_rest: "{0} Complet|]0,Inf[ reste %count%"
+  booking:
+    title: Réserver
+    session: Quelle date ?
+    seats: Combien de places ?
+    more: Une place de plus
+    less: Une place de moins
+    firstname: Votre prénom, ou un prénom inventé
+    price: Prix par place
+    total: Total
+    submit: Réserver
+    showcase:
+      text: "Les réservations se font dans la démonstration : entrez-y, revenez sur cet atelier, puis retrouvez votre réservation dans l'administration."
+      link: Entrer dans la démonstration
+    information: "C'est une démonstration : rien à payer, aucun email envoyé."
+    done: "C'est noté, %firstname%"
+    summary: "%seats%, %date%."
+    reference: Votre référence est
+    confirm: "Passez de l'autre côté : la réservation attend votre accord dans l'administration."
+    link: La confirmer
+    again: Faire une autre réservation
+    errors:
+      session: Choisissez une date.
+      seats: Écrivez le nombre de places en chiffres, sans décimale.
+      closed: La dernière session vient de fermer. Votre réservation n'est pas enregistrée.
+      firstname: Écrivez un prénom, vrai ou inventé.
+      firstname_length: Ce prénom est trop long.
+      limit: Trop de demandes en peu de temps. Réessayez dans quelques minutes.
+  articles:
+    by: "par %name%"
+  error:
+    homepage: Revenir à l'accueil
+    recipes: Voir les recettes
+  price:
+    format: space_comma
+    whole: integer
+  date:
+    first: 1er
+    hour: "%hour% h"
+    hour_minute: "%hour% h %minute%"
+    formats:
+      short: "%day% %short_month%"
+      weekday: "%weekday%"
+      weekday_time: "%weekday%, %time%"
+      time: "%time%"
+      month: "%month%"
+      day: "%ordinal% %month%"
+      weekday_day: "%weekday% %ordinal% %month%"
+      weekday_at: "%weekday% à %time%"
+      full: "%weekday% %ordinal% %month%, %time%"
+      sentence: "%weekday% %ordinal% %month% à %time%"
+    weekdays: { 1: lundi, 2: mardi, 3: mercredi, 4: jeudi, 5: vendredi, 6: samedi, 7: dimanche }
+    months: { 1: janvier, 2: février, 3: mars, 4: avril, 5: mai, 6: juin, 7: juillet, 8: août, 9: septembre, 10: octobre, 11: novembre, 12: décembre }
+    short_months: { 1: janv., 2: févr., 3: mars, 4: avr., 5: mai, 6: juin, 7: juil., 8: août, 9: sept., 10: oct., 11: nov., 12: déc. }
+  duration:
+    minutes: "%minutes% min"
+    hours: "%hours% h"
+    hours_minutes: "%hours% h %minutes%"
+
+# Contents of the site in the explorer of the API
+api:
+  resources:
+    recipes:
+      collection: Recettes
+      collection_help: "Les recettes publiées, dans l'ordre du site."
+      item: Une recette
+      item_help: "Une recette avec ses ingrédients et sa préparation, par son identifiant."
+      parameters: { category: Catégorie, level: Niveau, search: Recherche }
+      parameters_help: { category: "Identifiant d'une catégorie.", level: "easy ou hard.", search: "Texte dans le titre." }
+    articles:
+      collection: Articles
+      collection_help: "Les articles du magazine, le plus récent en premier."
+      item: Un article
+      item_help: "Un article avec ses blocs, par son identifiant."
+    workshops:
+      collection: Ateliers
+      collection_help: "Les ateliers publiés, dans l'ordre du site."
+      item: Un atelier
+      item_help: "Un atelier avec ses recettes et ses prochaines sessions, par son identifiant."
+    chefs:
+      collection: Chefs
+      collection_help: "Les chefs publiés."
+      item: Un chef
+      item_help: "Un chef avec sa biographie, par son identifiant."
+    categories:
+      collection: Catégories
+      collection_help: "Les catégories qui ont des recettes publiées."

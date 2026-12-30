@@ -1,0 +1,158 @@
+# Sections of the pages, of the articles and of the navigations, created by "php bin/console app:install" (App\Website\ComponentInstaller).
+# Then they are changed in the back office: a component that exists is never written again.
+# name: in the first language of the back office (fr); en: English translation. owners: entities that accept it. provider: its data
+# (App\ContentBlock).
+site-hero:
+  name: Ouverture avec une recette
+  en: Opening with a recipe
+  owners: [ Page ]
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h1 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    primary: { type: button, name: Bouton principal, en: Main button }
+    secondary: { type: button, name: Second bouton, en: Second button }
+    recipe: { type: object, name: Recette, en: Recipe, options: { entityClass: Recipe } }
+
+site-opening:
+  name: Ouverture avec une image
+  en: Opening with an image
+  owners: [ Page ]
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h1 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    image: { type: image, name: Image, en: Image }
+    color: { type: choice, name: Couleur, en: Color, options: &colors { choices: { none: Gris, blue: Bleu, green: Vert, yellow: Jaune, pink: Rose, purple: Violet } } }
+
+site-recipes:
+  name: Recettes choisies
+  en: Chosen recipes
+  owners: [ Page, Article ]
+  provider: recipes
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    link: { type: button, name: Lien, en: Link }
+    recipes: { type: objects, name: "Recettes (vide : celles à la une)", en: "Recipes (empty: the featured ones)", options: { entityClass: Recipe } }
+
+site-recipe-list:
+  name: Liste des recettes
+  en: List of the recipes
+  owners: [ Page ]
+  provider: recipe-list
+  fields:
+    empty: { type: textarea, name: Texte sans résultat, en: Text without result }
+
+site-sessions:
+  name: Prochains ateliers
+  en: Next workshops
+  owners: [ Page ]
+  provider: sessions
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    number: { type: number, name: Nombre de sessions, en: Number of sessions, options: { min: 1, max: 20 } }
+
+site-agenda:
+  name: Agenda des ateliers
+  en: Calendar of the workshops
+  owners: [ Page ]
+  provider: sessions
+  fields:
+    empty: { type: textarea, name: Texte sans session, en: Text without session }
+
+site-chefs:
+  name: Chefs
+  en: Chefs
+  owners: [ Page ]
+  provider: chefs
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    view: { type: choice, name: Présentation, en: Presentation, options: { choices: { short: En bref, full: "En détail, avec recettes et atelier" } } }
+
+site-feature:
+  name: Texte et image
+  en: Text and image
+  owners: [ Page, Article ]
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Bouton, en: Button }
+    image: { type: image, name: Image, en: Image }
+    color: { type: choice, name: Couleur, en: Color, options: *colors }
+
+site-tiles:
+  name: Tuiles
+  en: Tiles
+  owners: [ Page, Article ]
+  fields:
+    tiles:
+      type: list
+      name: Tuiles
+      en: Tiles
+      fields:
+        title: { type: text, name: Titre, en: Title }
+        text: { type: textarea, name: Texte, en: Text }
+        color: { type: choice, name: Couleur, en: Color, options: *colors }
+
+site-action:
+  name: Appel à l'action
+  en: Call to action
+  owners: [ Page, Article ]
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: textarea, name: Texte, en: Text }
+    link: { type: button, name: Bouton, en: Button }
+
+site-workshop:
+  name: Invitation à un atelier
+  en: Invitation to a workshop
+  owners: [ Page, Article ]
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    workshop: { type: object, name: Atelier, en: Workshop, options: { entityClass: Workshop } }
+
+site-text:
+  name: Texte
+  en: Text
+  owners: [ Page, Article ]
+  fields:
+    title: { type: title, name: Titre, en: Title, options: { tags: [ h2 ] } }
+    text: { type: wysiwyg, name: Texte, en: Text }
+
+site-image:
+  name: Image
+  en: Image
+  owners: [ Page, Article ]
+  fields:
+    image: { type: image, name: Image, en: Image }
+    caption: { type: text, name: Légende, en: Caption }
+    color: { type: choice, name: Couleur, en: Color, options: *colors }
+
+site-quote:
+  name: Citation
+  en: Quote
+  owners: [ Page, Article ]
+  fields:
+    text: { type: textarea, name: Citation, en: Quote }
+    chef: { type: object, name: Chef, en: Chef, options: { entityClass: Chef } }
+    author: { type: text, name: Auteur, en: Author }
+    role: { type: text, name: Métier, en: Role }
+
+site-articles:
+  name: Articles du magazine
+  en: Articles of the magazine
+  owners: [ Page ]
+  provider: articles
+  fields:
+    empty: { type: textarea, name: Texte sans article, en: Text without article }
+
+site-links:
+  name: Liens d'un menu
+  en: Links of a menu
+  owners: [ Navigation ]
+  fields:
+    links:
+      type: list
+      name: Liens
+      en: Links
+      fields:
+        link: { type: button, name: Lien, en: Link }

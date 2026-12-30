@@ -1,0 +1,7 @@
+framework:
+    rate_limiter:
+        # Booking form of the site, by address
+        booking:
+            policy: sliding_window
+            limit: 10
+            interval: '15 minutes'

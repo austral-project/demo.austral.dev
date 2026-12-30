@@ -1,0 +1,62 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+.site-footer {
+  padding: 5.6rem var(--page-margin) 3.2rem;
+  background: var(--color-2-10);
+  font-size: 1.5rem;
+
+  .site-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4rem 7.2rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 4.4rem;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.4rem;
+      }
+    }
+  }
+}
+
+.site-footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3.2rem 6.4rem;
+}
+
+.site-footer-house {
+  flex: 1 1 30rem;
+  max-width: 42rem;
+  color: var(--base-600);
+  line-height: 1.7;
+
+  .site-footer-name {
+    margin-bottom: 0.8rem;
+    color: var(--neutral-dark);
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+}
+
+.site-footer-credits {
+  margin-top: 2.8rem;
+  color: var(--base-600);
+  font-size: 1.4rem;
+  line-height: 1.5;
+}

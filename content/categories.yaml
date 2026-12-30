@@ -1,0 +1,5 @@
+# Categories of the recipes, in display order.
+starters: { fr: Entrées, en: Starters }
+mains: { fr: Plats, en: Mains }
+desserts: { fr: Desserts, en: Desserts }
+bakery: { fr: Boulangerie, en: Bakery }

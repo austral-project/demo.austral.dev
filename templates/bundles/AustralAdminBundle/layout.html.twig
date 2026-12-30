@@ -1,0 +1,9 @@
+{# Layout of the back office, with the reminder of the demo above the messages #}
+{% extends '@!AustralAdmin/layout.html.twig' %}
+
+{% block flashes %}
+  {% if demo_account().current %}
+    <p class="austral-security-alert austral-security-alert--warning" role="note">{{ 'demo.banner'|trans({'%time%': demo_reset_at()|website_date('time')}, 'austral') }}</p>
+  {% endif %}
+  {{ parent() }}
+{% endblock %}

@@ -1,0 +1,33 @@
+/*!
+ * This file is part of the demo.austral.dev project.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// The texts of the site are larger than those of the administration: the same scale of the design system, other values
+:root {
+  // 1rem is 10px at least: 9px on the screens of a laptop is for the administration
+  --font-size-root-1024: 62.5%;
+
+  --fonts-font-1-lg-size: 1.6rem;
+  --fonts-font-1-md-size: 1.4rem;
+  --fonts-font-1-md-weight: var(--fonts-font-1-weight-rg);
+  --fonts-font-1-sm-size: 1.4rem;
+  --fonts-font-1-sm-weight: var(--fonts-font-1-weight-md);
+  --fonts-font-1-sm-line-height: 1.5;
+
+  // Buttons: the same texts on every screen
+  --button-lg-font-size: 1.6rem;
+  --button-lg-external-margin: 2.8rem;
+  --button-md-external-margin: 2.4rem;
+
+  // Full session and tags, readable enough on their background
+  --status-default-color: var(--base-600);
+  --tag-default-color: var(--base-600);
+
+  --page-margin: clamp(2rem, 4.4vw, 6.4rem);
+  --section-margin: clamp(7.2rem, 9vw, 12.8rem);
+}

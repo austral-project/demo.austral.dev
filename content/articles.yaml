@@ -1,0 +1,258 @@
+# Articles of the magazine (App\Website\CatalogInstaller), created by app:install, then changed in the back office.
+# days_ago: publication date from today. blocks: components of config/website/components.yaml.
+
+sourdough-flatmate:
+  color: yellow
+  image: recipes/sourdough.webp
+  days_ago: 3
+  chef: paul
+  fr:
+    title: "Le levain, ce colocataire exigeant"
+    summary: "Paul Garnier raconte dix ans de vie commune avec un bocal de farine et d'eau."
+    alt: "Pain au levain à la croûte grignée"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>Au début, on croit adopter un ingrédient. On adopte un emploi du temps. Le levain mange matin et soir, il boude quand il fait froid et il déborde quand on part en week-end.</p>
+            <p>Le principe tient en deux mots : farine, eau. Les levures sauvages font le reste, à leur rythme. Il faut une bonne semaine avant qu'elles prennent leurs marques, et un peu de courage pour jeter la moitié du bocal chaque jour.</p>
+      - component: site-text
+        values:
+          title: "Le nourrir sans y passer sa vie"
+          text: |-
+            <p>Au réfrigérateur, un repas par semaine suffit. On le sort la veille, on lui donne autant de farine que d'eau, et on attend qu'il double. S'il flotte dans un verre d'eau, il est prêt.</p>
+      - component: site-quote
+        values:
+          text: "Je ne lui donne pas d'ordres. Je lui propose une heure, il répond."
+          chef: paul
+          author: "Paul Garnier"
+          role: "Boulanger"
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "Il est en forme", text: "Il double en quelques heures, fait des bulles et sent le yaourt.", color: green }
+            - { title: "Il a faim", text: "Un liquide gris apparaît sur le dessus. Remuez, nourrissez, excusez-vous.", color: pink }
+      - component: site-workshop
+        values:
+          title: "Rencontrez le bocal en vrai"
+          workshop: sourdough
+  en:
+    title: "Sourdough starter, the demanding flatmate"
+    summary: "Paul Garnier looks back on ten years of living with a jar of flour and water."
+    alt: "Sourdough loaf with a scored crust"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>You think you are adopting an ingredient. You are adopting a timetable. A starter eats morning and evening, sulks when it is cold and overflows when you go away for the weekend.</p>
+            <p>The idea fits in two words: flour, water. Wild yeasts do the rest, at their own pace. They need a good week to settle in, and you need a little courage to throw away half the jar every day.</p>
+      - component: site-text
+        values:
+          title: "Feeding it without giving up your life"
+          text: |-
+            <p>In the fridge, one meal a week is enough. Take it out the day before, give it equal amounts of flour and water, and wait for it to double. If a spoonful floats in a glass of water, it is ready.</p>
+      - component: site-quote
+        values:
+          text: "I do not give it orders. I suggest a time, and it gets back to me."
+          chef: paul
+          author: "Paul Garnier"
+          role: "Baker"
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "It is doing well", text: "It doubles in a few hours, bubbles away and smells of yoghurt.", color: green }
+            - { title: "It is hungry", text: "A grey liquid appears on top. Stir, feed, apologise.", color: pink }
+      - component: site-workshop
+        values:
+          title: "Meet the jar in person"
+          workshop: sourdough
+
+stock-from-peelings:
+  color: green
+  image: recipes/pumpkin-soup.webp
+  days_ago: 12
+  chef: awa
+  fr:
+    title: "Vos épluchures valent mieux que ça"
+    summary: "Awa Ndiaye explique comment remplir une marmite sans vider le réfrigérateur."
+    alt: "Soupe de potiron et spirale de crème"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>Des fanes, des verts de poireau, trois queues de persil : la plupart des bouillons partent à la poubelle avant d'avoir commencé.</p>
+            <p>Awa garde une boîte au congélateur. Elle y met tout ce qui est propre et sain au fil de la semaine. Quand la boîte est pleine, c'est jour de bouillon.</p>
+      - component: site-text
+        values:
+          title: "Quarante minutes, pas plus"
+          text: |-
+            <p>On couvre d'eau froide, on ajoute un oignon coupé en deux et quelques grains de poivre, puis on laisse frémir quarante minutes. Au-delà, les légumes n'ont plus rien à dire et deviennent amers.</p>
+            <p>On filtre, on sale à la fin, et on garde trois jours au frais ou trois mois au congélateur.</p>
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "Oui, merci", text: "Carottes, poireaux, oignons, champignons, persil, céleri.", color: green }
+            - { title: "Non, sans façon", text: "Chou, brocoli, betterave : le premier embaume l'immeuble, la dernière repeint tout.", color: pink }
+      - component: site-quote
+        values:
+          text: "Une cuisine qui sent le bouillon est une cuisine où l'on revient."
+          chef: awa
+          author: "Awa Ndiaye"
+          role: "Cuisinière"
+      - component: site-recipes
+        values:
+          title: "À faire avec votre bouillon"
+          recipes: [ pumpkin-soup, pea-soup, mushroom-risotto ]
+  en:
+    title: "Your peelings deserve better"
+    summary: "Awa Ndiaye explains how to fill a pot without emptying the fridge."
+    alt: "Pumpkin soup with a swirl of cream"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>Carrot tops, leek greens, three parsley stalks: most stocks end up in the bin before they begin.</p>
+            <p>Awa keeps a box in the freezer. Anything clean and sound goes in during the week. When the box is full, it is stock day.</p>
+      - component: site-text
+        values:
+          title: "Forty minutes, no more"
+          text: |-
+            <p>Cover with cold water, add a halved onion and a few peppercorns, then simmer for forty minutes. After that, the vegetables have nothing left to say and turn bitter.</p>
+            <p>Strain, add salt at the end, and keep for three days in the fridge or three months in the freezer.</p>
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "Yes, please", text: "Carrots, leeks, onions, mushrooms, parsley, celery.", color: green }
+            - { title: "No, thank you", text: "Cabbage, broccoli, beetroot: the first scents the whole building, the last repaints everything.", color: pink }
+      - component: site-quote
+        values:
+          text: "A kitchen that smells of stock is a kitchen people come back to."
+          chef: awa
+          author: "Awa Ndiaye"
+          role: "Cook"
+      - component: site-recipes
+        values:
+          title: "Put your stock to work"
+          recipes: [ pumpkin-soup, pea-soup, mushroom-risotto ]
+
+butter-temperature:
+  color: pink
+  image: recipes/croissants.webp
+  days_ago: 24
+  chef: louise
+  fr:
+    title: "Froid, mou ou fondu : le beurre a ses humeurs"
+    summary: "Trois températures, trois résultats. Louise Morel sort le thermomètre et les gâteaux."
+    alt: "Deux croissants dorés"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>Une recette dit « beurre » et passe à la ligne suivante. C'est là que tout se joue. Le même morceau donne une pâte feuilletée ou une flaque, selon l'heure à laquelle on l'a sorti.</p>
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "Froid", text: "Il reste en morceaux dans la pâte et fait des feuilles à la cuisson. Tartes, croissants.", color: blue }
+            - { title: "Mou", text: "Il emprisonne l'air quand on le bat avec le sucre. Sablés, cookies, brioches.", color: yellow }
+            - { title: "Fondu", text: "Il rend la pâte dense et moelleuse. Crêpes, gaufres, fondants.", color: pink }
+      - component: site-text
+        values:
+          title: "Le test du doigt"
+          text: |-
+            <p>Le beurre mou garde l'empreinte sans coller au doigt. S'il brille, il est trop chaud : dix minutes au frais et on n'en parle plus.</p>
+            <p>Et si vous l'avez oublié au réfrigérateur, râpez-le. Il sera prêt avant que vous ayez trouvé le fouet.</p>
+      - component: site-quote
+        values:
+          text: "Le micro-ondes a gâché plus de sablés que tous les débutants réunis."
+          chef: louise
+          author: "Louise Morel"
+          role: "Pâtissière"
+      - component: site-workshop
+        values:
+          title: "Mettez la main à la pâte"
+          workshop: season-tarts
+  en:
+    title: "Cold, soft or melted: butter has its moods"
+    summary: "Three temperatures, three results. Louise Morel gets out the thermometer and the cakes."
+    alt: "Two golden croissants"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>A recipe says “butter” and moves on to the next line. That is where everything is decided. The same block makes flaky pastry or a puddle, depending on when you took it out.</p>
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "Cold", text: "It stays in pieces in the dough and makes layers as it bakes. Tarts, croissants.", color: blue }
+            - { title: "Soft", text: "It traps air when beaten with sugar. Biscuits, cookies, brioche.", color: yellow }
+            - { title: "Melted", text: "It makes a dense, tender batter. Crêpes, waffles, molten cakes.", color: pink }
+      - component: site-text
+        values:
+          title: "The finger test"
+          text: |-
+            <p>Soft butter keeps a fingerprint without sticking to your finger. If it shines, it is too warm: ten minutes in the fridge and we will say no more about it.</p>
+            <p>And if you forgot it in the fridge, grate it. It will be ready before you find the whisk.</p>
+      - component: site-quote
+        values:
+          text: "The microwave has ruined more biscuits than all beginners put together."
+          chef: louise
+          author: "Louise Morel"
+          role: "Pastry chef"
+      - component: site-workshop
+        values:
+          title: "Get your hands in the dough"
+          workshop: season-tarts
+
+christmas-table:
+  color: purple
+  image: recipes/yule-log.webp
+  days_ago: 38
+  chef: louise
+  fr:
+    title: "Un repas de fête sans rater la fête"
+    summary: "Presque tout se prépare la veille. Le jour même, vous avez le droit de vous asseoir."
+    alt: "Bûche de Noël au chocolat"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>Le secret d'un repas réussi n'est pas dans le four, il est dans le calendrier. Un cuisinier qui discute avec ses invités a simplement commencé deux jours plus tôt.</p>
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "L'avant-veille", text: "Le pain d'épices et les sablés. Ils seront meilleurs, et vous aussi.", color: purple }
+            - { title: "La veille", text: "La bûche et la soupe. Au frais, et on n'y touche plus.", color: blue }
+            - { title: "Le jour même", text: "Le gratin au four, les coupes sur la table et le tablier au clou.", color: green }
+      - component: site-text
+        values:
+          title: "Une seule nouveauté à la fois"
+          text: |-
+            <p>Un repas de fête n'est pas le bon moment pour apprendre trois recettes. Choisissez-en une, essayez-la la semaine d'avant et gardez vos classiques pour le reste.</p>
+      - component: site-recipes
+        values:
+          title: "Le menu de Louise"
+          recipes: [ onion-soup, gratin-dauphinois, yule-log ]
+  en:
+    title: "A festive meal without missing the party"
+    summary: "Almost everything can be made the day before. On the day itself, you are allowed to sit down."
+    alt: "Chocolate Yule log"
+    blocks:
+      - component: site-text
+        values:
+          text: |-
+            <p>The secret of a good dinner is not in the oven, it is in the calendar. A cook who chats with the guests simply started two days earlier.</p>
+      - component: site-tiles
+        values:
+          tiles:
+            - { title: "Two days before", text: "The spiced loaf and the biscuits. They will taste better, and you will feel better.", color: purple }
+            - { title: "The day before", text: "The Yule log and the soup. Into the fridge, and hands off.", color: blue }
+            - { title: "On the day", text: "Gratin in the oven, glasses on the table and apron on the hook.", color: green }
+      - component: site-text
+        values:
+          title: "One new thing at a time"
+          text: |-
+            <p>A festive meal is not the time to learn three recipes. Choose one, try it the week before and rely on your classics for the rest.</p>
+      - component: site-recipes
+        values:
+          title: "Louise's menu"
+          recipes: [ onion-soup, gratin-dauphinois, yule-log ]

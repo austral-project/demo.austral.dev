@@ -1,0 +1,60 @@
+{# Every recipe, with its filters in the address of the page: links and a search form, loaded in AJAX (module ReloadTrigger) #}
+{% import 'website/macro/macro.html.twig' as site %}
+{% set url = context.request.pathInfo ?? '' %}
+{% set criteria = data.criteria %}
+{% set reload = {refreshElements: ['#recipe-filters', '#recipe-count', '#recipe-results'], autoScroll: false}|json_encode %}
+<section class="recipe-list" data-recipe-list{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <form class="recipe-search" method="get" action="{{ url }}" role="search" data-recipe-search data-reload-trigger data-reload-trigger-options="{{ reload }}">
+    <div class="recipe-search-field">
+      <twig:Austral:Form:Row typeField="text" name="search">
+        <twig:block name="label_external"><twig:Austral:Form:Label for="recipe-search" entitled="{{ 'website.recipes.search'|trans({}, 'austral') }}"/></twig:block>
+        <twig:block name="field"><twig:Austral:Form:Fields:Input type="search" id="recipe-search" name="search" value="{{ criteria.search }}" maxlength="100" autocomplete="off" enterkeyhint="search"/></twig:block>
+      </twig:Austral:Form:Row>
+    </div>
+    <div class="recipe-filters" id="recipe-filters">
+      {% if criteria.category %}<input type="hidden" name="category" value="{{ criteria.parameters.category }}">{% endif %}
+      {% if criteria.level %}<input type="hidden" name="level" value="{{ criteria.level.value }}">{% endif %}
+      {% for name, choices in {
+        category: [{label: 'website.recipes.categories'|trans({}, 'austral'), value: null}]|merge(data.categories|map(category => {label: category ~ '', value: category})),
+        level: [{label: 'website.recipes.levels'|trans({}, 'austral'), value: null}]|merge(enum_cases('App\\Enum\\RecipeLevel')|map(level => {label: level.label|trans({}, 'austral'), value: level})),
+      } %}
+        <div role="group" aria-labelledby="recipe-filter-{{ name }}">
+          <span class="recipe-filter-label" id="recipe-filter-{{ name }}">{{ ('website.recipes.' ~ name)|trans({}, 'austral') }}</span>
+          <ul>
+            {% for choice in choices %}
+              {% set query = criteria.parameters({(name): choice.value})|url_encode %}
+              <li><a href="{{ url }}{{ query ? '?' ~ query }}" data-filter="{{ name }}-{{ loop.index }}" data-reload-trigger-options="{{ reload }}"{% if attribute(criteria, name) == choice.value %} aria-current="true"{% endif %}>{{ choice.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </form>
+  {# Outside of the elements replaced: the screen readers follow it #}
+  <div class="recipe-count" role="status"><p id="recipe-count">{{ 'website.recipes.count'|trans({'%count%': data.total}, 'austral') }}</p></div>
+  <div id="recipe-results">
+    {% if data.recipes %}
+      <ul class="recipe-cards">
+        {% for recipe in data.recipes %}
+          <li>
+            <a href="{{ austral_path(recipe) }}">
+              <span class="recipe-card-visual color-{{ recipe.color.value }}">{{ site.image(recipe, '', '(max-width: 48rem) 40vw, 33vw', loop.index <= 3) }}</span>
+              <span class="recipe-card-title">
+                <strong>{{ recipe.title }}</strong>
+                <twig:Austral:Status status="{{ {easy: 'success', hard: 'warning'}[recipe.level.value] }}" value="{{ recipe.level.label|trans({}, 'austral') }}"/>
+              </span>
+              <span class="recipe-card-meta">{{ include('website/recipe-meta/recipe-meta.html.twig', {parts: ['category', 'duration', 'servings']}) }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if data.total > data.recipes|length %}
+        <div class="recipe-more">
+          <twig:Austral:Button href="{{ url }}?{{ criteria.parameters({page: criteria.page + 1})|url_encode }}" theme="outline" size="lg" entitled="{{ 'website.recipes.more'|trans({}, 'austral') }}" data-recipe-more="{{ data.recipes|length }}" data-reload-trigger-options="{{ reload }}"/>
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="recipe-empty">{{ values.empty }}</p>
+    {% endif %}
+  </div>
+</section>
