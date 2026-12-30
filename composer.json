@@ -5,11 +5,11 @@
         "symfony",
         "cms",
         "admin",
-        "skeleton",
+        "demo",
         "project"
     ],
-    "homepage": "https://austral.dev",
-    "license": "proprietary",
+    "homepage": "https://demo.austral.dev",
+    "license": "MIT",
     "authors": [
         {
             "name": "Matthieu Beurel",
@@ -18,13 +18,13 @@
         },
         {
             "name": "Austral contributors",
-            "homepage": "https://github.com/austral-project/skeleton/graphs/contributors"
+            "homepage": "https://github.com/austral-project/demo.austral.dev/graphs/contributors"
         }
     ],
     "support": {
-        "issues": "https://github.com/austral-project/skeleton/issues",
-        "source": "https://github.com/austral-project/skeleton",
-        "docs": "https://austral.dev",
+        "issues": "https://github.com/austral-project/demo.austral.dev/issues",
+        "source": "https://github.com/austral-project/demo.austral.dev",
+        "docs": "https://doc.austral.dev",
         "security": "https://github.com/austral-project/.github/blob/master/SECURITY.md"
     },
     "require": {
