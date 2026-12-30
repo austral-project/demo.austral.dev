@@ -5,8 +5,11 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     # Its own cookie name: another site can give a PHPSESSID to all the subdomains (cookie_domain of austral.dev), which
     # would hide the one of this site: a new session for every page, and every form refused
+    # One name by copy of the site (APP_DEMO_COPY, empty in development): they do not share their sessions, and each one
+    # removes from the browser the cookie of a session that it does not know. A single request to the showcase (report of
+    # the CSP, another tab) ended the session of the workshop: QR code of the phone expired after a few seconds
     session:
-        name: austral_demo_session
+        name: 'austral_demo_session_%env(string:default::APP_DEMO_COPY)%'
 
     #esi: true
     #fragments: true

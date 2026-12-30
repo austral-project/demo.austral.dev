@@ -110,6 +110,28 @@ final class DemoCopyTest extends WebsiteTestCase
   }
 
   /**
+   * testEachCopyHasItsSession
+   * With the same cookie, the showcase would remove the session of the workshop.
+   *
+   * @return void
+   */
+  public function testEachCopyHasItsSession(): void
+  {
+    $names = [];
+    foreach ([DemoCopy::SHOWCASE, DemoCopy::WORKSHOP] as $copy)
+    {
+      $_SERVER['APP_DEMO_COPY'] = $copy;
+      $this->startClient();
+      $names[] = $this->sessionName();
+    }
+    self::assertSame(['austral_demo_session_showcase', 'austral_demo_session_workshop'], $names);
+
+    unset($_SERVER['APP_DEMO_COPY']);
+    $this->startClient();
+    self::assertSame('austral_demo_session_', $this->sessionName());
+  }
+
+  /**
    * refusedProvider
    *
    * @return iterable<string, array{string, string, string}> copy, database, message
@@ -121,6 +143,19 @@ final class DemoCopyTest extends WebsiteTestCase
     yield 'no database' => [DemoCopy::WORKSHOP, '', 'APP_DEMO_REFERENCE_DATABASE'];
     yield 'not a name' => [DemoCopy::WORKSHOP, 'a`; DROP', 'APP_DEMO_REFERENCE_DATABASE'];
     yield 'no folder' => [DemoCopy::WORKSHOP, 'reference', 'APP_DEMO_REFERENCE_DIR'];
+  }
+
+  /**
+   * sessionName
+   *
+   * @return string
+   */
+  private function sessionName(): string
+  {
+    $options = self::getContainer()->getParameter('session.storage.options');
+    self::assertIsArray($options);
+
+    return (string) $options['name'];
   }
 
   /**
