@@ -221,6 +221,17 @@ only, in `.env.local` or `.env.docker.local`.
 - The scripts have the nonce of the Content Security Policy, and `connect-src` allows `https://plausible.io`
   (`config/packages/austral_http.yaml`).
 
+## Booking form and robots
+
+The booking form of a workshop is protected by the antispam protection of austral/form-bundle, without external service: a hidden
+field, a minimum delay, and a box to tick, which starts a proof of work in the browser. A booking needs JavaScript.
+
+- The settings are the option `antispam` of `App\Form\BookingRequestType`: `'display' => 'invisible'` removes the box. Those of every
+  form are in `config/packages/austral_form.yaml`; the protection is off in the tests.
+- The bookings of an address are limited by the limiter `booking` (`config/packages/rate_limiter.yaml`), not by the protection.
+- The submissions refused are in the back office (austral/log-bundle), without their content; the demo account does not see them.
+- Online, only the workshop has the form: the showcase sends the visitors to the back office first.
+
 ## Docker images and deployment
 
 The `Dockerfile` builds two images from the same build of the project, without the dev packages:

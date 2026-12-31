@@ -1488,6 +1488,57 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         closed_file?: scalar|Param|null, // Absolute path of the file that closes the whole site, the admin included, as long as it exists (austral:http:close, austral:http:open). When several containers serve the site, its directory must be on a volume that they share. // Default: "%kernel.project_dir%/var/austral-closed.json"
  *     },
  * }
+ * @psalm-type AustralFormConfig = array{
+ *     antispam?: array{
+ *         enabled?: bool|Param, // false: no form is protected, whatever its option (tests) // Default: true
+ *         secret?: scalar|Param|null, // Signs the tokens and the challenges; null: kernel.secret // Default: null
+ *         cache_pool?: scalar|Param|null, // Pool of the limits and of the used challenges; shared between the servers when there are several // Default: "cache.app"
+ *         provider?: scalar|Param|null, // Id of a service AntispamProviderInterface (Turnstile...); null: the proof of work of the bundle // Default: null
+ *         default_level?: "low"|"medium"|"high"|Param, // Level of a form whose option "antispam" is true // Default: "medium"
+ *         log_level?: "debug"|"info"|"notice"|"warning"|"error"|"critical"|"alert"|"emergency"|Param, // Level of the refused submissions in the channel austral_antispam // Default: "notice"
+ *         challenge_rate_limit?: array{ // Challenges given to an IP, all forms together
+ *             limit?: int|Param, // Default: 30
+ *             interval?: scalar|Param|null, // Default: "1 minute"
+ *         },
+ *         display?: "invisible"|"checkbox"|Param, // Display of the challenge // Default: "invisible"
+ *         min_delay?: int|Param, // Seconds between the display of the form and its submission // Default: 3
+ *         token_ttl?: int|Param, // Seconds during which a displayed form can be submitted // Default: 43200
+ *         challenge_ttl?: int|Param, // Seconds during which a challenge can be used, once // Default: 600
+ *         honeypot_name?: scalar|Param|null, // Name of the honeypot; it cannot be the name of a field of the form // Default: "website_url"
+ *         rate_limit?: array{ // Submissions of an IP, by form
+ *             limit?: int|Param, // Default: 10
+ *             interval?: scalar|Param|null, // Default: "10 minutes"
+ *         },
+ *         content?: array{ // Controls of the submitted texts, none by default
+ *             max_links?: int|Param|null, // Links in the whole form; null: no limit // Default: null
+ *             forbidden_words?: list<scalar|Param|null>,
+ *             disposable_domains?: list<scalar|Param|null>,
+ *         },
+ *         levels?: array{ // Layers of each level
+ *             low?: array{
+ *                 honeypot?: bool|Param, // Default: true
+ *                 delay?: bool|Param, // Default: true
+ *                 rate_limit?: bool|Param, // Default: true
+ *                 challenge?: bool|Param, // Solution of the provider, needs JavaScript // Default: false
+ *                 max_number?: int|Param, // Greatest number to find: the time of the proof of work // Default: 500000
+ *             },
+ *             medium?: array{
+ *                 honeypot?: bool|Param, // Default: true
+ *                 delay?: bool|Param, // Default: true
+ *                 rate_limit?: bool|Param, // Default: true
+ *                 challenge?: bool|Param, // Solution of the provider, needs JavaScript // Default: true
+ *                 max_number?: int|Param, // Greatest number to find: the time of the proof of work // Default: 500000
+ *             },
+ *             high?: array{
+ *                 honeypot?: bool|Param, // Default: true
+ *                 delay?: bool|Param, // Default: true
+ *                 rate_limit?: bool|Param, // Default: true
+ *                 challenge?: bool|Param, // Solution of the provider, needs JavaScript // Default: true
+ *                 max_number?: int|Param, // Greatest number to find: the time of the proof of work // Default: 1500000
+ *             },
+ *         },
+ *     },
+ * }
  * @psalm-type AustralDesignConfig = array{
  *     picto?: array{ // Pictos of the component Austral:Picto: SVG files named by their path without extension (austral-picto/check)
  *         paths?: list<scalar|Param|null>,
@@ -1930,6 +1981,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         after_days?: int|Param, // Days since the change of the status; 0: no purge // Default: 90
  *         statuses?: list<"resolved"|"archived"|Param>,
  *     },
+ *     antispam?: array{ // Submissions refused by the antispam protection of form-bundle, one line by form, layer, masked IP and day
+ *         enabled?: bool|Param, // Default: true
+ *         retention_days?: int|Param, // Days before austral:log:purge deletes a line; 0: no purge // Default: 30
+ *         layers?: list<"honeypot"|"token"|"delay"|"rate_limit"|"content"|"challenge"|Param>,
+ *         excluded_forms?: list<scalar|Param|null>,
+ *     },
  *     report?: array{
  *         enabled?: bool|Param, // Defines austral:log:report; needs symfony/mailer and twig/twig // Default: false
  *         frequency?: "hourly"|"daily"|"weekly"|Param, // At most one report by period; run the command every hour // Default: "daily"
@@ -1941,6 +1998,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     entities?: array{
  *         error?: scalar|Param|null, // Default: "App\\Entity\\Austral\\LogBundle\\ErrorLog"
  *         occurrence?: scalar|Param|null, // Default: "App\\Entity\\Austral\\LogBundle\\ErrorOccurrence"
+ *         antispam_rejection?: scalar|Param|null, // Default: "App\\Entity\\Austral\\LogBundle\\AntispamRejection"
  *     },
  * }
  * @psalm-type DoctrineMigrationsConfig = array{
@@ -2215,6 +2273,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     austral_entity_file?: AustralEntityFileConfig,
  *     austral_security?: AustralSecurityConfig,
  *     austral_http?: AustralHttpConfig,
+ *     austral_form?: AustralFormConfig,
  *     austral_design?: AustralDesignConfig,
  *     austral_admin?: AustralAdminConfig,
  *     austral_cache?: AustralCacheConfig,
@@ -2247,6 +2306,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         austral_entity_file?: AustralEntityFileConfig,
  *         austral_security?: AustralSecurityConfig,
  *         austral_http?: AustralHttpConfig,
+ *         austral_form?: AustralFormConfig,
  *         austral_design?: AustralDesignConfig,
  *         austral_admin?: AustralAdminConfig,
  *         austral_cache?: AustralCacheConfig,
@@ -2281,6 +2341,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         austral_entity_file?: AustralEntityFileConfig,
  *         austral_security?: AustralSecurityConfig,
  *         austral_http?: AustralHttpConfig,
+ *         austral_form?: AustralFormConfig,
  *         austral_design?: AustralDesignConfig,
  *         austral_admin?: AustralAdminConfig,
  *         austral_cache?: AustralCacheConfig,
@@ -2314,6 +2375,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         austral_entity_file?: AustralEntityFileConfig,
  *         austral_security?: AustralSecurityConfig,
  *         austral_http?: AustralHttpConfig,
+ *         austral_form?: AustralFormConfig,
  *         austral_design?: AustralDesignConfig,
  *         austral_admin?: AustralAdminConfig,
  *         austral_cache?: AustralCacheConfig,

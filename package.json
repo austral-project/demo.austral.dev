@@ -3,6 +3,7 @@
     "private": true,
     "devDependencies": {
         "@austral/admin": "file:vendor/austral/admin-bundle",
+        "@austral/form": "file:vendor/austral/form-bundle",
         "@babel/core": "^8.0.0",
         "@babel/preset-env": "^8.0.0",
         "@symfony/webpack-encore": "^7.2.0",

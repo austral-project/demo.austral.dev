@@ -46,6 +46,21 @@
     color: var(--base-600);
     font-size: 1.5rem;
   }
+
+  // Antispam protection: the box, then its message, on several lines on the small screens; without message, no gap
+  austral-antispam {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  [data-antispam-status]:not(:has([data-antispam-message]:not([hidden]))) {
+    position: absolute;
+  }
+
+  .status-area {
+    white-space: normal;
+  }
 }
 
 .booking-session {

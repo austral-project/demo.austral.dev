@@ -26,7 +26,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  * Booking Request Type.
  *
  * The booking form of a workshop, on the site: one of its sessions, a number of seats, a first name. A full session is shown but
- * cannot be chosen.
+ * cannot be chosen. Protected against the robots by form-bundle; the submissions are limited by the limiter "booking", not by it.
  *
  * @extends AbstractType<BookingRequest>
  *
@@ -56,7 +56,11 @@ final class BookingRequestType extends AbstractType
    */
   public function configureOptions(OptionsResolver $resolver): void
   {
-    $resolver->setDefaults(['data_class' => BookingRequest::class, 'translation_domain' => 'austral'])
+    $resolver->setDefaults([
+      'data_class' => BookingRequest::class,
+      'translation_domain' => 'austral',
+      'antispam' => ['level' => 'medium', 'display' => 'checkbox', 'rate_limit' => false],
+    ])
       ->setRequired('sessions')
       ->setAllowedTypes('sessions', WorkshopSession::class.'[]');
   }
