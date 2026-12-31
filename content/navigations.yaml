@@ -38,6 +38,8 @@ footer:
             - link: { label: Découvrir Austral, url: 'https://austral.dev' }
             - link: { label: Documentation, url: 'https://doc.austral.dev' }
             - link: { label: Code de ce site, url: 'https://github.com/austral-project' }
+            - link: { label: Mentions légales, url: 'https://austral.dev/fr/mentions-legales' }
+            - link: { label: Confidentialité, url: 'https://austral.dev/fr/confidentialite' }
   en:
     name: Footer
     blocks:
@@ -54,3 +56,5 @@ footer:
             - link: { label: Discover Austral, url: 'https://austral.dev' }
             - link: { label: Documentation, url: 'https://doc.austral.dev' }
             - link: { label: Source code of this site, url: 'https://github.com/austral-project' }
+            - link: { label: Legal notice, url: 'https://austral.dev/en/legal-notice' }
+            - link: { label: Privacy, url: 'https://austral.dev/en/privacy' }
