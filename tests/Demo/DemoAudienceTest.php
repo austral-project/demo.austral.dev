@@ -32,7 +32,8 @@ final class DemoAudienceTest extends WebsiteTestCase
   protected function tearDown(): void
   {
     parent::tearDown();
-    unset($_ENV['PLAUSIBLE_KEY'], $_SERVER['PLAUSIBLE_KEY']);
+    // The value of .env, for the next tests
+    $_ENV['PLAUSIBLE_KEY'] = $_SERVER['PLAUSIBLE_KEY'] = '';
   }
 
   /**

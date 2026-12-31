@@ -72,6 +72,8 @@ final readonly class SiteInstaller
 
   /**
    * installDomain
+   * The demonstration is out of the search engines, by the meta robots of its pages: robots.txt stays open, the social networks read
+   * the pages to show them. A site already installed gets this setting when it has none.
    *
    * @param string|null $host host of the site on this environment, out of the production
    *
@@ -91,6 +93,13 @@ final readonly class SiteInstaller
         ->setConfigKey(DomainUrlContextProvider::CONFIG_KEY_TITLE_SUFFIX, '- '.self::NAME)
         ->setConfigKey(DomainUrlContextProvider::CONFIG_KEY_TITLE_SUFFIX_HOMEPAGE, '- '.self::NAME);
       $this->domains->update($site);
+    }
+    foreach ([DomainUrlContextProvider::CONFIG_KEY_IS_INDEX, DomainUrlContextProvider::CONFIG_KEY_IS_FOLLOW] as $key)
+    {
+      if (null === $site->getConfigKey($key))
+      {
+        $this->domains->update($site->setConfigKey($key, false));
+      }
     }
     if (null !== $host)
     {
@@ -261,15 +270,14 @@ final readonly class SiteInstaller
       $page->setName($texts['name'])->setRefH1($texts['h1'] ?? null)->setSummary($texts['summary'] ?? null);
     }
     $this->pages->update($page);
-    foreach ($this->entityManager->getRepository(UrlParameterInterface::class)->findBy(['objectClass' => Page::class, 'objectId' => $page->getId()]) as $url)
+    if (str_starts_with($keyname, 'error'))
     {
-      $url->setSeoDescription($values[$url->getLanguage()]['description'] ?? null);
-      if (str_starts_with($keyname, 'error'))
+      foreach ($this->entityManager->getRepository(UrlParameterInterface::class)->findBy(['objectClass' => Page::class, 'objectId' => $page->getId()]) as $url)
       {
         $url->setIsIndex(false)->setInSitemap(false);
       }
+      $this->entityManager->flush();
     }
-    $this->entityManager->flush();
 
     return $page;
   }

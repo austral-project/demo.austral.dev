@@ -10,6 +10,8 @@ parameters:
     # Contents created by app:install, and their images
     app.content_directory: '%kernel.project_dir%/content'
     app.image_directory: '%kernel.project_dir%/assets/content'
+    # Languages of the site for the visitors: the first one when their browser asks for another language
+    app.site.languages: [ en, fr ]
     # Account shared by the visitors of the back office, created by app:install and shown on the login page: public, never a real
     # password. Its rights: App\Demo\DemoAccountInstaller
     app.demo_account:

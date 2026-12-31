@@ -148,6 +148,41 @@ final class ContentTest extends TestCase
   }
 
   /**
+   * testTheSeo
+   * Every page has its own texts in each language, of the length that the search engines and the social networks show, and an image of
+   * the size of the social networks.
+   *
+   * @return void
+   */
+  public function testTheSeo(): void
+  {
+    $seo = $this->read('seo');
+    self::assertSame(['pages', 'recipes', 'workshops', 'articles'], array_keys($seo));
+    $texts = [];
+    foreach ($seo as $group => $objects)
+    {
+      self::assertEqualsCanonicalizing(array_values(array_diff(array_keys($this->read($group)), ['error-404'])), array_keys($objects), $group);
+      foreach ($objects as $key => $values)
+      {
+        $size = getimagesize(\dirname(__DIR__, 2)."/assets/content/{$values['image']}") ?: [];
+        self::assertSame([1200, 630, \IMAGETYPE_JPEG], \array_slice($size, 0, 3), "{$group}.{$key}");
+        foreach (['fr', 'en'] as $language)
+        {
+          self::assertSame(['title', 'description', 'social_title', 'social_description'], array_keys($values[$language]), "{$group}.{$key}.{$language}");
+          foreach (['title' => [10, 39], 'description' => [100, 160], 'social_title' => [10, 60], 'social_description' => [20, 160]] as $field => [$min, $max])
+          {
+            $text = $values[$language][$field];
+            self::assertGreaterThanOrEqual($min, mb_strlen($text), "{$group}.{$key}.{$language}.{$field}");
+            self::assertLessThanOrEqual($max, mb_strlen($text), "{$group}.{$key}.{$language}.{$field}");
+            self::assertNotContains($text, $texts["{$language}.{$field}"] ?? [], "{$group}.{$key}.{$language}.{$field}");
+            $texts["{$language}.{$field}"][] = $text;
+          }
+        }
+      }
+    }
+  }
+
+  /**
    * assertComplete
    * Each object has a chef that exists, a WebP image, and its texts in the two languages. Two objects do not have the same title: it
    * gives their address.

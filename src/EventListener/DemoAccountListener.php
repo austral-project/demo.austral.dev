@@ -40,7 +40,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  * What the visitors cannot do with the account they share, in addition to the rights of its group: "My account" needs no right.
  * They change its names, its language and its theme. Its login, its email, its password and every other way to log in (two-factor
  * authentication, passkeys, tokens and applications of the MCP server) are not shown, and refused when the request is forged.
- * They do not see who else works in the back office.
+ * Its avatar is closed too: every visitor would see the image of another one. They do not see who else works in the back office.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
@@ -49,12 +49,12 @@ final readonly class DemoAccountListener
   /**
    * Fields of "My account" removed.
    */
-  private const array FIELDS = ['username', 'email', 'plainPassword', 'currentPassword', 'forgetTrustedDevices'];
+  private const array FIELDS = ['username', 'email', 'plainPassword', 'currentPassword', 'forgetTrustedDevices', 'avatar', 'avatarColor'];
 
   /**
-   * Fieldset of the password, empty without its fields.
+   * Fieldsets of the password and of the avatar, empty without their fields.
    */
-  private const string PASSWORD_FIELDSET = 'password';
+  private const array FIELDSETS = ['password', 'avatar'];
 
   /**
    * Pages under "My account" that stay open. The ones added by a bundle are closed.
@@ -138,7 +138,10 @@ final readonly class DemoAccountListener
     {
       $event->getMapper()->remove($field);
     }
-    $event->getMapper()->addFieldset(self::PASSWORD_FIELDSET)->setVisible(false);
+    foreach (self::FIELDSETS as $fieldset)
+    {
+      $event->getMapper()->addFieldset($fieldset)->setVisible(false);
+    }
     if (null === $user->getLanguage())
     {
       $user->setLanguage($event->getRequest()->getLocale());

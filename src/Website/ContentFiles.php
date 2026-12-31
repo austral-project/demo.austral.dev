@@ -35,7 +35,7 @@ final readonly class ContentFiles
   /**
    * Every file of content/.
    */
-  private const array NAMES = ['pages', 'categories', 'tags', 'chefs', 'recipes', 'workshops', 'firstnames', 'articles', 'navigations'];
+  private const array NAMES = ['pages', 'categories', 'tags', 'chefs', 'recipes', 'workshops', 'firstnames', 'articles', 'navigations', 'seo'];
 
   /**
    * ContentFiles constructor
@@ -105,22 +105,23 @@ final readonly class ContentFiles
 
   /**
    * upload
-   * Gives an image to the field "image" of an object.
+   * Gives an image to a field of an object.
    *
    * @param FileInterface<object> $object
    * @param string                $file   from assets/content
+   * @param string                $field
    *
    * @return void
    *
    * @throws WebsiteException when the image does not exist
    */
-  public function upload(FileInterface $object, string $file): void
+  public function upload(FileInterface $object, string $file, string $field = 'image'): void
   {
     $path = $this->imagePath($file);
     // The upload moves the file: the one of the project is kept
     $copy = (string) tempnam(sys_get_temp_dir(), 'demo-content');
     copy($path, $copy);
-    $mapping = $this->mapping->getFieldsMappingByFieldname($object->getClassnameForMapping(), FieldFileMapping::class, 'image');
+    $mapping = $this->mapping->getFieldsMappingByFieldname($object->getClassnameForMapping(), FieldFileMapping::class, $field);
     $this->fileUploader->uploadFile($mapping, $object, new UploadedFile($copy, basename($file), test: true));
   }
 

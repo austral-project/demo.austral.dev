@@ -70,12 +70,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/activity-bundle.git",
-                "reference": "6196899de70819991c3fff7802d44610c8623612"
+                "reference": "f6e7f4239248239a40526276ba279364d42cda8e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/activity-bundle/zipball/6196899de70819991c3fff7802d44610c8623612",
-                "reference": "6196899de70819991c3fff7802d44610c8623612",
+                "url": "https://api.github.com/repos/austral-project/activity-bundle/zipball/f6e7f4239248239a40526276ba279364d42cda8e",
+                "reference": "f6e7f4239248239a40526276ba279364d42cda8e",
                 "shasum": ""
             },
             "require": {
@@ -158,8 +158,8 @@
                 "issues": "https://github.com/austral-project/activity-bundle/issues",
                 "source": "https://github.com/austral-project/activity-bundle/tree/4.x"
             },
-            "time": "2026-12-28T07:42:54+00:00",
-            "published-time": "2026-12-28T07:43:01+00:00"
+            "time": "2026-12-31T08:12:23+00:00",
+            "published-time": "2026-12-31T08:12:29+00:00"
         },
         {
             "name": "austral/admin-bundle",
@@ -167,12 +167,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/admin-bundle.git",
-                "reference": "8df70b0bc1c4cf11bf83a40012f1e3fe80ca8175"
+                "reference": "fc1b543013c3a0b0df1045d944b454c282d62c7f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/admin-bundle/zipball/8df70b0bc1c4cf11bf83a40012f1e3fe80ca8175",
-                "reference": "8df70b0bc1c4cf11bf83a40012f1e3fe80ca8175",
+                "url": "https://api.github.com/repos/austral-project/admin-bundle/zipball/fc1b543013c3a0b0df1045d944b454c282d62c7f",
+                "reference": "fc1b543013c3a0b0df1045d944b454c282d62c7f",
                 "shasum": ""
             },
             "require": {
@@ -276,8 +276,8 @@
                 "issues": "https://github.com/austral-project/admin-bundle/issues",
                 "source": "https://github.com/austral-project/admin-bundle/tree/4.x"
             },
-            "time": "2026-12-31T06:17:32+00:00",
-            "published-time": "2026-12-31T06:17:47+00:00"
+            "time": "2026-12-31T08:11:13+00:00",
+            "published-time": "2026-12-31T08:11:20+00:00"
         },
         {
             "name": "austral/api-bundle",
@@ -636,12 +636,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/design-bundle.git",
-                "reference": "8f980e7aae0d12cf8dbd967f1539ff29adb5289d"
+                "reference": "9b00bc54ccf1057b31d41df9fbdbe1ccc681d67a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/design-bundle/zipball/8f980e7aae0d12cf8dbd967f1539ff29adb5289d",
-                "reference": "8f980e7aae0d12cf8dbd967f1539ff29adb5289d",
+                "url": "https://api.github.com/repos/austral-project/design-bundle/zipball/9b00bc54ccf1057b31d41df9fbdbe1ccc681d67a",
+                "reference": "9b00bc54ccf1057b31d41df9fbdbe1ccc681d67a",
                 "shasum": ""
             },
             "require": {
@@ -709,8 +709,8 @@
                 "issues": "https://github.com/austral-project/design-bundle/issues",
                 "source": "https://github.com/austral-project/design-bundle/tree/4.x"
             },
-            "time": "2026-12-30T08:23:29+00:00",
-            "published-time": "2026-12-30T08:23:36+00:00"
+            "time": "2026-12-31T08:08:19+00:00",
+            "published-time": "2026-12-31T08:08:25+00:00"
         },
         {
             "name": "austral/domain-bundle",
@@ -718,12 +718,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/domain-bundle.git",
-                "reference": "a62e2038ba3724dd46b18d27e9697b8872d491e8"
+                "reference": "bb519516fcf02c8c9c53f1ddf37d39dcbe2d6672"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/domain-bundle/zipball/a62e2038ba3724dd46b18d27e9697b8872d491e8",
-                "reference": "a62e2038ba3724dd46b18d27e9697b8872d491e8",
+                "url": "https://api.github.com/repos/austral-project/domain-bundle/zipball/bb519516fcf02c8c9c53f1ddf37d39dcbe2d6672",
+                "reference": "bb519516fcf02c8c9c53f1ddf37d39dcbe2d6672",
                 "shasum": ""
             },
             "require": {
@@ -818,8 +818,8 @@
                 "security": "https://github.com/austral-project/.github/blob/master/SECURITY.md",
                 "source": "https://github.com/austral-project/domain-bundle"
             },
-            "time": "2026-12-29T17:21:25+00:00",
-            "published-time": "2026-12-29T17:21:39+00:00"
+            "time": "2026-12-31T08:11:56+00:00",
+            "published-time": "2026-12-31T08:12:03+00:00"
         },
         {
             "name": "austral/email-bundle",
@@ -932,12 +932,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/entity-bundle.git",
-                "reference": "e8c5df4c3e4179bf09113eb40d4f21fcc084f4ee"
+                "reference": "625d578179d7723cf9f9f6aedc955131506febb2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/entity-bundle/zipball/e8c5df4c3e4179bf09113eb40d4f21fcc084f4ee",
-                "reference": "e8c5df4c3e4179bf09113eb40d4f21fcc084f4ee",
+                "url": "https://api.github.com/repos/austral-project/entity-bundle/zipball/625d578179d7723cf9f9f6aedc955131506febb2",
+                "reference": "625d578179d7723cf9f9f6aedc955131506febb2",
                 "shasum": ""
             },
             "require": {
@@ -1005,8 +1005,8 @@
                 "issues": "https://github.com/austral-project/entity-bundle/issues",
                 "source": "https://github.com/austral-project/entity-bundle/tree/4.x"
             },
-            "time": "2026-12-28T06:56:59+00:00",
-            "published-time": "2026-12-28T06:57:21+00:00"
+            "time": "2026-12-31T08:13:27+00:00",
+            "published-time": "2026-12-31T08:13:33+00:00"
         },
         {
             "name": "austral/entity-file-bundle",
@@ -1014,12 +1014,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/entity-file-bundle.git",
-                "reference": "cd8996e4f10eb2d7c05695805ee16fbd2d11ed45"
+                "reference": "d61c3b805d4da913a84e47b79008826c0aee85e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/entity-file-bundle/zipball/cd8996e4f10eb2d7c05695805ee16fbd2d11ed45",
-                "reference": "cd8996e4f10eb2d7c05695805ee16fbd2d11ed45",
+                "url": "https://api.github.com/repos/austral-project/entity-file-bundle/zipball/d61c3b805d4da913a84e47b79008826c0aee85e1",
+                "reference": "d61c3b805d4da913a84e47b79008826c0aee85e1",
                 "shasum": ""
             },
             "require": {
@@ -1102,8 +1102,8 @@
                 "issues": "https://github.com/austral-project/entity-file-bundle/issues",
                 "source": "https://github.com/austral-project/entity-file-bundle/tree/4.x"
             },
-            "time": "2026-12-29T05:22:28+00:00",
-            "published-time": "2026-12-29T05:22:35+00:00"
+            "time": "2026-12-31T08:14:22+00:00",
+            "published-time": "2026-12-31T08:14:29+00:00"
         },
         {
             "name": "austral/entity-translate-bundle",
@@ -1422,12 +1422,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/http-bundle.git",
-                "reference": "5904d4a50ece065dcbb4b78d2f2845e94ab15ca9"
+                "reference": "84a2bbb4bcb36079a1a30c4e9afe64bcd3900087"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/http-bundle/zipball/5904d4a50ece065dcbb4b78d2f2845e94ab15ca9",
-                "reference": "5904d4a50ece065dcbb4b78d2f2845e94ab15ca9",
+                "url": "https://api.github.com/repos/austral-project/http-bundle/zipball/84a2bbb4bcb36079a1a30c4e9afe64bcd3900087",
+                "reference": "84a2bbb4bcb36079a1a30c4e9afe64bcd3900087",
                 "shasum": ""
             },
             "require": {
@@ -1492,8 +1492,8 @@
                 "issues": "https://github.com/austral-project/http-bundle/issues",
                 "source": "https://github.com/austral-project/http-bundle/tree/4.x"
             },
-            "time": "2026-12-29T06:59:21+00:00",
-            "published-time": "2026-12-29T06:59:28+00:00"
+            "time": "2026-12-31T08:12:42+00:00",
+            "published-time": "2026-12-31T08:12:49+00:00"
         },
         {
             "name": "austral/list-bundle",
@@ -1565,12 +1565,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/log-bundle.git",
-                "reference": "93fb82519894fff5923d992eb70ae5b50df152a2"
+                "reference": "0e0b72731b252f1328f41f2fd2a1730144dbc4ec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/log-bundle/zipball/93fb82519894fff5923d992eb70ae5b50df152a2",
-                "reference": "93fb82519894fff5923d992eb70ae5b50df152a2",
+                "url": "https://api.github.com/repos/austral-project/log-bundle/zipball/0e0b72731b252f1328f41f2fd2a1730144dbc4ec",
+                "reference": "0e0b72731b252f1328f41f2fd2a1730144dbc4ec",
                 "shasum": ""
             },
             "require": {
@@ -1651,8 +1651,8 @@
                 "issues": "https://github.com/austral-project/log-bundle/issues",
                 "source": "https://github.com/austral-project/log-bundle/tree/4.x"
             },
-            "time": "2026-12-28T09:19:55+00:00",
-            "published-time": "2026-12-28T09:20:02+00:00"
+            "time": "2026-12-31T08:09:46+00:00",
+            "published-time": "2026-12-31T08:09:53+00:00"
         },
         {
             "name": "austral/notify-bundle",
@@ -1660,12 +1660,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/notify-bundle.git",
-                "reference": "952b892ff999386b6b0b7542b3fd64bd4cc08b8f"
+                "reference": "250f134891217db0070c2dbc37aa37f96ed7c01e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/notify-bundle/zipball/952b892ff999386b6b0b7542b3fd64bd4cc08b8f",
-                "reference": "952b892ff999386b6b0b7542b3fd64bd4cc08b8f",
+                "url": "https://api.github.com/repos/austral-project/notify-bundle/zipball/250f134891217db0070c2dbc37aa37f96ed7c01e",
+                "reference": "250f134891217db0070c2dbc37aa37f96ed7c01e",
                 "shasum": ""
             },
             "require": {
@@ -1745,8 +1745,8 @@
                 "issues": "https://github.com/austral-project/notify-bundle/issues",
                 "source": "https://github.com/austral-project/notify-bundle/tree/4.x"
             },
-            "time": "2026-12-30T08:18:46+00:00",
-            "published-time": "2026-12-30T08:18:53+00:00"
+            "time": "2026-12-31T08:11:40+00:00",
+            "published-time": "2026-12-31T08:11:47+00:00"
         },
         {
             "name": "austral/security-bundle",
@@ -1754,12 +1754,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/security-bundle.git",
-                "reference": "5cad29cc0a8e4cbd106670ee8ea1a5f15b493b1e"
+                "reference": "d1551ec1f23d0abaed304ef93b93cee06c747364"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/security-bundle/zipball/5cad29cc0a8e4cbd106670ee8ea1a5f15b493b1e",
-                "reference": "5cad29cc0a8e4cbd106670ee8ea1a5f15b493b1e",
+                "url": "https://api.github.com/repos/austral-project/security-bundle/zipball/d1551ec1f23d0abaed304ef93b93cee06c747364",
+                "reference": "d1551ec1f23d0abaed304ef93b93cee06c747364",
                 "shasum": ""
             },
             "require": {
@@ -1849,8 +1849,8 @@
                 "issues": "https://github.com/austral-project/security-bundle/issues",
                 "source": "https://github.com/austral-project/security-bundle/tree/4.x"
             },
-            "time": "2026-12-30T08:18:14+00:00",
-            "published-time": "2026-12-30T08:18:21+00:00"
+            "time": "2026-12-31T08:14:35+00:00",
+            "published-time": "2026-12-31T08:14:42+00:00"
         },
         {
             "name": "austral/seo-bundle",
@@ -2068,12 +2068,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/trash-bundle.git",
-                "reference": "b3e7526e735a4ddb0a48099f92d8bf6cf0e98ec2"
+                "reference": "5bbe1acd24d046b5fcdd7784a86826a0810b0aca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/trash-bundle/zipball/b3e7526e735a4ddb0a48099f92d8bf6cf0e98ec2",
-                "reference": "b3e7526e735a4ddb0a48099f92d8bf6cf0e98ec2",
+                "url": "https://api.github.com/repos/austral-project/trash-bundle/zipball/5bbe1acd24d046b5fcdd7784a86826a0810b0aca",
+                "reference": "5bbe1acd24d046b5fcdd7784a86826a0810b0aca",
                 "shasum": ""
             },
             "require": {
@@ -2151,8 +2151,8 @@
                 "issues": "https://github.com/austral-project/trash-bundle/issues",
                 "source": "https://github.com/austral-project/trash-bundle/tree/4.x"
             },
-            "time": "2026-12-28T06:56:59+00:00",
-            "published-time": "2026-12-28T06:57:33+00:00"
+            "time": "2026-12-31T08:10:47+00:00",
+            "published-time": "2026-12-31T08:10:54+00:00"
         },
         {
             "name": "austral/website-bundle",
@@ -12856,12 +12856,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/austral-project/maker-bundle.git",
-                "reference": "9d639386f2d53dad928427c098153a6a8e976166"
+                "reference": "2c75af612f03a54e6bdc7006d6b2eda17ab15bb8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/austral-project/maker-bundle/zipball/9d639386f2d53dad928427c098153a6a8e976166",
-                "reference": "9d639386f2d53dad928427c098153a6a8e976166",
+                "url": "https://api.github.com/repos/austral-project/maker-bundle/zipball/2c75af612f03a54e6bdc7006d6b2eda17ab15bb8",
+                "reference": "2c75af612f03a54e6bdc7006d6b2eda17ab15bb8",
                 "shasum": ""
             },
             "require": {
@@ -12886,6 +12886,7 @@
             },
             "suggest": {
                 "austral/admin-bundle": "To generate admin modules (austral:make:admin), with austral/list-bundle, austral/filter-bundle and austral/form-bundle",
+                "austral/content-block-bundle": "To generate entities with content blocks (capability components) and their editor in the admin module",
                 "austral/domain-bundle": "To generate entities filtered by domain (capability domain)",
                 "austral/entity-bundle": "Required by the generated entities, entity managers and repositories (austral:make:entity)",
                 "austral/entity-file-bundle": "To generate entities with files and cropped images (capabilities file and cropper)",
@@ -12930,8 +12931,8 @@
                 "security": "https://github.com/austral-project/.github/blob/master/SECURITY.md",
                 "source": "https://github.com/austral-project/maker-bundle"
             },
-            "time": "2026-12-28T06:56:59+00:00",
-            "published-time": "2026-12-28T06:57:26+00:00"
+            "time": "2026-12-31T08:08:37+00:00",
+            "published-time": "2026-12-31T08:08:44+00:00"
         },
         {
             "name": "clue/ndjson-react",

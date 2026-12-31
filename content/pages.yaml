@@ -6,7 +6,6 @@ homepage:
     name: Accueil
     h1: Ce soir, c'est vous le chef.
     summary: Des recettes écrites par trois chefs, et des ateliers pour les refaire à leurs côtés.
-    description: "La Table d'Austral, une maison de cuisine imaginaire : des recettes, des ateliers avec trois chefs et un magazine. Le site de démonstration d'Austral."
     blocks:
       - component: site-hero
         values:
@@ -46,7 +45,6 @@ homepage:
     name: Home
     h1: Tonight, you are the chef.
     summary: Recipes written by three chefs, and workshops to cook them again by their side.
-    description: "La Table d'Austral, an imaginary cookery school: recipes, workshops with three chefs and a magazine. The demo site of Austral."
     blocks:
       - component: site-hero
         values:

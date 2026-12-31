@@ -1,0 +1,10 @@
+pages:
+  homepage:
+    image: tile.webp
+    fr: { title: Titre accueil, description: Description accueil, social_title: Partage accueil, social_description: Texte partage accueil }
+    en: { title: Home title, description: Home description, social_title: Home sharing, social_description: Home sharing text }
+recipes:
+  test-tart:
+    image: tile.webp
+    fr: { title: Recette de tarte, description: Description tarte, social_title: Partage tarte, social_description: Texte partage tarte }
+    en: { title: Tart recipe, description: Tart description, social_title: Tart sharing, social_description: Tart sharing text }

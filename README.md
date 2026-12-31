@@ -15,13 +15,15 @@ website to try, back office included, reset every hour.
 ## What it contains
 
 - The website of a cooking school, in French and in English: recipes, articles, workshops with their bookings, chefs, and pages
-  made of content blocks (`website-bundle`, `content-block-bundle`).
+  made of content blocks (`website-bundle`, `content-block-bundle`). The address without language (`/`) goes to `/fr` when the
+  browser prefers French, to `/en` otherwise; it is also the default language of the search engines (`app.site.languages`).
 - The back office of these contents, with an account shared by the visitors ([Demo account](#demo-account)), the activity log,
   the trash, the errors, the pictograms and the notifications.
 - The same contents in JSON, with `api-bundle` ([API](#api)).
 - The entities of the site (`src/Entity/`), their modules in the back office (`src/Admin/`) and their pages
   (`templates/website/`).
-- The contents created by `app:install`, in YAML files (`content/`).
+- The contents created by `app:install`, in YAML files (`content/`), with the title, the description and the sharing texts and image
+  of each page ([SEO](#seo)).
 - `app:demo:reset`, which gives the visitors a new copy every hour ([The two copies online](#the-two-copies-online)).
 - A Docker setup on the Austral images ([docker-php](https://github.com/austral-project/docker-php),
   [docker-nginx](https://github.com/austral-project/docker-nginx)): `Dockerfile`, `compose.yaml` with MariaDB.
@@ -125,7 +127,7 @@ cd demo.austral.dev
 - The rights of the group are in `App\Demo\DemoAccountInstaller`. Accounts, groups, roles, domains, configuration, API
   tokens, errors, sending of emails, components of the blocks, protection of the URLs by password and "delete all" are closed.
 - In "My account", the visitors change the names, the language and the theme only. The login, the email, the password, the
-  two-factor authentication, the passkeys and the MCP tokens are refused (`App\EventListener\DemoAccountListener`). The
+  avatar, the two-factor authentication, the passkeys and the MCP tokens are refused (`App\EventListener\DemoAccountListener`). The
   other accounts keep everything.
 - Create your own root account with `austral:security:user` ([Root account](#root-account)), with another login than the one of the demo. The visitors do
   not see it: the activity and the trash show them the actions of the demo account only.
@@ -151,6 +153,15 @@ it too, on the published content only.
 
 A resource is a class of `App\Api`; `App\Api\ContentNormalizer` has the data that the lists and the blocks share. A new component
 is in the API when its template of the channel `api` is `true` (`App\Website\ComponentInstaller`).
+
+## SEO
+
+- `content/seo.yaml` has the title, the description and what the social networks show of each page, in the two languages. Its images
+  (1200 x 630) are in `assets/content/social/`. `app:install` writes them in the URLs (`App\Website\SeoInstaller`), where the back office
+  shows them: only the fields that are empty, also on a site already installed.
+- A page created in the back office without these values has its summary as description, and its image for the social networks.
+- The site is out of the search engines: `noindex, nofollow`, set on its domain (`App\Website\SiteInstaller`), so its sitemap is empty.
+  With `AUSTRAL_HTTP_ENV=prod`, `robots.txt` stays open: the robots read this setting, and the social networks show the pages shared.
 
 ## The two copies online
 

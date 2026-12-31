@@ -18,6 +18,7 @@ use App\Website\CatalogInstaller;
 use App\Website\ComponentInstaller;
 use App\Website\ContentFiles;
 use App\Website\Exception\WebsiteException;
+use App\Website\SeoInstaller;
 use App\Website\SiteInstaller;
 use Austral\SeoBundle\Index\UrlIndex;
 use Doctrine\ORM\EntityManagerInterface;
@@ -52,6 +53,7 @@ final class InstallCommand extends Command
    * @param ComponentInstaller     $componentInstaller
    * @param SiteInstaller          $siteInstaller
    * @param CatalogInstaller       $catalogInstaller
+   * @param SeoInstaller           $seoInstaller
    * @param DemoAccountInstaller   $demoAccountInstaller
    * @param ContentFiles           $files
    * @param UrlIndex<object>       $urlIndex
@@ -62,6 +64,7 @@ final class InstallCommand extends Command
     private readonly ComponentInstaller $componentInstaller,
     private readonly SiteInstaller $siteInstaller,
     private readonly CatalogInstaller $catalogInstaller,
+    private readonly SeoInstaller $seoInstaller,
     private readonly DemoAccountInstaller $demoAccountInstaller,
     private readonly ContentFiles $files,
     private readonly UrlIndex $urlIndex,
@@ -132,6 +135,7 @@ final class InstallCommand extends Command
     $pages = $this->siteInstaller->installPages($site);
     $created += ['pages' => \count($pages)] + $this->catalogInstaller->install();
     $this->siteInstaller->installPageBlocks($site, $pages);
+    $created['SEO of the URLs'] = $this->seoInstaller->install($site);
     $created['navigations'] = $this->siteInstaller->installNavigations($site);
     $created['demo accounts'] = $this->demoAccountInstaller->install();
 

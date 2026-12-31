@@ -22,6 +22,8 @@ use App\EventListener\PublicationAdminListener;
 use App\EventListener\PublicationListener;
 use App\Security\RecipeDocumentVoter;
 use Austral\Contracts\Enum\PublicationStatus;
+use Austral\DomainBundle\Bridge\Seo\DomainUrlContextProvider;
+use Austral\DomainBundle\EntityManager\DomainEntityManager;
 use Austral\EntityBundle\Mapping\Mapping;
 use Austral\EntityFileBundle\File\Mapping\FieldFileMapping;
 use Austral\EntityFileBundle\File\Upload\FileUploader;
@@ -70,7 +72,7 @@ final class PublicationTest extends WebsiteTestCase
 
   /**
    * testTheSiteForgetsWhatIsNotPublished
-   * Its page, the lists and the sitemap, in the two languages.
+   * Its page, the lists and the sitemap, in the two languages. The sitemap has no page while the site is out of the search engines.
    *
    * @param class-string<PublishedInterface> $class
    * @param string                           $key
@@ -81,6 +83,10 @@ final class PublicationTest extends WebsiteTestCase
   #[DataProvider('publishedProvider')]
   public function testTheSiteForgetsWhatIsNotPublished(string $class, string $key, array $addresses): void
   {
+    $domains = self::getContainer()->get(DomainEntityManager::class);
+    $site = $domains->getRepository()->findOneBy(['keyname' => 'demo']) ?? self::fail('The site does not exist.');
+    $domains->update($site->setConfigKey(DomainUrlContextProvider::CONFIG_KEY_IS_INDEX, true));
+    self::getContainer()->get(DomainUrlContextProvider::class)->reset();
     foreach ([true, false] as $isPublished)
     {
       $this->content($class, $key)->setIsPublished($isPublished);

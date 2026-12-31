@@ -1,0 +1,683 @@
+# SEO of the pages and what the social networks show (App\Website\SeoInstaller), by file of this folder, then by key. app:install writes
+# them in the URLs, in the fields that are still empty: a value written in the back office is not changed.
+# title: 39 characters at most, the name of the site is added after it. image: 1200 x 630, from assets/content.
+
+pages:
+  homepage:
+    image: social/site.jpg
+    fr:
+      title: "Recettes et cours de cuisine"
+      description: "La Table d'Austral, une maison de cuisine imaginaire : des recettes, des ateliers avec trois chefs et un magazine. Le site de démonstration d'Austral."
+      social_title: "Ce soir, c'est vous le chef."
+      social_description: "Des recettes écrites par trois chefs, et des ateliers pour les refaire à leurs côtés."
+    en:
+      title: "Recipes and cooking workshops"
+      description: "La Table d'Austral, an imaginary cookery school: recipes, workshops with three chefs and a magazine. The demo site of Austral."
+      social_title: "Tonight, you are the chef."
+      social_description: "Recipes written by three chefs, and workshops to cook them again by their side."
+  recipes:
+    image: social/site.jpg
+    fr:
+      title: "Recettes faciles et de saison"
+      description: "Entrées, plats, desserts et pains : toutes nos recettes maison, expliquées pas à pas, à filtrer par ingrédient, par catégorie ou par niveau."
+      social_title: "Qu'est-ce qu'on mange ce soir ?"
+      social_description: "Toutes les recettes de la maison, à filtrer par ingrédient, par catégorie ou par niveau."
+    en:
+      title: "Easy and seasonal recipes"
+      description: "Starters, mains, desserts and breads: all our home recipes, explained step by step, to filter by ingredient, by category or by level."
+      social_title: "What are we eating tonight?"
+      social_description: "Every recipe of the house, to filter by ingredient, by category or by level."
+  workshops:
+    image: social/site.jpg
+    fr:
+      title: "Ateliers de cuisine en petit groupe"
+      description: "Pain, risotto, tartes, chocolat ou soupes : réservez un atelier de cuisine de deux ou trois heures, à douze personnes au plus, avec l'un de nos chefs."
+      social_title: "Enfilez un tablier, on s'occupe du reste"
+      social_description: "Trois heures en petit groupe, avec un chef qui répond à toutes les questions, même à celle sur les grumeaux."
+    en:
+      title: "Small-group cooking workshops"
+      description: "Bread, risotto, tarts, chocolate or soups: book a cooking workshop of two or three hours, twelve people at most, with one of our chefs."
+      social_title: "Put on an apron, we do the rest"
+      social_description: "Three hours in a small group, with a chef who answers every question, even the one about lumps."
+  chefs:
+    image: social/site.jpg
+    fr:
+      title: "Nos trois chefs et leurs recettes"
+      description: "Paul Garnier au pain, Awa Ndiaye aux fourneaux, Louise Morel à la pâtisserie : découvrez les trois chefs de la maison, leurs recettes et leurs ateliers."
+      social_title: "Ils ont tous raté un soufflé un jour"
+      social_description: "Les trois chefs de la maison : leurs recettes, leurs ateliers et leurs petites manies."
+    en:
+      title: "Our three chefs and their recipes"
+      description: "Paul Garnier on bread, Awa Ndiaye at the stove, Louise Morel on pastry: meet the three chefs of the house, their recipes and their workshops."
+      social_title: "They have all ruined a soufflé at some point"
+      social_description: "The three chefs of the house: their recipes, their workshops and their little quirks."
+  magazine:
+    image: social/site.jpg
+    fr:
+      title: "Magazine : nos conseils de cuisine"
+      description: "Nourrir son levain, choisir la température du beurre, cuisiner ses épluchures, préparer un repas de fête : les conseils de nos chefs, sans grands mots."
+      social_title: "À lire pendant que ça cuit"
+      social_description: "Des histoires de levain, de beurre et de bouillon, racontées par les chefs de la maison."
+    en:
+      title: "Magazine: cooking tips and stories"
+      description: "Feeding a sourdough starter, choosing the temperature of butter, cooking your peelings, planning a festive meal: advice from our chefs, in plain words."
+      social_title: "To read while it cooks"
+      social_description: "Stories of sourdough, butter and stock, told by the chefs of the house."
+
+recipes:
+  apple-tart:
+    image: social/apple-tart.jpg
+    fr:
+      title: "Recette de tarte aux pommes maison"
+      description: "Une tarte aux pommes à la pâte maison, fine et croustillante, avec une rosace parfumée à la cannelle. Recette facile, 40 minutes de cuisson."
+      social_title: "La tarte aux pommes qui n'a rien à cacher"
+      social_description: "Une pâte fine, des pommes en rosace, et rien pour cacher les défauts. C'est ce qui la rend bonne."
+    en:
+      title: "Homemade apple tart recipe"
+      description: "An apple tart with thin, crisp homemade pastry and a rosette of apples scented with cinnamon. An easy recipe, 40 minutes in the oven."
+      social_title: "The apple tart with nothing to hide"
+      social_description: "Thin pastry, a rosette of apples and nowhere for mistakes to hide. That is why it is so good."
+  pumpkin-soup:
+    image: social/pumpkin-soup.jpg
+    fr:
+      title: "Recette de soupe de potiron facile"
+      description: "Une soupe de potiron veloutée, avec des pommes de terre, de la crème et une pointe de muscade. Prête en 45 minutes, pour 4 personnes."
+      social_title: "La soupe qui console de l'automne"
+      social_description: "Elle réchauffe, elle console et elle fait croire aux enfants que l'orange est un goût."
+    en:
+      title: "Easy pumpkin soup recipe"
+      description: "A velvety pumpkin soup with potatoes, cream and a hint of nutmeg. An easy autumn recipe, ready in 45 minutes, for 4 people."
+      social_title: "The soup that makes up for autumn"
+      social_description: "It warms you up, it cheers you up and it convinces children that orange is a flavour."
+  mushroom-risotto:
+    image: social/mushroom-risotto.jpg
+    fr:
+      title: "Recette de risotto aux champignons"
+      description: "Un risotto aux champignons bien crémeux : riz arborio, vin blanc, parmesan et le bouillon versé louche par louche. Toutes les étapes pour le réussir."
+      social_title: "18 minutes sans regarder son téléphone"
+      social_description: "Un risotto aux champignons bien crémeux : riz arborio, vin blanc, parmesan et le bouillon versé louche par louche."
+    en:
+      title: "Creamy mushroom risotto recipe"
+      description: "A truly creamy mushroom risotto: arborio rice, white wine, parmesan and stock added one ladle at a time. Every step you need to get it right."
+      social_title: "18 minutes without checking your phone"
+      social_description: "A truly creamy mushroom risotto: arborio rice, white wine, parmesan and stock added one ladle at a time."
+  chocolate-mousse:
+    image: social/chocolate-mousse.jpg
+    fr:
+      title: "Mousse au chocolat facile, sans crème"
+      description: "Une mousse au chocolat aérienne avec du chocolat noir, des œufs et une pincée de sel. 20 minutes de préparation, puis 4 heures au réfrigérateur."
+      social_title: "Deux ingrédients, zéro excuse"
+      social_description: "Deux ingrédients et une pincée de sel, zéro excuse. Prévoyez une cuillère de plus pour les visites nocturnes."
+    en:
+      title: "Easy chocolate mousse, no cream"
+      description: "An airy chocolate mousse with dark chocolate, eggs and a pinch of salt. 20 minutes of preparation, then 4 hours in the fridge."
+      social_title: "Two ingredients, no excuses"
+      social_description: "Two ingredients and a pinch of salt, no excuses. Keep a spare spoon for midnight visits."
+  gratin-dauphinois:
+    image: social/gratin-dauphinois.jpg
+    fr:
+      title: "Vrai gratin dauphinois, sans fromage"
+      description: "Un gratin dauphinois fondant, comme il se doit : pommes de terre, lait, crème, ail et muscade, sans fromage. Une heure de cuisson à four doux."
+      social_title: "Du fromage ? Quel fromage ?"
+      social_description: "Pas de fromage, sinon un Dauphinois arrive et vous explique la vie."
+    en:
+      title: "Real gratin dauphinois, no cheese"
+      description: "A meltingly soft gratin dauphinois, the proper way: potatoes, milk, cream, garlic and nutmeg, with no cheese. One hour in a gentle oven."
+      social_title: "Cheese? What cheese?"
+      social_description: "No cheese, or someone from the Dauphiné will turn up and set you straight."
+  sourdough:
+    image: social/sourdough.jpg
+    fr:
+      title: "Recette de pain au levain maison"
+      description: "Un pain au levain à la croûte croustillante, avec quatre ingrédients : farine, eau, levain et sel. Pétrissage, rabats et cuisson en cocotte, pas à pas."
+      social_title: "24 heures d'attente, une croûte qui chante"
+      social_description: "Un pain au levain à la croûte croustillante, avec quatre ingrédients : farine, eau, levain et sel."
+    en:
+      title: "Homemade sourdough bread recipe"
+      description: "A sourdough loaf with a crisp crust and four ingredients: flour, water, starter and salt. Kneading, folding and baking in a pot, step by step."
+      social_title: "24 hours of waiting, a crust that sings"
+      social_description: "A sourdough loaf with a crisp crust and four ingredients: flour, water, starter and salt."
+  ratatouille:
+    image: social/ratatouille.jpg
+    fr:
+      title: "Recette de ratatouille au four"
+      description: "Aubergines, courgettes et tomates en rondelles, rangées sur une sauce à l'ail et au thym : une ratatouille au four, facile et encore meilleure le lendemain."
+      social_title: "Tout l'été, rangé en rondelles"
+      social_description: "Aubergines, courgettes et tomates en rondelles, rangées sur une sauce à l'ail et au thym : une ratatouille au four, facile et encore meilleure le lendemain."
+    en:
+      title: "Oven-baked ratatouille recipe"
+      description: "Sliced aubergines, courgettes and tomatoes on a garlic and thyme sauce: an easy oven-baked ratatouille that tastes even better the next day."
+      social_title: "A whole summer, neatly sliced"
+      social_description: "Sliced aubergines, courgettes and tomatoes on a garlic and thyme sauce: an easy oven-baked ratatouille that tastes even better the next day."
+  croissants:
+    image: social/croissants.jpg
+    fr:
+      title: "Recette de croissants maison au beurre"
+      description: "Des croissants pur beurre, dorés et feuilletés : la pâte levée, les trois tours, le façonnage et la cuisson, expliqués pas à pas pour 12 pièces."
+      social_title: "Votre dimanche va sentir le beurre"
+      social_description: "Du beurre, de la patience, et votre dimanche. Le lundi, vous saluerez votre boulanger autrement."
+    en:
+      title: "Homemade butter croissants recipe"
+      description: "All-butter croissants, golden and flaky: the dough, the three folds, the shaping and the baking, explained step by step for 12 pieces."
+      social_title: "Your Sunday is about to smell of butter"
+      social_description: "Butter, patience and your whole Sunday. On Monday, you will greet your baker differently."
+  lemon-meringue-tart:
+    image: social/lemon-meringue-tart.jpg
+    fr:
+      title: "Recette de tarte au citron meringuée"
+      description: "Une crème au citron bien acide, une pâte sablée et une meringue dorée au chalumeau ou sous le gril : la tarte au citron meringuée, étape par étape."
+      social_title: "Acide dessous, nuage dessus"
+      social_description: "Une crème au citron bien acide, une pâte sablée et une meringue dorée au chalumeau ou sous le gril : la tarte au citron meringuée, étape par étape."
+    en:
+      title: "Lemon meringue tart recipe"
+      description: "A sharp lemon curd, shortcrust pastry and a meringue browned with a blowtorch or under the grill: the lemon meringue tart, step by step."
+      social_title: "Sharp below, cloudy above"
+      social_description: "A sharp lemon curd, shortcrust pastry and a meringue browned with a blowtorch or under the grill: the lemon meringue tart, step by step."
+  mussels:
+    image: social/mussels.jpg
+    fr:
+      title: "Recette de moules marinières"
+      description: "Des moules marinières au vin blanc, aux échalotes et au persil, prêtes en 30 minutes. Comment les trier, les cuire et les servir pour 4 personnes."
+      social_title: "Le plat livré avec ses couverts"
+      social_description: "Le seul plat où la fourchette est fournie avec le repas."
+    en:
+      title: "Easy moules marinières recipe"
+      description: "Moules marinières with white wine, shallots and parsley, ready in 30 minutes. How to sort, cook and serve the mussels, for 4 people."
+      social_title: "The dish that brings its own cutlery"
+      social_description: "Moules marinières with white wine, shallots and parsley, ready in 30 minutes."
+  hummus:
+    image: social/hummus.jpg
+    fr:
+      title: "Recette de houmous maison crémeux"
+      description: "Un houmous très lisse avec des pois chiches, du tahini, du citron et un secret : l'eau glacée. Prêt en 15 minutes, sans cuisson, pour l'apéritif."
+      social_title: "Le secret du houmous est dans le congélateur"
+      social_description: "Le secret est dans l'eau glacée. L'autre secret est d'en faire le double."
+    en:
+      title: "Creamy homemade hummus recipe"
+      description: "A very smooth hummus with chickpeas, tahini, lemon and one secret: ice-cold water. Ready in 15 minutes, no cooking, perfect with drinks."
+      social_title: "The secret of hummus is in the freezer"
+      social_description: "The secret is ice-cold water. The other secret is to make twice as much."
+  margherita:
+    image: social/margherita.jpg
+    fr:
+      title: "Recette de pizza margherita maison"
+      description: "Une vraie pizza margherita : pâte maison levée deux heures, tomates, mozzarella et basilic. Recette facile, cuite en moins de 10 minutes à four très chaud."
+      social_title: "Pour l'ananas, voyez avec votre conscience"
+      social_description: "Une vraie pizza margherita : pâte maison levée deux heures, tomates, mozzarella et basilic."
+    en:
+      title: "Homemade pizza margherita recipe"
+      description: "A real pizza margherita: homemade dough left to rise for two hours, tomatoes, mozzarella and basil. Easy, and baked in under 10 minutes in a very hot oven."
+      social_title: "As for pineapple, ask your conscience"
+      social_description: "A real pizza margherita: homemade dough left to rise for two hours, tomatoes, mozzarella and basil."
+  crepes:
+    image: social/crepes.jpg
+    fr:
+      title: "Recette de crêpes maison facile"
+      description: "Une pâte à crêpes simple, avec du lait, des œufs et du beurre fondu. 30 minutes de repos, une minute par face, et la première est toujours pour vous."
+      social_title: "La première est toujours ratée"
+      social_description: "Une pâte à crêpes simple, avec du lait, des œufs et du beurre fondu."
+    en:
+      title: "Easy homemade crêpes recipe"
+      description: "A simple crêpe batter with milk, eggs and melted butter. 30 minutes of rest, one minute on each side, and the first one is always yours."
+      social_title: "The first one always fails"
+      social_description: "A simple crêpe batter with milk, eggs and melted butter."
+  focaccia:
+    image: social/focaccia.jpg
+    fr:
+      title: "Recette de focaccia au romarin"
+      description: "Une focaccia moelleuse aux tomates cerises, au romarin et à la fleur de sel. Une pâte sans pétrissage, deux levées et 22 minutes de cuisson."
+      social_title: "Le seul piano qui se mange"
+      social_description: "On y plante les doigts comme sur un piano. Aucune fausse note possible."
+    en:
+      title: "Rosemary focaccia recipe"
+      description: "A soft focaccia with cherry tomatoes, rosemary and flaky salt. A dough with no kneading, two rises and 22 minutes in the oven."
+      social_title: "The only piano you can eat"
+      social_description: "You press your fingers in as if playing the piano. There are no wrong notes."
+  tomato-salad:
+    image: social/tomato-salad.jpg
+    fr:
+      title: "Salade de tomates simple et fraîche"
+      description: "Une salade de tomates mûres, oignon rouge, basilic et huile d'olive. Le geste qui change tout : les saler dix minutes avant. Prête en un quart d'heure."
+      social_title: "En janvier, faites plutôt la soupe"
+      social_description: "Une salade de tomates mûres, oignon rouge, basilic et huile d'olive."
+    en:
+      title: "Simple, fresh tomato salad"
+      description: "A salad of ripe tomatoes, red onion, basil and olive oil. The step that changes everything: salt them ten minutes ahead. Ready in a quarter of an hour."
+      social_title: "In January, make the soup instead"
+      social_description: "A salad of ripe tomatoes, red onion, basil and olive oil."
+  salmon:
+    image: social/salmon.jpg
+    fr:
+      title: "Saumon rôti au four, citron et asperges"
+      description: "Un saumon rôti au citron et à l'aneth, avec des asperges vertes sur la même plaque. 12 minutes au four, 25 en tout, pour 4 personnes."
+      social_title: "12 minutes au four, pas une de plus"
+      social_description: "Un saumon rôti au citron et à l'aneth, avec des asperges vertes sur la même plaque."
+    en:
+      title: "Oven-roast salmon, lemon, asparagus"
+      description: "Salmon roasted with lemon and dill, with green asparagus on the same tray. 12 minutes in the oven, 25 in total, for 4 people."
+      social_title: "12 minutes in the oven, not one more"
+      social_description: "Salmon roasted with lemon and dill, with green asparagus on the same tray."
+  strawberry-tart:
+    image: social/strawberry-tart.jpg
+    fr:
+      title: "Tarte aux fraises, crème pâtissière"
+      description: "Une tarte aux fraises sur pâte sablée, avec une crème pâtissière à la vanille. Toutes les étapes pour une tarte bien garnie, à manger le jour même."
+      social_title: "Elle ne se garde pas. Quelle tristesse."
+      social_description: "Une tarte aux fraises sur pâte sablée, avec une crème pâtissière à la vanille."
+    en:
+      title: "Strawberry tart with vanilla custard"
+      description: "A strawberry tart on shortcrust pastry, with a vanilla pastry cream. Every step for a generous tart, best eaten the day it is made."
+      social_title: "It does not keep. How sad."
+      social_description: "A strawberry tart on shortcrust pastry, with a vanilla pastry cream."
+  onion-soup:
+    image: social/onion-soup.jpg
+    fr:
+      title: "Recette de soupe à l'oignon gratinée"
+      description: "Une soupe à l'oignon gratinée au comté : des oignons fondus 40 minutes au beurre, du vin blanc, du bouillon et du pain doré. Pour 4 personnes."
+      social_title: "On pleure au début, jamais à la fin"
+      social_description: "Une soupe à l'oignon gratinée au comté : des oignons fondus 40 minutes au beurre, du vin blanc, du bouillon et du pain doré."
+    en:
+      title: "French onion soup with melted cheese"
+      description: "A French onion soup topped with melted Comté: onions cooked for 40 minutes in butter, white wine, stock and toasted bread. For 4 people."
+      social_title: "Tears at the start, never at the end"
+      social_description: "A French onion soup topped with melted Comté: onions cooked for 40 minutes in butter, white wine, stock and toasted bread."
+  tomato-pasta:
+    image: social/tomato-pasta.jpg
+    fr:
+      title: "Pâtes à la tomate et au basilic"
+      description: "Des spaghettis à la sauce tomate maison, avec de l'ail, de l'huile d'olive et du basilic. Cinq ingrédients, 35 minutes, et l'eau de cuisson qui change tout."
+      social_title: "Le plat des soirs sans idée"
+      social_description: "Des spaghettis à la sauce tomate maison, avec de l'ail, de l'huile d'olive et du basilic."
+    en:
+      title: "Tomato and basil spaghetti recipe"
+      description: "Spaghetti in a homemade tomato sauce with garlic, olive oil and basil. Five ingredients, 35 minutes, and the pasta water that changes everything."
+      social_title: "The dish for evenings with no ideas"
+      social_description: "Spaghetti in a homemade tomato sauce with garlic, olive oil and basil."
+  brioche:
+    image: social/brioche.jpg
+    fr:
+      title: "Recette de brioche maison en couronne"
+      description: "Une couronne de neuf brioches moelleuses au beurre et au sucre perlé. Une nuit de repos au frais, 25 minutes de cuisson et un petit déjeuner réussi."
+      social_title: "Neuf boules, et on se dispute la dernière"
+      social_description: "Une couronne de neuf brioches moelleuses au beurre et au sucre perlé."
+    en:
+      title: "Homemade brioche crown recipe"
+      description: "A crown of nine soft butter brioche buns with pearl sugar. One night of rest in the fridge, 25 minutes in the oven and breakfast is sorted."
+      social_title: "Nine buns, and a fight over the last one"
+      social_description: "A crown of nine soft butter brioche buns with pearl sugar."
+  tabbouleh:
+    image: social/tabbouleh.jpg
+    fr:
+      title: "Recette de taboulé libanais au persil"
+      description: "Le vrai taboulé libanais : beaucoup de persil plat, de la menthe, des tomates, du citron et un peu de boulgour. Frais, sans cuisson, prêt en 30 minutes."
+      social_title: "Du persil avec un peu de boulgour"
+      social_description: "Le vrai taboulé libanais : beaucoup de persil plat, de la menthe, des tomates, du citron et un peu de boulgour."
+    en:
+      title: "Lebanese tabbouleh with parsley"
+      description: "The real Lebanese tabbouleh: plenty of flat parsley, mint, tomatoes, lemon and a little bulgur. Fresh, no cooking, ready in 30 minutes."
+      social_title: "Parsley, with a little bulgur"
+      social_description: "The real Lebanese tabbouleh: plenty of flat parsley, mint, tomatoes, lemon and a little bulgur."
+  creme-brulee:
+    image: social/creme-brulee.jpg
+    fr:
+      title: "Recette de crème brûlée à la vanille"
+      description: "Une crème brûlée onctueuse à la vanille, cuite à basse température, sous une fine couche de cassonade caramélisée au chalumeau. Pour 6 ramequins."
+      social_title: "Le dessert qu'on casse avant de le manger"
+      social_description: "Une crème brûlée onctueuse à la vanille, cuite à basse température, sous une fine couche de cassonade caramélisée au chalumeau."
+    en:
+      title: "Vanilla crème brûlée recipe"
+      description: "A silky vanilla crème brûlée, baked at a low temperature under a thin layer of brown sugar caramelised with a blowtorch. For 6 ramekins."
+      social_title: "The dessert you smash before eating"
+      social_description: "A silky vanilla crème brûlée, baked at a low temperature under a thin layer of brown sugar caramelised with a blowtorch."
+  quiche:
+    image: social/quiche.jpg
+    fr:
+      title: "Recette de quiche lorraine facile"
+      description: "La quiche lorraine classique : pâte brisée, lardons fumés, œufs, crème et muscade, sans fromage. Une recette facile, prête en une heure pour 6 personnes."
+      social_title: "Même froide, même debout, même à minuit"
+      social_description: "Froide au pique-nique, tiède au dîner, debout devant le réfrigérateur à minuit."
+    en:
+      title: "Easy quiche Lorraine recipe"
+      description: "The classic quiche Lorraine: shortcrust pastry, smoked bacon, eggs, cream and nutmeg, with no cheese. An easy recipe, ready in an hour for 6 people."
+      social_title: "Even cold, even standing, even at midnight"
+      social_description: "Cold at a picnic, warm at dinner, standing by the fridge at midnight."
+  paella:
+    image: social/paella.jpg
+    fr:
+      title: "Recette de paella poulet et crevettes"
+      description: "Une paella au safran avec du poulet, des crevettes, des moules et des petits pois. La cuisson du riz, minute par minute, pour 6 personnes."
+      social_title: "Ne remuez pas. Même si ça démange."
+      social_description: "Une paella au safran avec du poulet, des crevettes, des moules et des petits pois."
+    en:
+      title: "Chicken and prawn paella recipe"
+      description: "A saffron paella with chicken, prawns, mussels and peas. How to cook the rice, minute by minute, without ever stirring it. For 6 people."
+      social_title: "Do not stir. Even if you are itching to."
+      social_description: "A saffron paella with chicken, prawns, mussels and peas."
+  cookies:
+    image: social/cookies.jpg
+    fr:
+      title: "Cookies aux pépites de chocolat"
+      description: "Des cookies dorés dehors et moelleux dedans, au sucre roux et au chocolat noir. 10 minutes de cuisson, 30 en tout, pour 12 cookies."
+      social_title: "Pas assez cuits ? Parfait, sortez-les."
+      social_description: "Des cookies dorés dehors et moelleux dedans, au sucre roux et au chocolat noir."
+    en:
+      title: "Soft chocolate chip cookies"
+      description: "Cookies that are golden outside and soft inside, with brown sugar and dark chocolate. 10 minutes in the oven, 30 in total, for 12 cookies."
+      social_title: "They look underdone? Perfect, take them out."
+      social_description: "Cookies that are golden outside and soft inside, with brown sugar and dark chocolate."
+  lentil-dahl:
+    image: social/lentil-dahl.jpg
+    fr:
+      title: "Recette de dahl de lentilles corail"
+      description: "Un dahl de lentilles corail au lait de coco, curcuma, cumin et coriandre. Une seule casserole, 40 minutes et un plat végétarien réconfortant."
+      social_title: "Votre livreur va s'inquiéter"
+      social_description: "Un dahl de lentilles corail au lait de coco, curcuma, cumin et coriandre."
+    en:
+      title: "Red lentil dahl with coconut milk"
+      description: "A red lentil dahl with coconut milk, turmeric, cumin and coriander. One pan, 40 minutes and a comforting vegetarian dish for 4 people."
+      social_title: "Your delivery driver will start to worry"
+      social_description: "A red lentil dahl with coconut milk, turmeric, cumin and coriander."
+  floating-islands:
+    image: social/floating-islands.jpg
+    fr:
+      title: "Recette d'îles flottantes au caramel"
+      description: "Des blancs en neige pochés sur une crème anglaise à la vanille, avec du caramel et des amandes grillées. Un dessert classique pour 6 personnes."
+      social_title: "Un archipel sans passeport"
+      social_description: "Des blancs en neige pochés sur une crème anglaise à la vanille, avec du caramel et des amandes grillées."
+    en:
+      title: "Floating islands with caramel"
+      description: "Poached egg whites on a vanilla custard, with caramel and toasted almonds. A French classic explained step by step, for 6 people."
+      social_title: "An archipelago with no passport control"
+      social_description: "Poached egg whites on a vanilla custard, with caramel and toasted almonds."
+  goat-cheese-salad:
+    image: social/goat-cheese-salad.jpg
+    fr:
+      title: "Salade de chèvre chaud, miel et noix"
+      description: "Des toasts de chèvre gratinés au miel sur une salade aux noix, vinaigre de cidre et huile de noix. Une entrée facile, prête en 20 minutes."
+      social_title: "Trois feuilles et la conscience tranquille"
+      social_description: "Des toasts de chèvre gratinés au miel sur une salade aux noix, vinaigre de cidre et huile de noix."
+    en:
+      title: "Warm goat's cheese and walnut salad"
+      description: "Grilled goat's cheese toasts with honey on a walnut salad, dressed with cider vinegar and walnut oil. An easy starter, ready in 20 minutes."
+      social_title: "A few leaves and a clear conscience"
+      social_description: "A few salad leaves and your conscience is clear."
+  fougasse:
+    image: social/fougasse.jpg
+    fr:
+      title: "Recette de fougasse aux olives"
+      description: "Une fougasse croustillante aux olives noires et aux herbes de Provence. Le façonnage en feuille, les entailles et 20 minutes de cuisson, pas à pas."
+      social_title: "Un pain plein de trous, et c'est exprès"
+      social_description: "Une fougasse croustillante aux olives noires et aux herbes de Provence."
+    en:
+      title: "Olive fougasse bread recipe"
+      description: "A crisp fougasse with black olives and herbes de Provence. Shaping the leaf, cutting the slits and 20 minutes in the oven, step by step."
+      social_title: "A bread full of holes, on purpose"
+      social_description: "A crisp fougasse with black olives and herbes de Provence."
+  lasagna:
+    image: social/lasagna.jpg
+    fr:
+      title: "Lasagnes à la bolognaise maison"
+      description: "Des lasagnes maison avec une sauce bolognaise longuement mijotée, une béchamel et du parmesan gratiné. Pour 8 personnes, 35 minutes au four."
+      social_title: "Beaucoup de couches, peu de restes"
+      social_description: "Des lasagnes maison avec une sauce bolognaise longuement mijotée, une béchamel et du parmesan gratiné."
+    en:
+      title: "Homemade lasagne alla bolognese"
+      description: "Homemade lasagne with a slow-cooked bolognese sauce, a béchamel and golden parmesan. For 8 people, 35 minutes in the oven."
+      social_title: "Many layers, few leftovers"
+      social_description: "Homemade lasagne with a slow-cooked bolognese sauce, a béchamel and golden parmesan."
+  chocolate-fondant:
+    image: social/chocolate-fondant.jpg
+    fr:
+      title: "Fondant au chocolat, cœur coulant"
+      description: "Des fondants au chocolat noir au cœur coulant : cinq ingrédients et 9 minutes de cuisson, montre en main. Prêts en 25 minutes pour 4 personnes."
+      social_title: "Tout se joue à une minute près"
+      social_description: "Des fondants au chocolat noir au cœur coulant : cinq ingrédients et 9 minutes de cuisson, montre en main."
+    en:
+      title: "Molten chocolate cake recipe"
+      description: "Dark chocolate cakes with a molten centre: five ingredients and 9 minutes in the oven, timer in hand. Ready in 25 minutes for 4 people."
+      social_title: "It all comes down to one minute"
+      social_description: "Dark chocolate cakes with a molten centre: five ingredients and 9 minutes in the oven, timer in hand."
+  pea-soup:
+    image: social/pea-soup.jpg
+    fr:
+      title: "Recette de velouté de petits pois"
+      description: "Un velouté de petits pois au basilic, très vert et très doux, avec des petits pois surgelés. Une entrée facile, prête en 25 minutes pour 4 personnes."
+      social_title: "Surgelés, et alors ?"
+      social_description: "Les petits pois surgelés sont très bien. Voilà, c'est dit."
+    en:
+      title: "Easy cream of pea soup recipe"
+      description: "A cream of pea soup with basil, very green and very smooth, made with frozen peas. An easy starter, ready in 25 minutes for 4 people."
+      social_title: "Frozen peas, so what?"
+      social_description: "Frozen peas are perfectly fine. There, we said it."
+  meatballs:
+    image: social/meatballs.jpg
+    fr:
+      title: "Boulettes de bœuf à la sauce tomate"
+      description: "Des boulettes de bœuf au parmesan, dorées puis mijotées dans une sauce tomate à l'oignon. Un plat familial facile, prêt en une heure pour 4 personnes."
+      social_title: "Recomptez : il en manque toujours une"
+      social_description: "Des boulettes de bœuf au parmesan, dorées puis mijotées dans une sauce tomate à l'oignon."
+    en:
+      title: "Beef meatballs in tomato sauce"
+      description: "Beef and parmesan meatballs, browned then simmered in a tomato and onion sauce. An easy family dish, ready in an hour for 4 people."
+      social_title: "Count again: one is always missing"
+      social_description: "Beef and parmesan meatballs, browned then simmered in a tomato and onion sauce."
+  clafoutis:
+    image: social/clafoutis.jpg
+    fr:
+      title: "Recette de clafoutis aux cerises"
+      description: "Un clafoutis aux cerises moelleux, avec ou sans les noyaux : une pâte prête en quelques minutes et 40 minutes de cuisson. À servir tiède."
+      social_title: "Avec ou sans les noyaux ?"
+      social_description: "Avec les noyaux, dit la tradition. Le dentiste de Louise est d'accord."
+    en:
+      title: "Easy cherry clafoutis recipe"
+      description: "A soft cherry clafoutis, with or without the stones: a batter made in a few minutes and 40 minutes in the oven. Best served warm."
+      social_title: "With or without the stones?"
+      social_description: "Leave the stones in, says tradition. Louise's dentist agrees."
+  flammekueche:
+    image: social/flammekueche.jpg
+    fr:
+      title: "Flammekueche, tarte flambée alsacienne"
+      description: "La flammekueche alsacienne : une pâte très fine, de la crème, du fromage blanc, des oignons et des lardons fumés. 10 minutes dans un four bien chaud."
+      social_title: "À prononcer la bouche vide"
+      social_description: "La flammekueche alsacienne : une pâte très fine, de la crème, du fromage blanc, des oignons et des lardons fumés."
+    en:
+      title: "Flammekueche, the Alsatian tart"
+      description: "The Alsatian flammekueche: a very thin dough, cream, fromage blanc, onions and smoked bacon. An easy recipe, 10 minutes in a very hot oven."
+      social_title: "Say it before you take a bite"
+      social_description: "Thin, crisp and impossible to pronounce with your mouth full."
+  deviled-eggs:
+    image: social/deviled-eggs.jpg
+    fr:
+      title: "Recette d'œufs mimosa facile"
+      description: "Des œufs mimosa avec une mayonnaise à la moutarde et de la ciboulette. Une entrée froide, économique et prête en 25 minutes pour 4 personnes."
+      social_title: "Les années quatre-vingt, sans épaulettes"
+      social_description: "Des œufs mimosa avec une mayonnaise à la moutarde et de la ciboulette."
+    en:
+      title: "Easy devilled eggs recipe"
+      description: "Devilled eggs with mayonnaise, mustard and chives. A cold starter that costs very little and is ready in 25 minutes, for 4 people."
+      social_title: "The eighties, without the shoulder pads"
+      social_description: "Devilled eggs with mayonnaise, mustard and chives."
+  waffles:
+    image: social/waffles.jpg
+    fr:
+      title: "Gaufres maison et crème fouettée"
+      description: "Des gaufres croustillantes et légères grâce aux blancs en neige, avec de la crème fouettée et des groseilles. Prêtes en 45 minutes pour le goûter."
+      social_title: "Chaque carré est une piscine à crème"
+      social_description: "Des gaufres croustillantes et légères grâce aux blancs en neige, avec de la crème fouettée et des groseilles."
+    en:
+      title: "Homemade waffles, whipped cream"
+      description: "Waffles made crisp and light by whisked egg whites, with whipped cream and redcurrants. Ready in 45 minutes, just in time for tea."
+      social_title: "Every square is a swimming pool for cream"
+      social_description: "Waffles made crisp and light by whisked egg whites, with whipped cream and redcurrants."
+  buckwheat-galette:
+    image: social/buckwheat-galette.jpg
+    fr:
+      title: "Galette complète au sarrasin"
+      description: "La galette bretonne complète : farine de sarrasin, œuf, jambon et emmental, dorée au beurre demi-sel. La pâte, le repos et le pliage, pas à pas."
+      social_title: "Un repas entier dans un carré"
+      social_description: "La galette bretonne complète : farine de sarrasin, œuf, jambon et emmental, dorée au beurre demi-sel."
+    en:
+      title: "Buckwheat galette, ham, cheese, egg"
+      description: "The complete Breton galette: buckwheat flour, egg, ham and Emmental, browned in salted butter. The batter, the rest and the folding, step by step."
+      social_title: "A whole meal in a square"
+      social_description: "The complete Breton galette: buckwheat flour, egg, ham and Emmental, browned in salted butter."
+  bagels:
+    image: social/bagels.jpg
+    fr:
+      title: "Recette de bagels maison au sésame"
+      description: "Des bagels maison dorés et moelleux, pochés puis cuits au four, au sésame et au pavot. Toutes les étapes, du pétrissage au bain, pour 8 pièces."
+      social_title: "Un bain, puis au four"
+      social_description: "Ils prennent un bain avant d'aller au four. On en sort plus détendu, eux aussi."
+    en:
+      title: "Homemade sesame bagels recipe"
+      description: "Homemade bagels, golden and chewy, poached then baked, with sesame and poppy seeds. Every step, from the kneading to the bath, for 8 pieces."
+      social_title: "A bath first, then the oven"
+      social_description: "They take a bath before going in the oven. It relaxes them, as it does us."
+  gingerbread:
+    image: social/gingerbread.jpg
+    fr:
+      title: "Recette de pain d'épices au miel"
+      description: "Un pain d'épices moelleux au miel, à la farine de seigle, à la cannelle et aux quatre-épices. Une recette facile, encore meilleure deux jours plus tard."
+      social_title: "Attendez deux jours, si vous y arrivez"
+      social_description: "Un pain d'épices moelleux au miel, à la farine de seigle, à la cannelle et aux quatre-épices."
+    en:
+      title: "Spiced honey loaf recipe"
+      description: "A soft honey loaf with rye flour, cinnamon and mixed spices, in the French pain d'épices style. Easy, and even better two days later."
+      social_title: "Wait two days, if you can"
+      social_description: "A soft honey loaf with rye flour, cinnamon and mixed spices, in the French pain d'épices style."
+  shortbread:
+    image: social/shortbread.jpg
+    fr:
+      title: "Sablés de Noël en forme d'étoile"
+      description: "Des sablés au beurre en forme d'étoile, glacés au citron. Une recette facile à faire avec les enfants, 10 minutes de cuisson, pour 24 biscuits."
+      social_title: "Officiellement, c'est pour la décoration"
+      social_description: "Officiellement pour décorer la table. Officieusement, il n'en restera pas une branche."
+    en:
+      title: "Star-shaped Christmas biscuits"
+      description: "Butter biscuits in the shape of a star, with a lemon icing. An easy recipe to make with children, 10 minutes in the oven, for 24 biscuits."
+      social_title: "Officially, they are for decoration"
+      social_description: "Officially, they decorate the table. Unofficially, not one point will be left."
+  yule-log:
+    image: social/yule-log.jpg
+    fr:
+      title: "Bûche de Noël au chocolat maison"
+      description: "Une bûche de Noël roulée au chocolat : biscuit au cacao, ganache fouettée et effet écorce à la fourchette. La recette pas à pas, pour 10 personnes."
+      social_title: "Elle se fend ? C'est de l'écorce."
+      social_description: "Une bûche de Noël roulée au chocolat : biscuit au cacao, ganache fouettée et effet écorce à la fourchette."
+    en:
+      title: "Homemade chocolate yule log"
+      description: "A rolled chocolate yule log: cocoa sponge, whipped ganache and a bark effect made with a fork. The recipe step by step, for 10 people."
+      social_title: "It cracks? Call it bark."
+      social_description: "If it cracks, add chocolate shavings. It is bark, nobody will say a word."
+
+workshops:
+  sourdough:
+    image: social/sourdough.jpg
+    fr:
+      title: "Atelier pain au levain avec Paul"
+      description: "Trois heures pour apprendre à faire son pain au levain avec Paul Garnier : pétrir, façonner, grigner. Vous repartez avec votre miche et votre levain.."
+      social_title: "Adoptez un levain, repartez avec un pain"
+      social_description: "Trois heures pour apprendre à faire son pain au levain avec Paul Garnier : pétrir, façonner, grigner."
+    en:
+      title: "Sourdough bread workshop with Paul"
+      description: "Three hours to learn how to make sourdough bread with Paul Garnier: kneading, shaping, scoring. You go home with your loaf and your starter.."
+      social_title: "Adopt a starter, leave with a loaf"
+      social_description: "Three hours to learn how to make sourdough bread with Paul Garnier: kneading, shaping, scoring."
+  risotto:
+    image: social/mushroom-risotto.jpg
+    fr:
+      title: "Atelier risotto avec Awa Ndiaye"
+      description: "Trois heures avec Awa Ndiaye pour réussir son risotto : le riz, le bouillon, la cuisson. Huit personnes au plus, et on mange ensemble à la fin.."
+      social_title: "Le risotto n'attend personne. Et vous ?"
+      social_description: "Dix-huit minutes à remuer en bonne compagnie, c'est tout de suite plus court."
+    en:
+      title: "Risotto workshop with Awa Ndiaye"
+      description: "Three hours with Awa Ndiaye to master risotto: the rice, the stock, the cooking. Eight people at most, and we all eat together at the end.."
+      social_title: "Risotto waits for nobody. Will you?"
+      social_description: "Eighteen minutes of stirring feels much shorter in good company."
+  season-tarts:
+    image: social/apple-tart.jpg
+    fr:
+      title: "Atelier tartes et pâtisserie de saison"
+      description: "Trois heures pour apprendre la pâte à la main, les cuissons et le montage d'une tarte de saison avec Louise Morel. Chacun repart avec sa tarte.."
+      social_title: "Repartez avec votre tarte, si elle survit"
+      social_description: "Une pâte, trois garnitures, et la rosace de pommes que vous montrerez à tout le monde."
+    en:
+      title: "Seasonal tarts and pastry workshop"
+      description: "Three hours to learn handmade pastry, baking and how to build a seasonal tart with Louise Morel. Everyone goes home with their own tart.."
+      social_title: "Take your tart home, if it survives"
+      social_description: "One pastry, three fillings and the apple rosette you will show to everyone."
+  chocolate:
+    image: social/chocolate-fondant.jpg
+    fr:
+      title: "Atelier chocolat avec Louise Morel"
+      description: "Trois heures de chocolat avec Louise Morel : une mousse, un fondant et un gâteau roulé, sans oublier l'art de rattraper une ganache.."
+      social_title: "Venez habillé en marron"
+      social_description: "Mousse, fondant, ganache. Prévoyez des vêtements qui ne craignent rien."
+    en:
+      title: "Chocolate workshop with Louise Morel"
+      description: "Three hours of chocolate with Louise Morel: a mousse, a molten cake and a rolled cake, plus the art of rescuing a ganache.."
+      social_title: "Come dressed in brown"
+      social_description: "Mousse, molten cake, ganache. Wear something you do not mind staining."
+  soups:
+    image: social/pumpkin-soup.jpg
+    fr:
+      title: "Atelier soupes et bouillons maison"
+      description: "Deux heures avec Awa Ndiaye pour préparer un bouillon maison à partir d'épluchures et en tirer trois soupes. On termine à table.."
+      social_title: "Plus jamais de brique en carton"
+      social_description: "Deux heures avec Awa Ndiaye pour préparer un bouillon maison à partir d'épluchures et en tirer trois soupes."
+    en:
+      title: "Homemade soups and stocks workshop"
+      description: "Two hours with Awa Ndiaye to make a stock from peelings and turn it into three very different soups. We finish at the table.."
+      social_title: "No more soup from a carton"
+      social_description: "Two hours with Awa Ndiaye to make a stock from peelings and turn it into three very different soups."
+
+articles:
+  sourdough-flatmate:
+    image: social/sourdough.jpg
+    fr:
+      title: "Nourrir son levain : le guide de Paul"
+      description: "Comment nourrir son levain sans y passer sa vie, le garder au réfrigérateur et savoir s'il est en forme : les conseils de Paul Garnier, boulanger."
+      social_title: "Il mange matin et soir, et il boude"
+      social_description: "Paul Garnier raconte dix ans de vie commune avec un bocal de farine et d'eau."
+    en:
+      title: "Feeding a sourdough starter: the guide"
+      description: "How to feed a sourdough starter without giving up your life, keep it in the fridge and tell whether it is in good shape: advice from Paul Garnier, baker."
+      social_title: "It eats twice a day, and it sulks"
+      social_description: "Paul Garnier looks back on ten years of living with a jar of flour and water."
+  stock-from-peelings:
+    image: social/pumpkin-soup.jpg
+    fr:
+      title: "Bouillon d'épluchures : la recette"
+      description: "Fanes, pelures, parures : comment transformer ses épluchures en bouillon maison, avec les conseils d'Awa Ndiaye pour cuisiner sans gaspiller."
+      social_title: "Ne jetez plus vos meilleures idées"
+      social_description: "Awa Ndiaye explique comment remplir une marmite sans vider le réfrigérateur."
+    en:
+      title: "How to make stock from peelings"
+      description: "Tops, skins and trimmings: how to turn your peelings into a homemade stock, with advice from Awa Ndiaye on cooking without waste."
+      social_title: "Stop throwing away your best ideas"
+      social_description: "Awa Ndiaye explains how to fill a pot without emptying the fridge."
+  butter-temperature:
+    image: social/croissants.jpg
+    fr:
+      title: "Beurre froid, mou ou fondu ?"
+      description: "Beurre froid pour la pâte, mou pour les gâteaux, fondu pour les crêpes ? Louise Morel explique ce que la température du beurre change en pâtisserie."
+      social_title: "Le beurre a ses humeurs"
+      social_description: "Trois températures, trois résultats. Louise Morel sort le thermomètre et les gâteaux."
+    en:
+      title: "Cold, soft or melted butter?"
+      description: "Cold butter for pastry, soft for cakes, melted for crêpes? Louise Morel explains what the temperature of butter changes in your baking."
+      social_title: "Butter has its moods"
+      social_description: "Three temperatures, three results. Louise Morel gets out the thermometer and the cakes."
+  christmas-table:
+    image: social/yule-log.jpg
+    fr:
+      title: "Repas de fête : tout préparer la veille"
+      description: "Que préparer la veille d'un repas de fête, et que garder pour le jour même ? L'organisation de nos chefs pour profiter de ses invités."
+      social_title: "Le jour même, asseyez-vous"
+      social_description: "Que préparer la veille d'un repas de fête, et que garder pour le jour même ?"
+    en:
+      title: "Festive meal: how to prepare ahead"
+      description: "What should you prepare the day before a festive meal, and what should wait for the day itself? How our chefs plan, to enjoy their guests."
+      social_title: "On the day itself, sit down"
+      social_description: "What should you prepare the day before a festive meal, and what should wait for the day itself?"

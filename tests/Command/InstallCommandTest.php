@@ -32,6 +32,7 @@ use App\Website\CatalogInstaller;
 use App\Website\ComponentInstaller;
 use App\Website\ContentFiles;
 use App\Website\ContentId;
+use App\Website\SeoInstaller;
 use App\Website\SiteInstaller;
 use Austral\DomainBundle\EntityManager\DomainEntityManager;
 use Austral\EntityBundle\Mapping\Mapping;
@@ -122,6 +123,7 @@ final class InstallCommandTest extends WebsiteTestCase
   public static function invalidProvider(): iterable
   {
     yield 'an image, before anything is written' => ['articles', 'image: tile.webp', 'image: missing.webp', 'missing.webp'];
+    yield 'a group of the SEO' => ['seo', 'recipes:', 'unknown:', 'The group "unknown" of the SEO is unknown.'];
     yield 'the last navigation, once the rest is written' => ['navigations', 'label: Recipes, page: recipes } } ] } } ] }', 'label: Recipes, page: missing } } ] } } ] }', 'The page "missing" does not exist.'];
     yield 'the blocks of the homepage' => ['pages', 'component: site-action', 'component: site-missing', 'site-missing'];
   }
@@ -293,6 +295,7 @@ final class InstallCommandTest extends WebsiteTestCase
       $container->get(ComponentInstaller::class),
       new SiteInstaller($entityManager, $container->get(DomainEntityManager::class), $container->get(PageEntityManager::class), $filterScope, $blocks, $files, 'prod', ['fr', 'en']),
       new CatalogInstaller($entityManager, $filterScope, $blocks, $container->get(BookingManager::class), $files, Clock::get(), ['fr', 'en']),
+      new SeoInstaller($entityManager, $filterScope, $files),
       $container->get(DemoAccountInstaller::class),
       $files,
       $container->get(UrlIndex::class),

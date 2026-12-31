@@ -1,7 +1,8 @@
 austral_seo:
     # Languages of the site on a single domain (the default locale of the application when empty).
     # With domain-bundle, the domains give the languages and the hosts.
-    languages: [ fr, en ]
+    # The first one is given to the search engines for the visitors of another language (hreflang x-default)
+    languages: '%app.site.languages%'
 
     # defaults:
     #     index: true

@@ -10,11 +10,7 @@
 controllers:
     resource: routing.controllers
 
-# The language is in the path: /fr, /en; the root goes to the default language
-app_root:
-    path: /
-    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::redirectAction
-    defaults: { route: austral_website_homepage, _locale: fr }
+# The language is in the path: /fr, /en; the root goes to the one of the browser (App\Controller\RootController)
 
 # A booking just made: the page of its workshop, with its reference (App\Handler\WebsiteHandler::booked())
 app_booking:

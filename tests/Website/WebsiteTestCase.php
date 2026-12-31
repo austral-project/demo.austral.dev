@@ -16,6 +16,7 @@ namespace App\Tests\Website;
 use App\Command\InstallCommand;
 use App\Entity\Article;
 use App\Entity\Austral\ContentBlockBundle\Component;
+use App\Entity\Austral\SeoBundle\UrlParameter;
 use App\Entity\Chef;
 use App\Entity\Recipe;
 use App\Entity\Workshop;
@@ -69,7 +70,7 @@ abstract class WebsiteTestCase extends AdminTestCase
   protected function uninstall(): void
   {
     $this->entityManager()->clear();
-    foreach ([Component::class, Article::class, Workshop::class, Recipe::class, Chef::class] as $class)
+    foreach ([UrlParameter::class, Component::class, Article::class, Workshop::class, Recipe::class, Chef::class] as $class)
     {
       foreach (self::getContainer()->get(FilterScope::class)->withTrash(fn (): array => $this->entityManager()->getRepository($class)->findAll()) as $object)
       {

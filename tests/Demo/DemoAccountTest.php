@@ -41,6 +41,7 @@ use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -197,6 +198,8 @@ final class DemoAccountTest extends WebsiteTestCase
     yield 'groups' => [['groups' => []]];
     yield 'roles' => [['securityRoles' => ['ROLE_ROOT']]];
     yield 'trusted devices' => [['forgetTrustedDevices' => '1']];
+    yield 'color of the avatar' => [['avatarColor' => '#ff0000']];
+    yield 'image of the avatar deleted' => [['avatarDeleteFile' => '1']];
   }
 
   /**
@@ -215,6 +218,25 @@ final class DemoAccountTest extends WebsiteTestCase
     self::assertResponseStatusCodeSame(422);
     self::assertSame($before, $this->demo()->__serialize());
     self::assertSame('Camille', $this->demo()->getFirstname());
+  }
+
+  /**
+   * testAForgedAvatarIsRefused
+   * An image sent without the field: nothing is saved, neither the account nor the file.
+   *
+   * @return void
+   */
+  public function testAForgedAvatarIsRefused(): void
+  {
+    $this->loginDemo();
+    $before = $this->demo()->__serialize();
+    $form = $this->client->request('GET', '/austral-admin/me')->filter('form[name="form"]')->form();
+    $path = (string) tempnam(sys_get_temp_dir(), 'demo-avatar');
+    copy(\dirname(__DIR__).'/Fixtures/images/tile.webp', $path);
+    $this->client->request('POST', '/austral-admin/me', $form->getPhpValues() + ['_save' => 'stay'], ['form' => ['avatar' => new UploadedFile($path, 'avatar.webp', 'image/webp', test: true)]], ['HTTP_ORIGIN' => 'http://demo.austral.dev']);
+    self::assertResponseStatusCodeSame(422);
+    self::assertSame($before, $this->demo()->__serialize());
+    self::assertNull($this->demo()->getAvatar());
   }
 
   /**
@@ -246,7 +268,7 @@ final class DemoAccountTest extends WebsiteTestCase
   {
     $this->login();
     $page = $this->client->request('GET', '/austral-admin/me');
-    self::assertSame(['form[_token]', 'form[currentPassword]', 'form[email]', 'form[firstname]', 'form[forgetTrustedDevices]', 'form[interfaceTheme]', 'form[language]', 'form[lastname]', 'form[plainPassword][first]', 'form[plainPassword][second]', 'form[username]'], $this->names($page->filter('form [name^="form["]')->extract(['name'])));
+    self::assertSame(['form[_token]', 'form[avatarColor]', 'form[avatarDeleteFile]', 'form[avatar]', 'form[cropperData]', 'form[currentPassword]', 'form[email]', 'form[firstname]', 'form[forgetTrustedDevices]', 'form[generateCropperByKey]', 'form[interfaceTheme]', 'form[language]', 'form[lastname]', 'form[plainPassword][first]', 'form[plainPassword][second]', 'form[username]'], $this->names($page->filter('form [name^="form["]')->extract(['name'])));
     self::assertCount(0, $page->filter('main [role="note"]'));
     $this->client->request('POST', '/austral-admin/me/passkey/options');
     self::assertResponseStatusCodeSame(403, 'The passkeys are open: only the CSRF token is missing.');
