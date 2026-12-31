@@ -197,6 +197,19 @@ Access lost: `austral:security:two-factor --email=... --reset`, `austral:securit
 `austral:security:user --email=... --password` **in the workshop**. In the showcase they change nothing for an account that is
 already in the workshop.
 
+## Audience
+
+The visits are counted by [Plausible](https://plausible.io), without cookie, only with `PLAUSIBLE_KEY`: the key of its script, `pa-...`
+in `https://plausible.io/js/pa-....js`. It is empty in the repository, and the pages then have no script. Set it on the production
+only, in `.env.local` or `.env.docker.local`.
+
+- On the site (`templates/design/audience.html.twig`), the pages loaded in AJAX by the design system are counted too, as those of
+  the back button; an anchor is not another page.
+- In the back office (`templates/admin/demo/audience.html.twig`), only the event `Administration ouverte` is sent, once by tab, with the
+  demo account: never the pages, the forms nor the links. Create the goal of the same name in Plausible.
+- The scripts have the nonce of the Content Security Policy, and `connect-src` allows `https://plausible.io`
+  (`config/packages/austral_http.yaml`).
+
 ## Docker images and deployment
 
 The `Dockerfile` builds two images from the same build of the project, without the dev packages:

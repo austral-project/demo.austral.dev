@@ -16,6 +16,8 @@ x-php-environment: &php-environment
   MAILER_DSN: ${MAILER_DSN:-null://null}
   # "prod": the search engines can index the site; another value on every other site (preprod, local...)
   AUSTRAL_HTTP_ENV: ${AUSTRAL_HTTP_ENV:-prod}
+  # Key of the script of Plausible (pa-...), empty: the visits are not counted
+  PLAUSIBLE_KEY: ${PLAUSIBLE_KEY:-}
   # Two-factor authentication: not available while it is empty
   AUSTRAL_TWO_FACTOR_KEY: ${AUSTRAL_TWO_FACTOR_KEY:-}
   # Network of the reverse proxy, empty without proxy: see README.md

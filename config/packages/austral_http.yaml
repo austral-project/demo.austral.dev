@@ -19,6 +19,9 @@ austral_http:
             enabled:        true
             report_only:    true    # reports the violations without blocking; false once the reports are clean
             report:         true    # needs config/routes/austral_http.yaml
+            directives:
+                # The visits are sent to Plausible (PLAUSIBLE_KEY); its script has the nonce
+                connect-src: [ "'self'", "https://plausible.io" ]
         # admin:
         #     directives:
         #         img-src:  [ "'self'", "data:", "blob:" ]

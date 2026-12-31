@@ -1,0 +1,21 @@
+{# The visitors who open the back office with the demo account, counted by Plausible once by tab (goal "Administration ouverte").
+   The pages that they see, their forms and their links are not sent: the event has the address of the dashboard #}
+{% if plausible_key and demo_account().current %}
+<script nonce="{{ austral_csp_nonce() }}" async src="https://plausible.io/js/{{ plausible_key }}.js"></script>
+<script nonce="{{ austral_csp_nonce() }}">
+  window.plausible = window.plausible || function() { (plausible.q = plausible.q || []).push(arguments); };
+  plausible.init = plausible.init || function(options) { plausible.o = options || {}; };
+  plausible.init({autoCapturePageviews: false, formSubmissions: false, outboundLinks: false, fileDownloads: false});
+  (() => {
+    try {
+      if (sessionStorage.getItem("demo-admin-opened")) {
+        return;
+      }
+      sessionStorage.setItem("demo-admin-opened", "1");
+    } catch {
+      // The browser keeps nothing: each page loaded is counted
+    }
+    plausible("Administration ouverte", {url: {{ url('austral_admin_index')|json_encode|raw }}});
+  })();
+</script>
+{% endif %}

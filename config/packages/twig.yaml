@@ -1,4 +1,7 @@
 twig:
+    globals:
+        # Key of the script of Plausible (templates/design/audience.html.twig), empty: the visits are not counted
+        plausible_key: '%env(PLAUSIBLE_KEY)%'
     file_name_pattern: '*.twig'
 
 when@test:

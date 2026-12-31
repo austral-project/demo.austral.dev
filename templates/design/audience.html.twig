@@ -1,0 +1,10 @@
+{# Visits counted by Plausible, without cookie, only with the key of its script (PLAUSIBLE_KEY). It also counts the pages loaded in
+   AJAX by the design system, whose address is pushed in the history, and those of the back button; not the anchors #}
+{% if plausible_key %}
+<script nonce="{{ austral_csp_nonce() }}" async src="https://plausible.io/js/{{ plausible_key }}.js"></script>
+<script nonce="{{ austral_csp_nonce() }}">
+  window.plausible = window.plausible || function() { (plausible.q = plausible.q || []).push(arguments); };
+  plausible.init = plausible.init || function(options) { plausible.o = options || {}; };
+  plausible.init();
+</script>
+{% endif %}
