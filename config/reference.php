@@ -1588,6 +1588,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     security?: array{
  *         password_reset?: bool|Param, // Pages "password forgotten" and "reset", the mails need "mail.from" // Default: false
  *         login_link?: bool|Param, // Page "login link", needs "login_link" in the firewall austral_admin of security.yaml, the mails need "mail.from" // Default: false
+ *         antispam?: false|"low"|"medium"|"high"|Param, // Antispam protection of the pages "password forgotten" and "login link" (form-bundle), false for none; medium and high need the script "@austral/form/antispam" in the build of the admin and the route of the challenge // Default: "low"
  *         two_factor?: bool|Param, // Pages of the two-factor authentication, needs SchebTwoFactorBundle, "austral_security.two_factor.encryption_key" and "two_factor" in the firewall austral_admin of security.yaml; the codes by email need "mail.from" // Default: false
  *         passkey?: bool|Param, // Login with a passkey and passkeys of my account, needs the entity Passkey of austral/security-bundle and "passkey" in the firewall austral_admin of security.yaml; HTTPS is needed, except on localhost // Default: false
  *         passkey_phone?: bool|Param, // Login of a computer with the passkey of a phone, and passkey of a phone added from a computer (QR codes), needs "passkey: true" and "passkey_phone" in the firewall austral_admin of security.yaml; behind a proxy, needs "framework.trusted_proxies" // Default: false
